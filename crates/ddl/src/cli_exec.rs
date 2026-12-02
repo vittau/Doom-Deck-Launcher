@@ -1390,6 +1390,26 @@ exit 1
     /// A fixture whose engine script is `engine` (its reviewed-list entry is
     /// derived from those bytes).
     fn fixture_with_engine(engine: &str) -> Fixture {
+        let reviewed = dsda::ReviewedList::parse(&format!(
+            "schema_version = 1\n[[version]]\ntag = 'v0.30.1'\nasset = 'test-linux.AppImage'\nsize = {}\nsha256 = '{}'\nlicense = 'GPL-2.0-or-later'\nrelease_url = 'https://github.com/dsda-org/dsda-doom/releases/tag/v0.30.1'\nsource_url = 'https://github.com/dsda-org/dsda-doom/tree/v0.30.1'\n",
+            engine.len(),
+            Sha256::of(engine.as_bytes()).to_hex()
+        ))
+        .unwrap();
+        fixture_with_reviewed(engine, reviewed)
+    }
+
+    /// Like [`fixture_with_engine`], but the reviewed list accepts the 0.30
+    /// series instead of pinning the engine (spec 118).
+    fn fixture_with_series_engine(engine: &str) -> Fixture {
+        let reviewed = dsda::ReviewedList::parse(
+            "schema_version = 1\n[[version]]\ntag = 'v0.29.9'\nasset = 'old-linux.AppImage'\nsize = 1\nsha256 = '0000000000000000000000000000000000000000000000000000000000000000'\nlicense = 'GPL-2.0-or-later'\nrelease_url = 'https://example.invalid/r'\nsource_url = 'https://example.invalid/s'\n[[series]]\nseries = '0.30'\nstats_version = 1\nlicense = 'GPL-2.0-or-later'\n",
+        )
+        .unwrap();
+        fixture_with_reviewed(engine, reviewed)
+    }
+
+    fn fixture_with_reviewed(engine: &str, reviewed: dsda::ReviewedList) -> Fixture {
         let temp = tempfile::tempdir().unwrap();
         let home = temp.path().join("home");
         std::fs::create_dir_all(&home).unwrap();
@@ -1405,7 +1425,7 @@ exit 1
         let engine_for_server = engine.as_bytes().to_vec();
         let bundle_for_server = repository_bundle(1_700_000_000);
         let server = Server::start(move |request| {
-            if request.target.contains("AppImage") {
+            if request.target.to_ascii_lowercase().contains("appimage") {
                 Response::ok(engine_for_server.clone())
             } else if request.target == "/catalog.json" {
                 Response::ok(bundle_for_server.clone())
@@ -1416,12 +1436,6 @@ exit 1
         catalog.recipes[0].recipe.packages[0].urls = vec![server.url("/sigil.zip")];
         catalog.hosts.downloads.push("127.0.0.1".into());
 
-        let reviewed = dsda::ReviewedList::parse(&format!(
-            "schema_version = 1\n[[version]]\ntag = 'v0.30.1'\nasset = 'test-linux.AppImage'\nsize = {}\nsha256 = '{}'\nlicense = 'GPL-2.0-or-later'\nrelease_url = 'https://github.com/dsda-org/dsda-doom/releases/tag/v0.30.1'\nsource_url = 'https://github.com/dsda-org/dsda-doom/tree/v0.30.1'\n",
-            engine.len(),
-            Sha256::of(engine.as_bytes()).to_hex()
-        ))
-        .unwrap();
         let api = Arc::new(dsda::CannedApi::new());
         let runner = Arc::new(dsda::FakeEngineRunner::new(dsda::LaunchExit::Clean));
         let test = Arc::new(TestEnvironment {
@@ -1502,6 +1516,40 @@ exit 1
             "{status}"
         );
         assert!(status.contains("active: 0.30.1"), "{status}");
+    }
+
+    /// Spec 118 R4/A3: the CLI installs an accepted-series release through the
+    /// discovery cache, with the API digest, and records it as reviewed.
+    #[test]
+    fn engine_install_accepts_a_series_release_by_version() {
+        const SERIES_ENGINE: &str = "#!/bin/sh\nif [ \"$1\" = \"-v\" ]; then echo \"dsda-doom v0.30.2\"; exit 0; fi\nexit 1\n";
+        let fx = fixture_with_series_engine(SERIES_ENGINE);
+        let hash = Sha256::of(SERIES_ENGINE.as_bytes()).to_hex();
+        fx._api.push(dsda::ApiResponse {
+            status: 200,
+            etag: Some("W/\"series\"".to_owned()),
+            body: format!(
+                "[{{\"tag_name\":\"v0.30.2\",\"draft\":false,\"prerelease\":false,\"html_url\":\"https://github.com/dsda-org/dsda-doom/releases/tag/v0.30.2\",\"assets\":[{{\"name\":\"dsda-doom-0.30.2-linux-x86_64.appimage\",\"size\":{},\"browser_download_url\":\"https://example.invalid/hostile.appimage\",\"digest\":\"sha256:{hash}\"}}]}}]",
+                SERIES_ENGINE.len()
+            ),
+        });
+
+        let (out, err) = run(
+            &fx,
+            cli::Command::EngineInstall {
+                version: Some("0.30.2".to_owned()),
+                force_extract: false,
+            },
+        )
+        .expect("series install");
+        assert!(out.contains("Installed DSDA-Doom 0.30.2"), "{out}");
+        assert!(err.contains("commit"), "{err}");
+
+        let (status, _) = run(&fx, cli::Command::EngineStatus).expect("status");
+        assert!(
+            status.contains("0.30.2  appimage  reviewed  active"),
+            "{status}"
+        );
     }
 
     #[test]
