@@ -344,9 +344,9 @@ impl EngineManager {
         if !needs_forced {
             return Err(Error::UnknownVersion(version.to_owned()));
         }
-        let forced = self
-            .discover(true)
-            .map_err(|error| Error::UnknownVersion(format!("{version} ({error})")))?;
+        // A discovery failure is reported as such: the version may well exist,
+        // DDL just could not confirm it.
+        let forced = self.discover(true)?;
         find(&forced).ok_or_else(|| Error::UnknownVersion(version.to_owned()))
     }
 
