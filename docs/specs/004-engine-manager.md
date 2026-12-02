@@ -14,7 +14,9 @@ default (D-007, D-013). Evidence: `docs/research/upstream-sources.md` §1, §2, 
 
 - **R1** — **Reviewed engine list** shipped with DDL as TOML
   (`crates/ddl-core/data/engines.toml`): per version, the tag, expected asset name, size,
-  SHA-256, and a `validated` flag. Seed it with v0.30.1:
+  SHA-256, and a `validated` flag. *Amended by D-046 / spec 118:* the list may also accept a whole
+  release series (`[[series]]`, currently `0.30`), whose members count as `Reviewed` when
+  upstream publishes a Linux AppImage with a SHA-256 digest. Seed it with v0.30.1:
   `dsda-doom-0.30.1-linux-x86_64.appimage`, 14,608,888 bytes,
   `b06adf3f0c7d4e82dc1870baf97e67e4dc4e663e37f69070ddc02fa3e97608b0`.
 - **R2** — **Release discovery:** `GET https://api.github.com/repos/dsda-org/dsda-doom/releases?per_page=10`

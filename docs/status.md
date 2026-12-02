@@ -1,13 +1,25 @@
 # Status
 
-## Current checkpoint — 2026-11-03
+## Current checkpoint — 2026-12-02
 
-**Available for Deck testing:** [v0.0.21-polish](https://github.com/vittau/Doom-Deck-Launcher/releases/tag/v0.0.21-polish),
-immutable source `927275f`, published as a Linux tarball and signed Flatpak at
-[doomdecklauncher.com](https://doomdecklauncher.com/). Release 41689529706, signed Flatpak
-41689529480 (site version 0.0.21), CI 41689500183 and packaging metadata 41689500195 succeeded
-on the tag source; the tarball matches its published SHA-256. The catalog floor stays 0.0.20.
+**Available for Deck testing:** [v0.0.22-engine-series](https://github.com/vittau/Doom-Deck-Launcher/releases/tag/v0.0.22-engine-series),
+immutable source `9fe8e3f`, published as a Linux tarball and signed Flatpak at
+[doomdecklauncher.com](https://doomdecklauncher.com/). Release 46996544166, CI 46996540933 and
+packaging metadata 46996541045 succeeded; the tarball matches its published SHA-256. Flatpak run
+46996544167 published the signed repository (gh-pages `431d024`, site version 0.0.22, Pages
+built) and then failed only at its Cloudflare purge step: the `CLOUDFLARE_CACHE_PURGE_TOKEN`
+secret gets HTTP 401. The site is currently served straight from GitHub Pages (no Cloudflare
+headers), so nothing was left stale; the secret needs the owner. The catalog floor stays 0.0.20.
 
+- **Accepted DSDA-Doom series (118, D-046, since 0.0.22):** any stable upstream `v0.30.<n>`
+  with a Linux AppImage and a GitHub SHA-256 digest counts as reviewed: Check for updates offers
+  it (only versions newer than the active engine, newest first), the install verifies the API
+  size and digest from the official download URL, progress import covers the series, and first
+  run installs the newest accepted release (pinned 0.30.1 when discovery fails). DSDA-Doom
+  0.30.2 (2026-12-02) is the first one. Opencode worker; ordinary suite (1,067 tests), fmt and
+  Clippy passed; a live macOS install downloaded 0.30.2 and passed the size/hash check (the
+  Linux smoke test cannot run on macOS). `ddl engine install` without `--version` still installs
+  the newest pinned entry (offline-safe; kept on purpose). Deck checks ES1–ES3 pending.
 - **Per-mapset progress (116, D-045 with two owner amendments):** read-only from DSDA-Doom's
   per-profile `stats.txt` (engine 0.30.1 only): Library `N/M maps` with a bar, Mapset detail
   summary bar and per-map table (done, exits, skill, kills %, secrets %, UV-Max mark); a map

@@ -1407,3 +1407,26 @@
     the official download URL, extends progress import to the series and fixes the update
     offer and first-run version choice.
   refs: [docs/decisions.md, docs/specs/118-accept-engine-series.md]
+
+- date: 2026-12-02
+  type: change
+  summary: >-
+    Spec 118 merged (14a366a): engines.toml accepts series 0.30; series members with a Linux
+    AppImage and a SHA-256 digest are Reviewed, install from the official URL against the API
+    size and digest, read progress and attribution through the series; Check for updates lists
+    only newer versions, newest first; first install uses the newest accepted release with a
+    pinned fallback. The headless no-release-request guard was kept and narrowed to allow the
+    first install's one discovery. Opencode worker; ordinary suite 1,067 tests passed; live
+    macOS download of 0.30.2 passed the size/hash check.
+  refs: [docs/specs/118-accept-engine-series.md, docs/reports/118-accept-engine-series.md,
+    docs/research/upstream-sources.md]
+
+- date: 2026-12-02
+  type: release
+  summary: >-
+    Published v0.0.22-engine-series (9fe8e3f). Release 46996544166, CI 46996540933 and
+    packaging metadata 46996541045 succeeded; the tarball matches its SHA-256. Flatpak run
+    46996544167 published the signed repo (gh-pages 431d024, site 0.0.22) but failed at the
+    Cloudflare purge: CLOUDFLARE_CACHE_PURGE_TOKEN returns HTTP 401. The site is served directly
+    by GitHub Pages, so no stale copy remained. Deck checks ES1–ES3 pending.
+  refs: [docs/releases/v0.0.22-engine-series.md, docs/status.md, docs/deck-testing.md]

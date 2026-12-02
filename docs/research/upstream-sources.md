@@ -149,6 +149,15 @@ shasum -a 256 .scratch/dsda-doom-0.30.1-linux-x86_64.appimage
 **Confirmed:** the two independent values agree exactly (hash and size). This validates the
 "D-007 integrity check" path for a release that has a `digest`.
 
+**v0.30.2 (2026-12-02, D-046/spec 118).** API `size` **19765752** and `digest`
+`sha256:f2574e2086d44bb09ed99e94dcd3ad9cb7b38fca23591cee8d78b526bb205d0f` for
+`dsda-doom-0.30.2-linux-x86_64.appimage`
+([release](https://github.com/dsda-org/dsda-doom/releases/tag/v0.30.2)). **Confirmed:** DDL's own
+install pipeline (`ddl engine install --version 0.30.2` on macOS, isolated home) downloaded
+19,765,752 bytes from the official URL and its size and SHA-256 check against that digest passed;
+the following smoke test failed only because the Linux binary cannot run on macOS. The release
+also ships an `.appimage.zsync` asset, which DDL's asset pattern ignores.
+
 ### 2.2 Container format (inspected, never executed)
 
 - `file` → `ELF 64-bit LSB pie executable, x86-64, version 1 (SYSV), static-pie linked,

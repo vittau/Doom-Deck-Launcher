@@ -247,7 +247,9 @@ below are the ones most easily lost between sessions.
 
 ## Open follow-ups (keep this list current)
 
-- Published app: `v0.0.21-polish` (`927275f`): progress polish (117) on top of 0.0.20's
+- Published app: `v0.0.22-engine-series` (`9fe8e3f`): any DSDA-Doom v0.30.x is accepted
+  (118, D-046); Deck checks ES1–ES3 pending. The Flatpak workflow's Cloudflare purge secret
+  returns 401 (owner to renew or remove). Before it, `v0.0.21-polish` (`927275f`): progress polish (117) on top of 0.0.20's
   per-mapset progress (116, D-045) and 0.0.19's menu launch (114, D-044). The owner validated
   PG1–PG6 and MM1–MM4 on the Deck (2026-11-03); PP1–PP3 pending. Catalog floor is 0.0.20;
   Arrival MAP10 and Haste MAP17 are excluded in the catalog.
@@ -282,7 +284,7 @@ coordinator runs in a new terminal) and `orca orchestration worker-list --run <i
 workers, and `orca worktree list --repo id:<repo-id> --json` for leftover worktrees.
 
 Current identifiers: repo id `7bde2174-d352-4dd8-9057-f2b433ecbbf2`; current Run
-`run_705f06678595` (reused for post-099 work and the current local-content polish). Monitors (inbox wait, `worker_health.py`, `gui_guard.sh`)
+`run_c6621f6a7e08` (created 2026-12-02 for spec 118; `run_705f06678595` is no longer usable). Monitors (inbox wait, `worker_health.py`, `gui_guard.sh`)
 are Claude Code Monitors that expire every 30 minutes and must be re-armed while workers run;
 stop them when no worker is active. Published branches written by CI: `catalog` (catalog bundle,
 spec 019) and `idgames-index` (daily /idgames index, spec 050; first publish 2026-10-20, 10,885

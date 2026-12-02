@@ -1,6 +1,6 @@
 # 118 — Accept any DSDA-Doom v0.30.x release
 
-**Status:** Ready · **Milestone:** M4 · **Depends on:** 004, 010, 116 · **Decision:** D-046
+**Status:** Done (A6 needs Deck) · **Milestone:** M4 · **Depends on:** 004, 010, 116 · **Decision:** D-046
 **Origin:** owner, 2026-12-02: DSDA-Doom v0.30.2 was published and "Check for updates" said no
 reviewed update was available; the owner asked to accept any v0.30.x.
 
@@ -69,18 +69,18 @@ layout changes, Headless Chicken (parked by the owner; do not touch its recipe o
 
 ## Acceptance criteria
 
-- [ ] **A1** (R1, R2) — list parsing tests: the embedded list has the series; malformed and
+- [x] **A1** (R1, R2) — list parsing tests: the embedded list has the series; malformed and
   duplicate series and a wrong `stats_version` are rejected; membership table test covering
   every example in R2.
-- [ ] **A2** (R3) — classification tests with a recorded-style v0.30.2 fixture (values above):
+- [x] **A2** (R3) — classification tests with a recorded-style v0.30.2 fixture (values above):
   with digest → `Reviewed`; without digest → `Unreviewed`; prerelease skipped; `v0.31.0` →
   `Unreviewed`; v0.30.1 still uses its pinned entry.
-- [ ] **A3** (R4) — fake-server install of an accepted-series release succeeds with the digest,
+- [x] **A3** (R4) — fake-server install of an accepted-series release succeeds with the digest,
   fails on size and hash mismatch with no partial state, builds the URL from the base (a hostile
   `browser_download_url` is ignored), and records `reviewed: true`.
-- [ ] **A4** (R5, R6) — `audits_stats("0.30.2")` and `audits_stats("0.30.15")` are true;
+- [x] **A4** (R5, R6) — `audits_stats("0.30.2")` and `audits_stats("0.30.15")` are true;
   `"0.31.0"`, `"0.30.2-rc1"` false; attribution for 0.30.2 has the tag URLs.
-- [ ] **A5** (R7, R8) — runtime/service tests: with 0.30.1 active and 0.30.1 + 0.30.2 reviewed,
+- [x] **A5** (R7, R8) — runtime/service tests: with 0.30.1 active and 0.30.1 + 0.30.2 reviewed,
   the button installs 0.30.2; with 0.30.2 active, "no update" shows; numeric ordering; first run
   picks the newest reviewed from discovery and falls back to the pinned newest when offline.
 - [ ] **A6** — *Needs Deck Validation:* on the Deck, Check for updates offers 0.30.2, the update
