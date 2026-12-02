@@ -1,11 +1,13 @@
-# Reviewed DSDA-Doom engine versions (spec 004, D-007).
+# Reviewed DSDA-Doom engine versions (spec 004, D-007; series: spec 118, D-046).
 #
 # This file is hand-authored and review-controlled: DDL offers only these
 # releases by default, and installing anything else needs an explicit opt-in
 # and becomes an "unreviewed" installation. Every value here was read from the
 # tagged upstream release and confirmed against the workspace research.
 #
-# Fields:
+# Two kinds of entry:
+#
+# `[[version]]` pins one upstream release exactly.
 #   tag         upstream git tag, also used to build the download/source URLs.
 #   asset       exact Linux x86-64 AppImage asset name for that tag.
 #   size        asset size in bytes.
@@ -23,6 +25,19 @@
 #   release_url upstream GitHub release page (attribution, spec 004 R9).
 #   source_url  upstream tagged source tree (attribution, spec 004 R9).
 #
+# `[[series]]` accepts every stable release of a series (spec 118, D-046).
+# A release belongs to the series only when its tag is exactly
+# `v<series>.<digits>`; it is offered by default only when upstream publishes
+# it with a Linux AppImage and a SHA-256 digest, verified on download. Pinned
+# entries above keep precedence, with their own size and hash.
+#   series      `<major>.<minor>`, e.g. `0.30`.
+#   stats_version
+#               the `stats.txt` format version the members write; it must be
+#               the format audited in docs/research/dsda-stats.md, and DDL's
+#               parser still rejects any other header (spec 116).
+#   validated   whether a member passed the Deck validation (spec 004 A5).
+#   license     upstream licence of the engine payload.
+#
 # Source of the v0.30.1 values: docs/research/upstream-sources.md §1.1/§2.1 and
 # docs/research/dsda-engine.md; research date 2026-10-16, tag v0.30.1.
 schema_version = 1
@@ -39,3 +54,12 @@ stats_version = 1
 license = "GPL-2.0-or-later"
 release_url = "https://github.com/dsda-org/dsda-doom/releases/tag/v0.30.1"
 source_url = "https://github.com/dsda-org/dsda-doom/tree/v0.30.1"
+
+# Owner decision D-046 (2026-12-02): every v0.30.x release upstream publishes
+# with a SHA-256 digest is offered without waiting for a DDL release.
+[[series]]
+series = "0.30"
+stats_version = 1
+validated = false
+license = "GPL-2.0-or-later"
+
