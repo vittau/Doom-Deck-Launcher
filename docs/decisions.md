@@ -123,6 +123,19 @@ kills above 100% (resurrected or spawned monsters) are shown as computed, never 
 trophy, these are the bests at the highest recorded skill, kept independently by DSDA. Items
 stay out.
 
+**D-046 — Any DSDA-Doom v0.30.x release is accepted by default (Accepted, owner, 2026-12-02).**
+Amends D-007. The owner asked to accept every release of the 0.30 series ("aceitar qualquer
+versão minor, isto é, qualquer v0.30.x") after v0.30.2 came out on 2026-12-02 and DDL did not
+offer it. The reviewed list (`engines.toml`) gains an **accepted series** `0.30`: a stable
+(non-draft, non-prerelease) upstream release tagged exactly `v0.30.<digits>` with a Linux
+AppImage **and** a GitHub SHA-256 `digest` is offered by default like a pinned release, without
+waiting for a DDL release. Its download is verified against that API digest and the expected
+size; this proves transfer integrity from GitHub, not an independent review, which the owner
+accepts for this series. Pinned entries keep precedence (their own size and hash). The series
+also carries the audited `stats.txt` format (`stats_version = 1`, D-045): DDL's parser already
+rejects any other format header, so a format change degrades to "progress unavailable", never a
+misread. Any other series (e.g. 0.31) stays unreviewed until the owner extends the rule. Spec 118.
+
 | ID | Decision | Status |
 | --- | --- | --- |
 | D-001 | **License GPL-3.0-or-later.** Slint is used under its GPLv3 option, so no Slint attribution badge is required. | Accepted |

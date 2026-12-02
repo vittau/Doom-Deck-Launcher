@@ -1396,3 +1396,14 @@
     Untested on the Deck and in the Flatpak. The mapset stays known broken pending an owner
     decision; agents do not contribute to dsda-doom.
   refs: [docs/status.md, docs/orchestration.md, catalog/headless-chicken.toml]
+
+- date: 2026-12-02
+  type: decision
+  summary: >-
+    D-046 (owner): any stable DSDA-Doom v0.30.x release with a Linux AppImage and a GitHub
+    SHA-256 digest is accepted by default, amending D-007. Trigger: v0.30.2 came out today and
+    Check for updates offered nothing, because only pinned tags in engines.toml count as
+    reviewed. Spec 118 adds an accepted series to the list, installs from the API digest with
+    the official download URL, extends progress import to the series and fixes the update
+    offer and first-run version choice.
+  refs: [docs/decisions.md, docs/specs/118-accept-engine-series.md]
