@@ -353,3 +353,14 @@ checks in [report115](reports/115-dsda-stats-research.md) (D-045). Published in
 | PP1 | Open an installed mapset with progress: the Progress summary and bar show without scrolling, above the description; the right stick reaches the table's last row while focus stays on the buttons | Gaming | ⏳ |
 | PP2 | A custom setup with a finished map shows `N/M maps` and a bar on its Library card, legible at arm's length | Gaming | ⏳ |
 | PP3 | Open a base game and a custom setup: each shows the summary near the top and, scrolled, the per-map table with UV-Max, Kills and Secrets; D-pad only visits actions and Back returns to the card; a never-played one says there are no stats yet | Gaming | ⏳ |
+
+## Engine series — source after spec 118
+
+**Needs Deck Validation:** see [report118](reports/118-accept-engine-series.md) (D-046). Published
+in `v0.0.22-engine-series`.
+
+| Check | Journey | Mode | Result |
+| --- | --- | --- | --- |
+| ES1 | With 0.30.1 active, Settings → Engine → Check for updates offers DSDA-Doom 0.30.2; installing it shows progress and makes 0.30.2 the active engine, with 0.30.1 available for Rollback | Gaming | ⏳ |
+| ES2 | Launch a mapset on 0.30.2: it opens at DSDA-Doom's menu and plays; after finishing a map, its progress still shows in DDL | Gaming | ⏳ |
+| ES3 | Check for updates again with 0.30.2 active: it says no reviewed update is available | Gaming | ⏳ |
