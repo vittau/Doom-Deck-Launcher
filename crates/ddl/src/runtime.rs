@@ -425,6 +425,7 @@ impl Runtime {
         if matches!(
             command,
             Command::InstallEngine(_)
+                | Command::InstallNewestEngine
                 | Command::Install(_)
                 | Command::UpdateMapset(_)
                 | Command::InstallSoundfont
@@ -629,7 +630,7 @@ impl Runtime {
                                         self.show_sheet(Sheet::ImportOffer);
                                     }
                                 }
-                                Some(Command::InstallEngine(_)) => {
+                                Some(Command::InstallEngine(_) | Command::InstallNewestEngine) => {
                                     self.screen = self.return_to.0;
                                     self.focus = 2;
                                     self.history.pop();
@@ -1163,7 +1164,7 @@ impl Runtime {
             return;
         }
         match (self.screen, self.focus) {
-            (Screen::FirstRun, 1) => self.start(ui, Command::InstallEngine("0.30.1".into())),
+            (Screen::FirstRun, 1) => self.start(ui, Command::InstallNewestEngine),
             (Screen::FirstRun, 2) | (Screen::Settings, 70)
                 if self.screen == Screen::FirstRun || self.settings_section == 2 =>
             {
@@ -1315,7 +1316,7 @@ impl Runtime {
                     self.enter(Screen::Settings, 70);
                     self.settings_section = 3;
                 } else if self.snapshot.as_ref().is_some_and(|s| s.engine.is_none()) {
-                    self.start(ui, Command::InstallEngine("0.30.1".into()));
+                    self.start(ui, Command::InstallNewestEngine);
                 } else if let Some(Blocker::ComponentNotProvided { component, .. }) =
                     self.item().and_then(|i| i.launch.as_ref().err()).cloned()
                 {
@@ -1480,7 +1481,7 @@ impl Runtime {
             (Screen::Settings, 70) => match self.settings_section {
                 0 => {
                     if self.snapshot.as_ref().is_some_and(|s| s.engine.is_none()) {
-                        self.start(ui, Command::InstallEngine("0.30.1".into()));
+                        self.start(ui, Command::InstallNewestEngine);
                     } else {
                         self.start(ui, Command::Updates)
                     }
@@ -3256,6 +3257,7 @@ impl Runtime {
                         Some(Command::InstallEngine(version)) => {
                             value(ui, T::EngineVersion, version)
                         }
+                        Some(Command::InstallNewestEngine) => text(ui, T::InstallEngine),
                         Some(Command::Install(id) | Command::UpdateMapset(id)) => self
                             .snapshot
                             .as_ref()
@@ -3312,7 +3314,7 @@ impl Runtime {
                             ui,
                             if matches!(
                                 self.pending.as_ref().or(self.retry.as_ref()),
-                                Some(Command::InstallEngine(_))
+                                Some(Command::InstallEngine(_) | Command::InstallNewestEngine)
                             ) {
                                 T::EngineStageSequence
                             } else {
@@ -3600,11 +3602,7 @@ impl Runtime {
                                         .map_or_else(|| text(ui, T::NoRollback), Into::into),
                                     s.previous.is_some(),
                                 );
-                                if self
-                                    .updates
-                                    .iter()
-                                    .any(|v| s.engine.as_ref().is_none_or(|e| e.version != *v))
-                                {
+                                if !self.updates.is_empty() {
                                     b.button(
                                         72,
                                         372.,

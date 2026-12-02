@@ -26,7 +26,9 @@ use super::discovery::{
     self, CACHE_DIR, CACHE_FILE, DiscoveredRelease, DiscoveryError, DiscoveryOutcome, ReleaseApi,
 };
 use super::install::{self, InstallError, InstallRequest};
-use super::reviewed::{RELEASE_DOWNLOAD_BASE, RELEASE_TAG_BASE, ReviewedList, SOURCE_TREE_BASE};
+use super::reviewed::{
+    RELEASE_DOWNLOAD_BASE, RELEASE_TAG_BASE, ReviewedList, SOURCE_TREE_BASE, is_bare_filename,
+};
 use super::smoke::{SmokeError, smoke_test};
 use super::state::{InstalledEngine, InstalledState, Mode, Origin, STATE_FILE, StateError};
 use crate::downloads::{Fetcher, HostAllowlist, Sha256};
@@ -233,9 +235,9 @@ impl EngineManager {
     ///
     /// # Errors
     ///
-    /// Returns [`Error::UnknownVersion`] when the version is not on the reviewed
-    /// list, [`Error::AlreadyInstalled`] when it already is, and the install
-    /// errors in [`Error::Install`] otherwise.
+    /// Returns [`Error::UnknownVersion`] when the version is neither pinned nor a
+    /// verifiable member of an accepted series, [`Error::AlreadyInstalled`] when
+    /// it already is, and the install errors in [`Error::Install`] otherwise.
     pub fn install_reviewed(&self, version: &str) -> Result<InstalledEngine, Error> {
         self.install_reviewed_with_progress(
             version,
@@ -246,6 +248,13 @@ impl EngineManager {
     }
 
     /// Reviewed install with UI cancellation and progress callbacks.
+    ///
+    /// A pinned version uses its own asset, size and hash. Any other version
+    /// accepted by a series (spec 118 R4) is resolved from the discovery
+    /// cache — one forced discovery at most — and downloaded from
+    /// `download_base/<tag>/<bare asset name>`, with the API's size and SHA-256
+    /// digest as the expected values. The API's `browser_download_url` is never
+    /// used.
     ///
     /// `force_extract` takes the D-013 extraction fallback even when the
     /// AppImage would run (spec 014, R1): the reviewed install path is unchanged
@@ -258,22 +267,87 @@ impl EngineManager {
         cancel: &crate::downloads::CancellationToken,
         progress: &mut dyn FnMut(crate::downloads::InstallProgress),
     ) -> Result<InstalledEngine, Error> {
-        let entry = self
+        if let Some(entry) = self
             .reviewed
             .get_by_version(version)
             .or_else(|| self.reviewed.get_by_tag(version))
-            .ok_or_else(|| Error::UnknownVersion(version.to_owned()))?;
-        let url = format!("{}/{}/{}", self.download_base, entry.tag, entry.asset);
+        {
+            let url = format!("{}/{}/{}", self.download_base, entry.tag, entry.asset);
+            let request = InstallRequest {
+                version: entry.version().to_owned(),
+                tag: Some(entry.tag.clone()),
+                source_url: url.clone(),
+                expected_size: entry.size,
+                expected_sha256: entry.sha256(),
+                reviewed: true,
+                force_extract,
+            };
+            return self.perform_install_with_progress(request, &url, cancel, progress);
+        }
+
+        let release = self.series_release(version)?;
+        let Some(asset) = release.asset else {
+            return Err(Error::UnknownVersion(version.to_owned()));
+        };
+        let Some(digest) = asset.digest else {
+            return Err(Error::UnknownVersion(version.to_owned()));
+        };
+        if asset.size == 0 || !is_bare_filename(&asset.name) {
+            return Err(Error::UnknownVersion(version.to_owned()));
+        }
+        let url = format!("{}/{}/{}", self.download_base, release.tag, asset.name);
         let request = InstallRequest {
-            version: entry.version().to_owned(),
-            tag: Some(entry.tag.clone()),
+            version: release.version.clone(),
+            tag: Some(release.tag.clone()),
             source_url: url.clone(),
-            expected_size: entry.size,
-            expected_sha256: entry.sha256(),
+            expected_size: asset.size,
+            expected_sha256: digest,
             reviewed: true,
             force_extract,
         };
         self.perform_install_with_progress(request, &url, cancel, progress)
+    }
+
+    /// Resolves a series member from the discovery result (spec 118 R4).
+    ///
+    /// The non-forced discovery honours the cache, so a cached list costs no
+    /// request; only when that list came from the cache (or discovery failed)
+    /// and lacks the release is one forced discovery made. Membership is
+    /// checked first, so an unsupported series never touches the network.
+    fn series_release(&self, version: &str) -> Result<DiscoveredRelease, Error> {
+        let member = version.strip_prefix('v').unwrap_or(version);
+        if self.reviewed.series_for_version(member).is_none() {
+            return Err(Error::UnknownVersion(version.to_owned()));
+        }
+        let wanted = format!("v{member}");
+        let find = |outcome: &DiscoveryOutcome| -> Option<DiscoveredRelease> {
+            outcome
+                .releases
+                .iter()
+                .find(|release| {
+                    release.tag == wanted
+                        && release.availability == discovery::Availability::Reviewed
+                })
+                .cloned()
+        };
+
+        let first = self.discover(false);
+        let needs_forced = match &first {
+            Ok(outcome) => {
+                if let Some(release) = find(outcome) {
+                    return Ok(release);
+                }
+                outcome.is_from_cache()
+            }
+            Err(_) => true,
+        };
+        if !needs_forced {
+            return Err(Error::UnknownVersion(version.to_owned()));
+        }
+        // A discovery failure is reported as such: the version may well exist,
+        // DDL just could not confirm it.
+        let forced = self.discover(true)?;
+        find(&forced).ok_or_else(|| Error::UnknownVersion(version.to_owned()))
     }
 
     /// Installs an unreviewed release. Requires `allow_unreviewed == true` and a
@@ -494,11 +568,12 @@ impl EngineManager {
         Ok(engine)
     }
 
-    /// The attribution data for `version` (R9).
+    /// The attribution data for `version` (R9, spec 118 R6).
     ///
-    /// A reviewed version uses its reviewed URLs; an unreviewed installed
-    /// version derives them from its tag; anything else exposes only the
-    /// upstream licence.
+    /// A pinned version uses its reviewed URLs; an accepted-series version uses
+    /// the series licence and the URLs derived from the tag the membership rule
+    /// fixes (`v<version>`); an unreviewed installed version derives them from
+    /// its tag; anything else exposes only the upstream licence.
     ///
     /// # Errors
     ///
@@ -509,6 +584,14 @@ impl EngineManager {
                 license: entry.license.clone(),
                 release_url: Some(entry.release_url.clone()),
                 source_url: Some(entry.source_url.clone()),
+            });
+        }
+        if let Some(series) = self.reviewed.series_for_version(version) {
+            let tag = format!("v{version}");
+            return Ok(Attribution {
+                license: series.license.clone(),
+                release_url: Some(format!("{RELEASE_TAG_BASE}/{tag}")),
+                source_url: Some(format!("{SOURCE_TREE_BASE}/{tag}")),
             });
         }
         let state = self.installed()?;
@@ -716,9 +799,11 @@ impl From<GuardError> for Error {
 
 #[cfg(test)]
 mod tests {
+    use std::sync::Arc;
+
     use super::*;
     use crate::downloads::test_http::{Response, Server, TestDir};
-    use crate::engines::dsda::discovery::CannedApi;
+    use crate::engines::dsda::discovery::{ApiError, ApiResponse, CannedApi};
 
     /// A script that answers `-v` and `--appimage-extract` like DSDA-Doom.
     const HAPPY_APPIMAGE: &str = r#"#!/bin/sh
@@ -1371,12 +1456,260 @@ exit 1
         );
     }
 
+    /// Spec 118 A4/R6: an accepted-series version gets the series licence and
+    /// the tag-derived URLs, without any installed state.
+    #[test]
+    fn attribution_for_a_series_version_uses_the_series_licence_and_tag_urls() {
+        let temp = TestDir::new("attribution-series");
+        let manager = manager(temp.path());
+        let series = manager.attribution("0.30.2").expect("series");
+        assert_eq!(series.license, "GPL-2.0-or-later");
+        assert_eq!(
+            series.release_url.as_deref(),
+            Some("https://github.com/dsda-org/dsda-doom/releases/tag/v0.30.2")
+        );
+        assert_eq!(
+            series.source_url.as_deref(),
+            Some("https://github.com/dsda-org/dsda-doom/tree/v0.30.2")
+        );
+
+        // A pinned version keeps the values from its own entry.
+        let pinned = manager.attribution("0.30.1").expect("pinned");
+        assert_eq!(
+            pinned.release_url.as_deref(),
+            Some("https://github.com/dsda-org/dsda-doom/releases/tag/v0.30.1")
+        );
+        // Another series is not attributed as accepted.
+        let other = manager.attribution("0.31.0").expect("other");
+        assert_eq!(other.license, ENGINE_LICENSE);
+        assert!(other.release_url.is_none());
+    }
+
     #[test]
     fn reviewed_install_uses_the_download_base_override() {
         let temp = TestDir::new("base-override");
         let (server, _, _) = serve(HAPPY_APPIMAGE);
         let manager = manager(temp.path()).with_download_base(server.url(""));
         assert_eq!(manager.download_base, server.url(""));
+    }
+
+    /// Spec 118 A3: a canonical series asset name and the scenario's digest.
+    const SERIES_APPIMAGE: &str = r#"#!/bin/sh
+case "$1" in
+  -v) echo "dsda-doom v0.30.2"; exit 0 ;;
+  --appimage-extract)
+    mkdir -p squashfs-root
+    cat > squashfs-root/AppRun <<'RUN'
+#!/bin/sh
+echo "dsda-doom v0.30.2"
+RUN
+    chmod +x squashfs-root/AppRun
+    exit 0 ;;
+esac
+exit 1
+"#;
+
+    /// One recorded-style release body for the fake discovery API. The
+    /// `browser_download_url` is hostile on purpose: an accepted-series install
+    /// must build the URL from the download base instead.
+    fn series_body(
+        asset: &str,
+        size: u64,
+        digest: Option<&Sha256>,
+        browser_download_url: &str,
+    ) -> String {
+        let digest = digest.map_or_else(
+            || "null".to_owned(),
+            |sha| format!("\"sha256:{}\"", sha.to_hex()),
+        );
+        format!(
+            r#"[
+  {{
+    "tag_name": "v0.30.2",
+    "draft": false,
+    "prerelease": false,
+    "published_at": "2026-12-02T12:00:00Z",
+    "html_url": "https://github.com/dsda-org/dsda-doom/releases/tag/v0.30.2",
+    "assets": [
+      {{
+        "name": "{asset}",
+        "size": {size},
+        "browser_download_url": "{browser_download_url}",
+        "digest": {digest}
+      }}
+    ]
+  }}
+]"#
+        )
+    }
+
+    /// Seeds the discovery cache so a non-forced discovery makes no request.
+    fn seed_discovery(root: &Path, body: &str) {
+        let path = dirs(root).cache.join(CACHE_DIR).join(CACHE_FILE);
+        fs::create_dir_all(path.parent().unwrap()).unwrap();
+        let cache = discovery::CachedReleases {
+            schema_version: discovery::CACHE_SCHEMA_VERSION,
+            etag: Some("W/\"seed\"".to_owned()),
+            fetched_at: 900,
+            body: body.to_owned(),
+        };
+        fs::write(&path, serde_json::to_string(&cache).unwrap()).unwrap();
+    }
+
+    /// A [`CannedApi`] the test can keep inspecting after the manager took
+    /// ownership of the transport.
+    struct SharedApi(Arc<CannedApi>);
+
+    impl ReleaseApi for SharedApi {
+        fn fetch(&self, if_none_match: Option<&str>) -> Result<ApiResponse, ApiError> {
+            self.0.fetch(if_none_match)
+        }
+    }
+
+    fn series_manager(root: &Path, api: Arc<CannedApi>, download_base: String) -> EngineManager {
+        EngineManager::with_parts(
+            dirs(root),
+            ReviewedList::embedded(),
+            Box::new(SharedApi(api)),
+            Box::new(FixedClock(1000)),
+        )
+        .with_http_for_tests()
+        .with_download_base(download_base)
+    }
+
+    #[test]
+    fn an_accepted_series_release_installs_from_the_cache_with_the_api_digest() {
+        let temp = TestDir::new("install-series");
+        let (server, hash, length) = serve(SERIES_APPIMAGE);
+        let asset = "dsda-doom-0.30.2-linux-x86_64.appimage";
+        seed_discovery(
+            temp.path(),
+            &series_body(
+                asset,
+                length,
+                Some(&hash),
+                "http://169.254.169.254/evil.appimage",
+            ),
+        );
+        let api = Arc::new(CannedApi::new());
+        let manager = series_manager(temp.path(), Arc::clone(&api), server.url(""));
+
+        let engine = manager.install_reviewed("0.30.2").expect("series install");
+        assert_eq!(engine.version, "0.30.2");
+        assert!(api.requests().is_empty(), "the cache answered: no request");
+        assert!(engine.reviewed, "the series install is a reviewed install");
+        assert_eq!(engine.origin, Origin::Downloaded);
+        assert_eq!(engine.tag.as_deref(), Some("v0.30.2"));
+        assert_eq!(engine.sha256, hash.to_hex(), "the API digest is verified");
+        assert_eq!(
+            engine.source_url.as_deref(),
+            Some(format!("{}/v0.30.2/{asset}", server.url("")).as_str()),
+            "the URL is built from the download base, never the API's own URL"
+        );
+        assert_eq!(
+            manager.installed().unwrap().active.as_deref(),
+            Some("0.30.2")
+        );
+        assert_no_staging(temp.path());
+    }
+
+    #[test]
+    fn a_series_install_without_a_cache_forces_one_discovery() {
+        let temp = TestDir::new("install-series-forced");
+        let (server, hash, length) = serve(SERIES_APPIMAGE);
+        let asset = "dsda-doom-0.30.2-linux-x86_64.appimage";
+        // A fresh cache that predates 0.30.2: the version is missing.
+        seed_discovery(
+            temp.path(),
+            include_str!("../../../tests/fixtures/engines/releases.json"),
+        );
+        let api = Arc::new(CannedApi::new());
+        api.push(discovery::ApiResponse {
+            status: 200,
+            etag: Some("W/\"new\"".to_owned()),
+            body: series_body(
+                asset,
+                length,
+                Some(&hash),
+                "https://github.com/dsda-org/dsda-doom/releases/download/v0.30.2/x",
+            ),
+        });
+        let manager = series_manager(temp.path(), Arc::clone(&api), server.url(""));
+
+        let engine = manager.install_reviewed("0.30.2").expect("series install");
+        assert_eq!(engine.version, "0.30.2");
+        assert_eq!(
+            api.requests(),
+            vec![Some("W/\"seed\"".to_owned())],
+            "exactly one forced discovery, with the stored ETag"
+        );
+    }
+
+    #[test]
+    fn a_series_install_size_or_hash_mismatch_leaves_no_partial_state() {
+        let asset = "dsda-doom-0.30.2-linux-x86_64.appimage";
+        for (label, size_delta, wrong_hash) in [("size", 1_i64, false), ("hash", 0_i64, true)] {
+            let temp = TestDir::new(&format!("install-series-{label}"));
+            let (server, hash, length) = serve(SERIES_APPIMAGE);
+            let expected_size = length.checked_add_signed(size_delta).unwrap();
+            let digest = if wrong_hash {
+                Sha256::of(b"different")
+            } else {
+                hash
+            };
+            seed_discovery(
+                temp.path(),
+                &series_body(asset, expected_size, Some(&digest), &server.url("/f")),
+            );
+            let manager = series_manager(temp.path(), Arc::new(CannedApi::new()), server.url(""));
+
+            let error = manager.install_reviewed("0.30.2").unwrap_err();
+            assert!(matches!(error, Error::Install(_)), "{label}: {error}");
+            assert!(!dirs(temp.path()).engines.join("0.30.2").exists());
+            assert!(manager.installed().unwrap().entries().is_empty());
+            assert_no_staging(temp.path());
+        }
+    }
+
+    #[test]
+    fn a_series_release_without_a_digest_is_unknown() {
+        let temp = TestDir::new("install-series-nodigest");
+        let (server, _, length) = serve(SERIES_APPIMAGE);
+        seed_discovery(
+            temp.path(),
+            &series_body(
+                "dsda-doom-0.30.2-linux-x86_64.appimage",
+                length,
+                None,
+                &server.url("/f"),
+            ),
+        );
+        let manager = series_manager(temp.path(), Arc::new(CannedApi::new()), server.url(""));
+        let error = manager.install_reviewed("0.30.2").unwrap_err();
+        assert!(matches!(error, Error::UnknownVersion(_)), "{error}");
+        assert!(!dirs(temp.path()).engines.join("0.30.2").exists());
+    }
+
+    #[test]
+    fn a_version_outside_every_series_is_rejected_without_a_request() {
+        let temp = TestDir::new("install-series-unknown");
+        let api = Arc::new(CannedApi::new());
+        let manager = series_manager(
+            temp.path(),
+            Arc::clone(&api),
+            "http://127.0.0.1:9".to_owned(),
+        );
+        for version in ["0.31.0", "0.30.2-rc1", "0.30.2.1"] {
+            assert!(
+                matches!(
+                    manager.install_reviewed(version),
+                    Err(Error::UnknownVersion(_))
+                ),
+                "{version}"
+            );
+        }
+        // Membership is checked before any discovery.
+        assert_eq!(api.requests(), Vec::new());
     }
 
     #[test]

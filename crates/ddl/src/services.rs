@@ -646,6 +646,9 @@ pub enum Command {
     Local(LocalCommand),
     Startup,
     InstallEngine(String),
+    /// Spec 118 R8: install the newest `Reviewed` version discovery offers
+    /// (cache honoured), falling back to the newest pinned entry.
+    InstallNewestEngine,
     Scan(Option<PathBuf>),
     Choose(PathBuf, String),
     RemoveFolder(PathBuf),
@@ -2437,6 +2440,60 @@ impl Services {
             .map(|()| Refresh::Full)
     }
 
+    /// Installs `version` through the reviewed path and makes it active
+    /// (spec 004 R4/R7). Pinned and accepted-series versions take the same
+    /// route; the manager resolves which values it uses.
+    fn install_engine_command(
+        &mut self,
+        version: &str,
+        cancel: &CancellationToken,
+        emit: &mut dyn FnMut(Event),
+    ) -> Result<(), Problem> {
+        let engine = self
+            .engine
+            .install_reviewed_with_progress(version, false, cancel, &mut |p| {
+                emit(Event::Progress(p))
+            })
+            .map_err(|e| {
+                let kind = match &e {
+                    dsda::Error::Install(dsda::InstallError::Download(d)) => download_error(d),
+                    // A host-runtime failure gets its own, actionable problem so
+                    // the UI can name the cause (spec 014 follow-up).
+                    dsda::Error::Install(dsda::InstallError::Smoke(smoke)) => {
+                        match smoke.as_ref() {
+                            dsda::SmokeError::Runtime(runtime) => {
+                                Problem::EngineRuntime(runtime.clone())
+                            }
+                            _ => Problem::Engine,
+                        }
+                    }
+                    _ => Problem::Engine,
+                };
+                logged(kind, e)
+            })?;
+        self.engine
+            .select_engine(&engine.version)
+            .map_err(|e| logged(Problem::Engine, e))
+    }
+
+    /// The newest `Reviewed` version a non-forced discovery offers, newest
+    /// first by numeric comparison, or the newest pinned entry when discovery
+    /// fails or offers nothing (spec 118 R8).
+    fn newest_reviewed_version(&self) -> String {
+        self.engine
+            .discover(false)
+            .ok()
+            .and_then(|outcome| {
+                outcome
+                    .releases
+                    .iter()
+                    .filter(|release| matches!(release.availability, dsda::Availability::Reviewed))
+                    .map(|release| release.version.clone())
+                    .max_by(|a, b| dsda::compare_versions(a, b))
+            })
+            .unwrap_or_else(|| self.engine.reviewed().newest().version().to_owned())
+    }
+
     /// The whole-command path: every command that needs a snapshot afterwards.
     fn execute_full(
         &mut self,
@@ -2481,33 +2538,14 @@ impl Services {
                 self.scan(None, cancel, emit)?;
             }
             Command::InstallEngine(version) => {
-                self.engine
-                    .install_reviewed_with_progress(&version, false, cancel, &mut |p| {
-                        emit(Event::Progress(p))
-                    })
-                    .map_err(|e| {
-                        let kind = match &e {
-                            dsda::Error::Install(dsda::InstallError::Download(d)) => {
-                                download_error(d)
-                            }
-                            // A host-runtime failure gets its own, actionable
-                            // problem so the UI can name the cause (spec 014
-                            // follow-up).
-                            dsda::Error::Install(dsda::InstallError::Smoke(smoke)) => {
-                                match smoke.as_ref() {
-                                    dsda::SmokeError::Runtime(runtime) => {
-                                        Problem::EngineRuntime(runtime.clone())
-                                    }
-                                    _ => Problem::Engine,
-                                }
-                            }
-                            _ => Problem::Engine,
-                        };
-                        logged(kind, e)
-                    })?;
-                self.engine
-                    .select_engine(&version)
-                    .map_err(|e| logged(Problem::Engine, e))?;
+                self.install_engine_command(&version, cancel, emit)?;
+            }
+            // Spec 118 R8: no hard-coded version. First run and the empty-engine
+            // Settings action install the newest reviewed release a (cached)
+            // discovery offers, falling back to the newest pinned entry.
+            Command::InstallNewestEngine => {
+                let version = self.newest_reviewed_version();
+                self.install_engine_command(&version, cancel, emit)?;
             }
             Command::Scan(folder) => self.scan(folder, cancel, emit)?,
             Command::Choose(path, variant) => {
@@ -2731,14 +2769,29 @@ impl Services {
                 if cancel.is_cancelled() {
                     return Err(Problem::Cancelled);
                 }
-                emit(Event::Updates(
-                    result
-                        .releases
-                        .iter()
-                        .filter(|r| matches!(r.availability, dsda::Availability::Reviewed))
-                        .map(|r| r.version.clone())
-                        .collect(),
-                ));
+                // Spec 118 R7: only versions newer than the active engine, newest
+                // first by numeric comparison. The button then targets the first
+                // one, never the version that is already installed.
+                let active = self
+                    .engine
+                    .active_engine()
+                    .ok()
+                    .flatten()
+                    .map(|engine| engine.version);
+                let mut versions: Vec<String> = result
+                    .releases
+                    .iter()
+                    .filter(|r| matches!(r.availability, dsda::Availability::Reviewed))
+                    .filter(|r| {
+                        active
+                            .as_deref()
+                            .is_none_or(|active| dsda::compare_versions(&r.version, active).is_gt())
+                    })
+                    .map(|r| r.version.clone())
+                    .collect();
+                versions.sort_by(|a, b| dsda::compare_versions(b, a));
+                versions.dedup();
+                emit(Event::Updates(versions));
             }
             Command::Rollback => {
                 self.engine
@@ -6607,5 +6660,312 @@ mod progress_tests {
             panic!("the base-game stats must be read: {progress:?}");
         };
         assert_eq!((recorded.completed, recorded.total), (12, 18));
+    }
+}
+
+/// Spec 118 A5: the update offer and the first-install choice, driven through
+/// `Services` against a fake release API and a loopback download server.
+#[cfg(test)]
+mod engine_series_tests {
+    use super::*;
+    use ddl_core::downloads::Sha256;
+    use ddl_core::downloads::test_http::{Response, Server};
+    use ddl_core::engines::dsda;
+    use std::sync::Arc;
+
+    /// An AppImage-shaped script that reports the version it is built for.
+    fn appimage(version: &str) -> String {
+        format!(
+            r#"#!/bin/sh
+if [ "$1" = "-v" ]; then echo "dsda-doom v{version}"; exit 0; fi
+exit 1
+"#
+        )
+    }
+
+    fn environment(
+        root: &Path,
+        api: Arc<dsda::CannedApi>,
+        reviewed: dsda::ReviewedList,
+        engine_base: String,
+    ) -> Environment {
+        let home = root.join("home");
+        fs::create_dir_all(&home).unwrap();
+        let paths = ddl_core::platform::paths::resolve(&|key: &str| {
+            (key == "HOME").then(|| home.display().to_string())
+        })
+        .unwrap();
+        Environment {
+            paths,
+            home,
+            screen: None,
+            test: Some(Arc::new(TestEnvironment {
+                api,
+                catalog: Catalog::embedded(),
+                engine_base,
+                catalog_url: String::new(),
+                reviewed,
+                runner: Arc::new(dsda::FakeEngineRunner::new(dsda::LaunchExit::Clean)),
+                engine_response_timeout: None,
+                soundfont_members: None,
+            })),
+        }
+    }
+
+    /// The embedded list plus a 0.29.9 pin, so a series build still has one
+    /// pinned entry that the tests never install.
+    fn series_list() -> dsda::ReviewedList {
+        dsda::ReviewedList::parse(
+            r#"
+schema_version = 1
+
+[[version]]
+tag = "v0.29.9"
+asset = "dsda-doom-0.29.9-linux-x86_64.appimage"
+size = 1
+sha256 = "0000000000000000000000000000000000000000000000000000000000000000"
+license = "GPL-2.0-or-later"
+release_url = "https://example.invalid/r"
+source_url = "https://example.invalid/s"
+
+[[series]]
+series = "0.30"
+stats_version = 1
+license = "GPL-2.0-or-later"
+"#,
+        )
+        .expect("valid series list")
+    }
+
+    /// One recorded-style release, with the served script's real size and hash.
+    fn release(tag: &str, size: u64, digest: &Sha256) -> String {
+        let version = tag.trim_start_matches('v');
+        format!(
+            r#"{{
+    "tag_name": "{tag}",
+    "draft": false,
+    "prerelease": false,
+    "published_at": "2026-12-02T12:00:00Z",
+    "html_url": "https://github.com/dsda-org/dsda-doom/releases/tag/{tag}",
+    "assets": [
+      {{
+        "name": "dsda-doom-{version}-linux-x86_64.appimage",
+        "size": {size},
+        "browser_download_url": "https://example.invalid/{version}/hostile.appimage",
+        "digest": "sha256:{}"
+      }}
+    ]
+  }}"#,
+            digest.to_hex()
+        )
+    }
+
+    fn releases(entries: &[String]) -> String {
+        format!("[{}]", entries.join(","))
+    }
+
+    fn run(s: &mut Services, command: Command) -> Result<Refresh, Problem> {
+        s.execute(command, &CancellationToken::new(), &mut |_| {})
+    }
+
+    #[test]
+    fn the_update_offer_lists_only_newer_reviewed_versions_newest_first() {
+        let temp = tempfile::tempdir().unwrap();
+        let api = Arc::new(dsda::CannedApi::new());
+        let mut s = Services::open(environment(
+            temp.path(),
+            Arc::clone(&api),
+            dsda::ReviewedList::embedded(),
+            String::new(),
+        ))
+        .unwrap();
+        seed_active(&s, "0.30.1");
+
+        // 0.30.10 sorts after 0.30.2, and the installed 0.30.1 is not offered.
+        let mut upgraded = vec![release("v0.30.1", 1, &Sha256::of(b"a"))];
+        for (tag, size) in [("v0.30.2", 2_u64), ("v0.30.10", 3_u64)] {
+            upgraded.push(release(tag, size, &Sha256::of(tag.as_bytes())));
+        }
+        api.push(dsda::ApiResponse {
+            status: 200,
+            etag: Some("W/\"two\"".to_owned()),
+            body: releases(&upgraded),
+        });
+        let mut seen = None;
+        s.execute(Command::Updates, &CancellationToken::new(), &mut |event| {
+            if let Event::Updates(list) = event {
+                seen = Some(list);
+            }
+        })
+        .expect("updates");
+        assert_eq!(seen, Some(vec!["0.30.10".to_owned(), "0.30.2".to_owned()]));
+    }
+
+    #[test]
+    fn the_update_button_targets_the_newest_newer_version_and_installs_it() {
+        let temp = tempfile::tempdir().unwrap();
+        let script = appimage("0.30.2");
+        let size = script.len() as u64;
+        let hash = Sha256::of(script.as_bytes());
+        let server = Server::start(move |_req| Response::ok(script.clone()));
+        let api = Arc::new(dsda::CannedApi::new());
+        api.push(dsda::ApiResponse {
+            status: 200,
+            etag: Some("W/\"one\"".to_owned()),
+            body: releases(&[release("v0.30.2", size, &hash)]),
+        });
+        let mut s = Services::open(environment(
+            temp.path(),
+            Arc::clone(&api),
+            dsda::ReviewedList::embedded(),
+            server.url(""),
+        ))
+        .unwrap();
+        seed_active(&s, "0.30.1");
+
+        // The Settings button starts `InstallEngine(updates.first())`.
+        let mut offered = None;
+        s.execute(Command::Updates, &CancellationToken::new(), &mut |event| {
+            if let Event::Updates(list) = event {
+                offered = Some(list);
+            }
+        })
+        .expect("updates");
+        let newest = offered.expect("an Updates event").into_iter().next();
+        assert_eq!(newest.as_deref(), Some("0.30.2"));
+
+        run(&mut s, Command::InstallEngine(newest.unwrap())).expect("install");
+        let state = s.engine.installed().expect("state");
+        assert_eq!(state.active.as_deref(), Some("0.30.2"));
+        assert_eq!(state.get("0.30.2").map(|e| e.reviewed), Some(true));
+    }
+
+    #[test]
+    fn an_up_to_date_engine_offers_no_update() {
+        let temp = tempfile::tempdir().unwrap();
+        let api = Arc::new(dsda::CannedApi::new());
+        api.push(dsda::ApiResponse {
+            status: 200,
+            etag: Some("W/\"one\"".to_owned()),
+            body: releases(&[release("v0.30.2", 1, &Sha256::of(b"a"))]),
+        });
+        let mut s = Services::open(environment(
+            temp.path(),
+            Arc::clone(&api),
+            dsda::ReviewedList::embedded(),
+            String::new(),
+        ))
+        .unwrap();
+        seed_active(&s, "0.30.2");
+
+        let mut seen = None;
+        s.execute(Command::Updates, &CancellationToken::new(), &mut |event| {
+            if let Event::Updates(list) = event {
+                seen = Some(list);
+            }
+        })
+        .expect("updates");
+        assert_eq!(
+            seen,
+            Some(Vec::new()),
+            "the runtime then shows the existing 'no reviewed update' text"
+        );
+    }
+
+    #[test]
+    fn first_install_picks_the_newest_reviewed_release_from_discovery() {
+        let temp = tempfile::tempdir().unwrap();
+        let script = appimage("0.30.2");
+        let size = script.len() as u64;
+        let hash = Sha256::of(script.as_bytes());
+        let server = Server::start(move |_req| Response::ok(script.clone()));
+        let api = Arc::new(dsda::CannedApi::new());
+        api.push(dsda::ApiResponse {
+            status: 200,
+            etag: Some("W/\"one\"".to_owned()),
+            body: releases(&[release("v0.30.2", size, &hash)]),
+        });
+        let mut s = Services::open(environment(
+            temp.path(),
+            Arc::clone(&api),
+            series_list(),
+            server.url(""),
+        ))
+        .unwrap();
+
+        run(&mut s, Command::InstallNewestEngine).expect("first install");
+        let state = s.engine.installed().expect("state");
+        assert_eq!(state.active.as_deref(), Some("0.30.2"));
+        assert_eq!(
+            api.requests().len(),
+            1,
+            "one discovery; the install reuses its cache"
+        );
+    }
+
+    #[test]
+    fn first_install_falls_back_to_the_pinned_newest_when_discovery_fails() {
+        let temp = tempfile::tempdir().unwrap();
+        let script = appimage("0.30.1");
+        let size = script.len() as u64;
+        let hash = Sha256::of(script.as_bytes());
+        let server = Server::start(move |_req| Response::ok(script.clone()));
+        // No canned response and no cache: discovery fails with an offline error.
+        let api = Arc::new(dsda::CannedApi::new());
+        let reviewed = dsda::ReviewedList::parse(&format!(
+            r#"
+schema_version = 1
+
+[[version]]
+tag = "v0.30.1"
+asset = "dsda-doom-0.30.1-linux-x86_64.appimage"
+size = {size}
+sha256 = "{}"
+license = "GPL-2.0-or-later"
+release_url = "https://example.invalid/r"
+source_url = "https://example.invalid/s"
+
+[[series]]
+series = "0.30"
+stats_version = 1
+license = "GPL-2.0-or-later"
+"#,
+            hash.to_hex()
+        ))
+        .expect("list");
+        let mut s = Services::open(environment(
+            temp.path(),
+            Arc::clone(&api),
+            reviewed,
+            server.url(""),
+        ))
+        .unwrap();
+
+        run(&mut s, Command::InstallNewestEngine).expect("pinned fallback install");
+        let state = s.engine.installed().expect("state");
+        assert_eq!(state.active.as_deref(), Some("0.30.1"));
+        assert_eq!(
+            state.get("0.30.1").map(|e| e.sha256.clone()),
+            Some(hash.to_hex())
+        );
+    }
+
+    /// Only the update tests need an installed engine; the path is never
+    /// executed.
+    fn seed_active(s: &Services, version: &str) {
+        let mut state = dsda::InstalledState::new();
+        state.insert(dsda::InstalledEngine {
+            version: version.to_owned(),
+            path: s.env.paths.data.join("engines/dsda-doom").join(version),
+            mode: dsda::Mode::Appimage,
+            sha256: "00".repeat(32),
+            source_url: None,
+            tag: Some(format!("v{version}")),
+            reviewed: true,
+            origin: dsda::Origin::Downloaded,
+            installed_at: 1,
+        });
+        state.active = Some(version.to_owned());
+        state.save(&s.engine.state_path()).expect("seed state");
     }
 }

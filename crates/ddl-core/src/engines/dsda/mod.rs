@@ -49,7 +49,7 @@ pub use plan::{
 };
 pub use reviewed::{
     EMBEDDED_LIST, ListError, RELEASE_DOWNLOAD_BASE, RELEASE_TAG_BASE, ReviewedList,
-    ReviewedVersion, SOURCE_TREE_BASE, SUPPORTED_STATS_VERSION,
+    ReviewedSeries, ReviewedVersion, SOURCE_TREE_BASE, SUPPORTED_STATS_VERSION, compare_versions,
 };
 pub use runner::{
     EngineRunner, FakeEngineRunner, LaunchError, LaunchExit, LaunchOutcome, RealEngineRunner,

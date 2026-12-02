@@ -454,6 +454,40 @@ fn an_unreadable_or_invalid_file_is_unavailable() {
     );
 }
 
+/// Spec 118 A4/R5: an accepted-series version passes the engine gate, a
+/// prerelease or another series does not.
+#[test]
+fn a_series_member_imports_stats_but_a_prerelease_or_another_series_does_not() {
+    let temp = data_dir();
+    let profile_data = temp.path().join("profiles/one/data");
+    let organized = profile_data.join("dsda_doom_data/doom2");
+    std::fs::create_dir_all(&organized).unwrap();
+    std::fs::write(organized.join("stats.txt"), ABANDON).unwrap();
+    let iwad = PathBuf::from("/iwads/doom2.wad");
+    let files: Vec<PathBuf> = Vec::new();
+    let request = Request {
+        profile_data_dir: &profile_data,
+        iwad: &iwad,
+        files: &files,
+        patches: &[],
+        engine_version: "0.30.2",
+        exclude_maps: &[],
+    };
+    assert!(matches!(request.read(), Progress::Recorded(_)));
+
+    for version in ["0.30.2-rc1", "0.31.0"] {
+        let mut other = request;
+        other.engine_version = version;
+        assert!(
+            matches!(
+                other.read(),
+                Progress::Unavailable(Unavailable::UnsupportedEngine { .. })
+            ),
+            "{version}"
+        );
+    }
+}
+
 #[test]
 fn an_oversize_file_is_unavailable_before_reading() {
     let temp = data_dir();

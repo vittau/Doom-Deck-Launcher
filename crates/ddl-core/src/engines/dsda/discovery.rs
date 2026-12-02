@@ -166,6 +166,12 @@ pub fn parse_digest(digest: Option<&str>) -> Option<Sha256> {
 }
 
 /// Classifies one API release, or `None` for a draft or prerelease.
+///
+/// A pinned tag is `Reviewed` as before. A stable release accepted by a series
+/// (`v0.30.<digits>`, spec 118 R2) is `Reviewed` too, but only when it carries a
+/// Linux AppImage and a parsable SHA-256 digest (spec 118 R3): without the
+/// digest DDL cannot verify the download, so the release stays `Unreviewed` and
+/// is never offered by default.
 #[must_use]
 pub fn classify_release(release: &GhRelease, reviewed: &ReviewedList) -> Option<DiscoveredRelease> {
     if release.draft || release.prerelease {
@@ -175,7 +181,10 @@ pub fn classify_release(release: &GhRelease, reviewed: &ReviewedList) -> Option<
     let asset = select_linux_appimage(&release.assets);
     let availability = if asset.is_none() {
         Availability::Unsupported
-    } else if reviewed.contains_tag(&release.tag_name) {
+    } else if reviewed.contains_tag(&release.tag_name)
+        || (reviewed.series_for_tag(&release.tag_name).is_some()
+            && asset.is_some_and(|asset| parse_digest(asset.digest.as_deref()).is_some()))
+    {
         Availability::Reviewed
     } else {
         Availability::Unreviewed
@@ -848,6 +857,89 @@ mod tests {
         assert!(select_linux_appimage(&assets("dsda-doom-0.30.1-linux-x86_64.appimage")).is_some());
         assert!(select_linux_appimage(&assets("dsda-doom-0.29.3-Linux.appimage")).is_some());
         assert!(select_linux_appimage(&assets("dsda-doom-0.30.1-win-x64.zip")).is_none());
+    }
+
+    /// Spec 118 A2/R3: a recorded-style 0.30.2 response, classified against the
+    /// embedded list.
+    #[test]
+    fn a_series_member_with_a_digest_is_reviewed() {
+        const SERIES_FIXTURE: &str =
+            include_str!("../../../tests/fixtures/engines/releases-0.30.2.json");
+        let api = CannedApi::new();
+        api.push(ok(SERIES_FIXTURE, "W/\"series\""));
+        let dir = tempfile::tempdir().unwrap();
+        let outcome = refresh(
+            &api,
+            &reviewed(),
+            &cache_path(dir.path()),
+            &clock_at(2000),
+            false,
+        )
+        .expect("refresh");
+
+        let by_tag = |tag: &str| {
+            outcome
+                .releases
+                .iter()
+                .find(|release| release.tag == tag)
+                .unwrap_or_else(|| panic!("{tag} is in the fixture: {:?}", outcome.releases))
+        };
+
+        let released = by_tag("v0.30.2");
+        assert_eq!(released.availability, Availability::Reviewed);
+        assert!(!released.is_unreviewed());
+        let asset = released.asset.as_ref().expect("Linux AppImage");
+        assert_eq!(asset.name, "dsda-doom-0.30.2-linux-x86_64.appimage");
+        assert_eq!(asset.size, 19_765_752);
+        assert_eq!(
+            asset.digest,
+            Sha256::parse_hex("f2574e2086d44bb09ed99e94dcd3ad9cb7b38fca23591cee8d78b526bb205d0f")
+        );
+
+        // The pinned v0.30.1 keeps its entry; the series does not replace it.
+        let pinned = by_tag("v0.30.1");
+        assert_eq!(pinned.availability, Availability::Reviewed);
+        assert_eq!(
+            reviewed().get_by_tag("v0.30.1").unwrap().version(),
+            pinned.version
+        );
+
+        // A series member upstream published without a digest is never offered
+        // by default.
+        let no_digest = by_tag("v0.30.3");
+        assert_eq!(no_digest.availability, Availability::Unreviewed);
+
+        // Another series stays unreviewed until the owner extends the rule.
+        assert_eq!(by_tag("v0.31.0").availability, Availability::Unreviewed);
+
+        // The prerelease is filtered out by classification itself.
+        assert!(
+            outcome
+                .releases
+                .iter()
+                .all(|release| release.tag != "v0.30.2-rc1")
+        );
+    }
+
+    /// Spec 118 A2: membership alone is not enough; the digest is required.
+    #[test]
+    fn series_membership_without_a_digest_stays_unreviewed() {
+        let release = GhRelease {
+            tag_name: "v0.30.2".to_owned(),
+            draft: false,
+            prerelease: false,
+            published_at: None,
+            html_url: None,
+            assets: vec![GhAsset {
+                name: "dsda-doom-0.30.2-linux-x86_64.appimage".to_owned(),
+                size: 19_765_752,
+                browser_download_url: "https://example.invalid/x".to_owned(),
+                digest: Some("md5:abc".to_owned()),
+            }],
+        };
+        let classified = classify_release(&release, &reviewed()).expect("stable release");
+        assert_eq!(classified.availability, Availability::Unreviewed);
+        assert!(classified.asset.unwrap().digest.is_none());
     }
 
     #[test]
