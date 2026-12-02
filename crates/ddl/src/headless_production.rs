@@ -369,6 +369,15 @@ pub(super) fn scene() -> Scene {
     );
     let exit = Arc::new(std::sync::atomic::AtomicI32::new(255));
     let api = Arc::new(dsda::CannedApi::new());
+    // Spec 118 R8: the explicit first install (first run, empty-engine Settings)
+    // now makes one non-forced discovery. An empty list is the deterministic
+    // "nothing to offer" answer, so DDL falls back to the pinned v0.30.1 and
+    // every later screenshot and version stays unchanged.
+    api.push(dsda::ApiResponse {
+        status: 200,
+        etag: Some("W/\"fixture\"".into()),
+        body: "[]".into(),
+    });
     let test = Arc::new(TestEnvironment {
         api: api.clone(),
         catalog,
@@ -416,6 +425,7 @@ pub(super) fn scene() -> Scene {
 /// install → cancel → retry path.
 pub(super) fn first_run(scene: &Scene, capture: Captures) {
     let Scene {
+        api,
         paths,
         env,
         engine_gate,
@@ -429,6 +439,11 @@ pub(super) fn first_run(scene: &Scene, capture: Captures) {
     idle(&state);
     assert_eq!(state.borrow().screen, Screen::FirstRun);
     assert!(paths.config.join("dsda/active.cfg").is_file());
+    // Spec 118 R8 guard, startup half: bringing DDL up checks no releases.
+    assert!(
+        api.requests().is_empty(),
+        "startup never checks online releases"
+    );
     capture("010-first-run.png");
     for (screen, name) in [
         (Screen::Home, "010-home-empty.png"),
@@ -475,6 +490,14 @@ pub(super) fn first_run(scene: &Scene, capture: Captures) {
     idle(&state);
     assert_eq!(state.borrow().screen, Screen::FirstRun);
     assert!(state.borrow().snapshot.as_ref().unwrap().engine.is_some());
+    // Spec 118 R8 guard, install half: exactly one non-forced discovery for the
+    // first install; the retry is served by the 24 h cache, and the fallback to
+    // the pinned v0.30.1 is what installs.
+    assert_eq!(
+        api.requests(),
+        vec![None],
+        "one non-forced discovery for the first install, nothing more"
+    );
 }
 
 /// Spec 010: the controller browser, bounded scan and explicit ambiguity choice.
@@ -1196,6 +1219,9 @@ pub(super) fn settings_rows(scene: &Scene, capture: Captures) {
     let Scene { api, .. } = scene;
     let ui = &scene.ui;
     let state = scene.state.clone();
+    // Spec 118 R8 guard, local half: the first install in the replayed journey
+    // made its one discovery; nothing after it may check online releases.
+    let requests = api.requests().len();
     // Spec 019 R5/A3: the catalog rows render headlessly and the automatic
     // toggle persists (default on).
     let catalog_row = ui
@@ -1252,6 +1278,11 @@ pub(super) fn settings_rows(scene: &Scene, capture: Captures) {
     assert_eq!(
         ui.get_nodes().iter().find(|n| n.id == 74).unwrap().detail,
         "On"
+    );
+    assert_eq!(
+        api.requests().len(),
+        requests,
+        "the catalog toggle is local: no release request"
     );
     for (focus, name) in [
         (3, "010-settings-folders.png"),
@@ -1357,9 +1388,10 @@ pub(super) fn settings_rows(scene: &Scene, capture: Captures) {
     );
     state.borrow_mut().focus = 1;
     state.borrow_mut().sync(ui);
-    assert!(
-        api.requests().is_empty(),
-        "startup and local actions never check online releases"
+    assert_eq!(
+        api.requests().len(),
+        requests,
+        "settings rows and local actions never check online releases"
     );
 }
 
@@ -1384,7 +1416,9 @@ pub(super) fn engine_updates_and_dialogs(scene: &Scene, capture: Captures) {
     });
     ui.invoke_clicked(70);
     idle(&state);
-    assert_eq!(api.requests().len(), 2);
+    // Spec 118 R8: one of the three requests is the replay's first install
+    // discovery; the other two are the offline attempt and this empty answer.
+    assert_eq!(api.requests().len(), 3);
     let mut installed = dsda::InstalledState::load(
         &dsda::EngineDirs::for_paths(paths)
             .engines
