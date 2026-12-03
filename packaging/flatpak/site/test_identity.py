@@ -142,6 +142,8 @@ class IdentityTests(unittest.TestCase):
         workflow = (ROOT / ".github/workflows/project-site.yml").read_text()
         steps = workflow.split("      - name: ")[1:]
         gated = [step for step in steps if "if: steps.publication.outputs.ready == 'true'" in step]
-        self.assertEqual(len(gated), 6)
+        # Validate, publish, request, wait, verify (the Cloudflare purge was
+        # removed under D-047).
+        self.assertEqual(len(gated), 5)
         self.assertIn("Page refresh deferred:", workflow)
 
