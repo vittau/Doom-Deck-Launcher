@@ -51,7 +51,6 @@ export global WiringStrings {
     out property <string> ready-checks: @tr("Readiness checks");
     out property <string> found-game: @tr("{} found", root.value);
     out property <string> missing-game: @tr("{} missing", root.value);
-    out property <string> pre-check: @tr("No update check has run.");
     out property <string> content-single: @tr("1 content file");
     out property <string> stage-sequence: @tr("Download → Extract → Verify → Install");
     out property <string> engine-stage-sequence: @tr("Download → Verify → Extract → Install");
@@ -69,7 +68,7 @@ export global WiringStrings {
     out property <string> add-folder: @tr("Add IWAD folder");
     out property <string> browse-without: @tr("Browse without a base game");
     out property <string> finish: @tr("Finish setup");
-    out property <string> engine-ready: @tr("Engine installed · reviewed digest");
+    out property <string> engine-ready: @tr("Engine installed · SHA-256 verified");
     out property <string> base-games: @tr("Your base games");
     out property <string> scan-help: @tr("Add a folder with your IWADs. Steam libraries are checked automatically.");
     out property <string> review: @tr("Review base games");
@@ -161,9 +160,17 @@ export global WiringStrings {
     out property <string> app-version: @tr("App version");
     out property <string> no-installed: @tr("No installed mapsets yet");
     out property <string> no-history: @tr("Choose a mapset to install and play.");
-    out property <string> no-updates: @tr("No reviewed update available. Installed engine preserved.");
-    out property <string> reviewed-update: @tr("Install reviewed update");
-    out property <string> trust: @tr("Reviewed transfer digest");
+    out property <string> trust-official: @tr("Official DSDA-Doom release · SHA-256 verified");
+    out property <string> trust-unreviewed: @tr("Unreviewed DSDA-Doom release · SHA-256 verified");
+    out property <string> trust-manual: @tr("Manual engine · not verified by DDL");
+    out property <string> update-prompt: @tr("Check whether a newer DSDA-Doom is available.");
+    out property <string> update-checking: @tr("Checking for updates…");
+    out property <string> update-available: @tr("New version {} available!", root.value);
+    out property <string> update-current: @tr("DSDA-Doom {} is up to date.", root.value);
+    out property <string> update-failed: @tr("Could not check for updates. Connect and try again.");
+    out property <string> update-now: @tr("Update now");
+    out property <string> update-checking-button: @tr("Checking…");
+    out property <string> updated-toast: @tr("Updated to DSDA-Doom {}", root.value);
     out property <string> bytes: @tr("{} / {}", root.value, root.other);
     out property <string> bytes-unknown: @tr("{} received", root.value);
     out property <string> content-count: @tr("{} content files", root.value);
@@ -210,7 +217,6 @@ export global WiringStrings {
     out property <string> favorite-remove: @tr("Unfavorite");
     out property <string> favorite-add-button: @tr("Add to favorites");
     out property <string> favorite-remove-button: @tr("Remove from favorites");
-    out property <string> update-error: @tr("Could not check for updates. Connect and Retry; installed engine preserved.");
     out property <string> search-standard-folders: @tr("Search standard Linux folders");
     out property <string> error-catalog: @tr("Could not check for catalog updates. Your installed mapsets are safe. Connect and Retry.");
     out property <string> error-catalog-needs-newer: @tr("This catalog needs DDL {} or newer. Update DDL to get it.", root.value);

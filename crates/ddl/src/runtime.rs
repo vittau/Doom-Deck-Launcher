@@ -42,6 +42,43 @@ pub enum Screen {
     Browser,
     Settings,
 }
+
+/// Spec 119 R3: the single engine update slot has one state machine, kept in
+/// the runtime for the session (R5). The status line, the id-70 label and what
+/// A does all derive from it.
+#[derive(Debug, Clone, PartialEq, Eq)]
+enum UpdateState {
+    /// No check has run in this session.
+    NotChecked,
+    /// A check is in flight; the slot reports it and stays inert.
+    Checking,
+    /// A newer reviewed release was found; the slot offers to install it.
+    Available(String),
+    /// The last check found nothing newer than the active engine.
+    UpToDate,
+    /// The last check could not complete.
+    Failed,
+}
+
+/// What A on the id-70 slot does in the current [`UpdateState`].
+#[derive(Debug, Clone, PartialEq, Eq)]
+enum UpdateAction {
+    Check,
+    Install(String),
+    Inert,
+}
+
+impl UpdateState {
+    /// R3: the action the slot offers. `Checking` is inert, so a second press
+    /// cannot start a parallel check while the slot reports progress.
+    fn action(&self) -> UpdateAction {
+        match self {
+            Self::Checking => UpdateAction::Inert,
+            Self::Available(version) => UpdateAction::Install(version.clone()),
+            Self::NotChecked | Self::UpToDate | Self::Failed => UpdateAction::Check,
+        }
+    }
+}
 /// A Discover category (spec 015, R4; spec 072). The strip lists the owner's
 /// requested specific categories that some recipe uses, then `Favorites`.
 #[derive(Clone, Debug, PartialEq, Eq)]
@@ -184,8 +221,12 @@ pub struct Runtime {
     /// First strip chip drawn when the strip is wider than the grid.
     strip_start: usize,
     scroll_anchor: Option<(Screen, Option<local_ui::View>, i32, f32, f32)>,
-    updates: Vec<String>,
-    updates_checked: bool,
+    /// Spec 119 R3/R5: the one engine update slot's state, session-only. It is
+    /// never persisted and survives leaving and re-entering Settings.
+    update_state: UpdateState,
+    /// Spec 119 R4: the version an in-flight `InstallEngine` came from the
+    /// update slot, so success can report it and failure restore "Update found".
+    update_install: Option<String>,
     pub last_exit: Option<ddl_core::engines::dsda::LaunchOutcome>,
     /// Spec 059: the sandbox DDL runs in.
     sandbox: Sandbox,
@@ -253,8 +294,8 @@ impl Runtime {
             category_chosen: false,
             strip_start: 0,
             scroll_anchor: None,
-            updates: vec![],
-            updates_checked: false,
+            update_state: UpdateState::NotChecked,
+            update_install: None,
             last_exit: None,
             sandbox: Sandbox::none(),
             import_offer: None,
@@ -422,6 +463,14 @@ impl Runtime {
         }
         self.pending = Some(command.clone());
         self.retry = Some(command.clone());
+        // Spec 119 R5: installing or rolling back an engine invalidates the
+        // session's update answer; R4 sets the post-install one on success.
+        if matches!(
+            command,
+            Command::InstallEngine(_) | Command::InstallNewestEngine | Command::Rollback
+        ) {
+            self.engine_selection_changed();
+        }
         if matches!(
             command,
             Command::InstallEngine(_)
@@ -539,8 +588,8 @@ impl Runtime {
                     self.focus = 1;
                 }
                 Event::Updates(u) => {
-                    self.updates = u;
-                    self.updates_checked = true;
+                    // Spec 119 R3: the newest offer becomes "Update found".
+                    self.update_checked(u);
                 }
                 Event::Imported {
                     engines_to_reinstall,
@@ -630,9 +679,26 @@ impl Runtime {
                                         self.show_sheet(Sheet::ImportOffer);
                                     }
                                 }
-                                Some(Command::InstallEngine(_) | Command::InstallNewestEngine) => {
+                                Some(Command::InstallEngine(version)) => {
+                                    // Spec 119 R4: an install started by
+                                    // "Update now" reports the new engine and
+                                    // leaves the slot up to date.
+                                    self.update_install_succeeded(ui, &version);
                                     self.screen = self.return_to.0;
-                                    self.focus = 2;
+                                    self.focus = if self.return_to.0 == Screen::Settings {
+                                        self.return_to.1
+                                    } else {
+                                        2
+                                    };
+                                    self.history.pop();
+                                }
+                                Some(Command::InstallNewestEngine) => {
+                                    self.screen = self.return_to.0;
+                                    self.focus = if self.return_to.0 == Screen::Settings {
+                                        self.return_to.1
+                                    } else {
+                                        2
+                                    };
                                     self.history.pop();
                                 }
                                 // Spec 067 R2/R6: return to Audio with a valid
@@ -737,28 +803,42 @@ impl Runtime {
                         }
                         Err(Problem::Local(message)) => self.local_error(message),
                         Err(problem) => {
-                            // Spec 075, R2: a failed write must not leave the
-                            // optimistic value looking saved.
-                            match &command {
-                                Some(Command::SetPistolStart { profile_id, .. }) => {
-                                    self.revert_pistol_start(profile_id);
+                            // Spec 119 R3: a failed update check reports in the
+                            // slot alone; no problem panel steals focus from 70.
+                            if matches!(&command, Some(Command::Updates)) {
+                                self.update_check_failed();
+                                self.problem = None;
+                            } else {
+                                // Spec 119 R4: a failed install started by
+                                // "Update now" returns the slot to "Update
+                                // found" for the same version.
+                                if let Some(Command::InstallEngine(version)) = &command {
+                                    self.update_install_failed(version);
                                 }
-                                Some(Command::Local(services::LocalCommand::BasePistolStart {
-                                    profile_id,
-                                    ..
-                                })) => {
-                                    self.revert_pistol_start(profile_id);
+                                // Spec 075, R2: a failed write must not leave the
+                                // optimistic value looking saved.
+                                match &command {
+                                    Some(Command::SetPistolStart { profile_id, .. }) => {
+                                        self.revert_pistol_start(profile_id);
+                                    }
+                                    Some(Command::Local(
+                                        services::LocalCommand::BasePistolStart {
+                                            profile_id, ..
+                                        },
+                                    )) => {
+                                        self.revert_pistol_start(profile_id);
+                                    }
+                                    _ => {}
                                 }
-                                _ => {}
-                            }
-                            self.problem = Some(problem);
-                            self.focus = 800;
-                            if self.screen == Screen::Loading {
-                                self.screen = Screen::FirstRun;
-                            }
-                            if matches!(command, Some(Command::Play(_))) {
-                                self.screen = Screen::Setup;
-                                self.focus = 50;
+                                self.problem = Some(problem);
+                                self.focus = 800;
+                                if self.screen == Screen::Loading {
+                                    self.screen = Screen::FirstRun;
+                                }
+                                if matches!(command, Some(Command::Play(_))) {
+                                    self.screen = Screen::Setup;
+                                    self.focus = 50;
+                                }
                             }
                         }
                     }
@@ -1483,7 +1563,20 @@ impl Runtime {
                     if self.snapshot.as_ref().is_some_and(|s| s.engine.is_none()) {
                         self.start(ui, Command::InstallNewestEngine);
                     } else {
-                        self.start(ui, Command::Updates)
+                        // Spec 119 R3: one slot, whose action follows its line.
+                        match self.update_state.action() {
+                            UpdateAction::Check => {
+                                self.begin_update_check();
+                                self.start(ui, Command::Updates);
+                            }
+                            UpdateAction::Install(version) => {
+                                self.update_install = Some(version.clone());
+                                self.start(ui, Command::InstallEngine(version));
+                            }
+                            // R3: "Checking…" is inert; the busy command that
+                            // put it there is the only one running.
+                            UpdateAction::Inert => {}
+                        }
                     }
                 }
                 1 => self.start(ui, Command::SelectSoundfont(Choice::Default)),
@@ -1511,11 +1604,6 @@ impl Runtime {
             }
             (Screen::Settings, 71) if self.settings_section == 2 => {
                 self.start(ui, Command::Scan(None))
-            }
-            (Screen::Settings, 72) if self.settings_section == 0 => {
-                if let Some(version) = self.updates.first() {
-                    self.start(ui, Command::InstallEngine(version.clone()));
-                }
             }
             (Screen::Settings, 72) if self.settings_section == 2 => {
                 if let Some(s) = &self.snapshot {
@@ -2223,6 +2311,84 @@ impl Runtime {
     #[cfg(test)]
     pub fn chosen_category(&self) -> &Category {
         &self.category
+    }
+    /// Spec 119 R3: records a finished check; its first version is the newest
+    /// offer, and an empty answer leaves the active engine up to date.
+    fn update_checked(&mut self, versions: Vec<String>) {
+        self.update_state = versions
+            .into_iter()
+            .next()
+            .map_or(UpdateState::UpToDate, UpdateState::Available);
+    }
+    /// Spec 119 R3: a check that could not complete is retryable in place.
+    fn update_check_failed(&mut self) {
+        self.update_state = UpdateState::Failed;
+    }
+    /// Spec 119 R3: the check starts in flight, so the slot can report progress.
+    fn begin_update_check(&mut self) {
+        self.update_state = UpdateState::Checking;
+    }
+    /// Spec 119 R4: a successful install from "Update now" reports the version
+    /// and leaves the slot up to date. Returns whether this was an update.
+    fn update_install_succeeded(&mut self, ui: &AppWindow, version: &str) -> bool {
+        if self.update_install.take().as_deref() != Some(version) {
+            return false;
+        }
+        self.update_state = UpdateState::UpToDate;
+        ui.invoke_show_toast(value(ui, T::UpdatedToast, version));
+        true
+    }
+    /// Spec 119 R4: a failed or cancelled update install restores "Update found".
+    fn update_install_failed(&mut self, version: &str) {
+        if self.update_install.take().as_deref() == Some(version) {
+            self.update_state = UpdateState::Available(version.to_owned());
+        }
+    }
+    /// Spec 119 R5: installing, rolling back or selecting an engine invalidates
+    /// the session's answer unless R4 sets a new one.
+    fn engine_selection_changed(&mut self) {
+        self.update_state = UpdateState::NotChecked;
+    }
+    /// Spec 119 R1: the trust line describes the engine DDL is running, never
+    /// claiming a review an unreviewed or manual engine never had.
+    fn engine_trust(
+        ui: &AppWindow,
+        engine: &ddl_core::engines::dsda::InstalledEngine,
+    ) -> SharedString {
+        text(
+            ui,
+            if engine.is_manual() {
+                T::TrustManual
+            } else if engine.reviewed {
+                T::TrustOfficial
+            } else {
+                T::TrustUnreviewed
+            },
+        )
+    }
+    /// Spec 119 R3: the slot's one status line; hidden when no engine exists.
+    fn update_line(&self, ui: &AppWindow) -> Option<SharedString> {
+        let engine = self.snapshot.as_ref()?.engine.as_ref()?;
+        Some(match &self.update_state {
+            UpdateState::NotChecked => text(ui, T::UpdatePrompt),
+            UpdateState::Checking => text(ui, T::UpdateChecking),
+            UpdateState::Available(version) => value(ui, T::UpdateAvailable, version),
+            UpdateState::UpToDate => value(ui, T::UpdateCurrent, &engine.version),
+            UpdateState::Failed => text(ui, T::UpdateFailed),
+        })
+    }
+    /// The id-70 label for the slot's state (spec 119 R3).
+    fn update_button_label(&self, ui: &AppWindow) -> SharedString {
+        if self.snapshot.as_ref().is_some_and(|s| s.engine.is_none()) {
+            return text(ui, T::InstallEngine);
+        }
+        match self.update_state {
+            UpdateState::Checking => text(ui, T::UpdateCheckingButton),
+            UpdateState::Available(_) => text(ui, T::UpdateNow),
+            UpdateState::NotChecked | UpdateState::UpToDate | UpdateState::Failed => {
+                text(ui, T::CheckUpdates)
+            }
+        }
     }
     pub fn sync(&mut self, ui: &AppWindow) {
         // Spec 072 R2: a new session starts on the first requested category a
@@ -3574,7 +3740,17 @@ impl Runtime {
                                     ),
                                     30.,
                                 );
-                                b.label(372., 96., 816., 36., text(ui, T::Trust), 20.);
+                                if let Some(engine) = s.engine.as_ref() {
+                                    // Spec 119 R1: honest trust per engine kind.
+                                    b.label(
+                                        372.,
+                                        96.,
+                                        816.,
+                                        36.,
+                                        Self::engine_trust(ui, engine),
+                                        20.,
+                                    );
+                                }
                                 if let Some(a) = &s.attribution {
                                     b.label(
                                         372.,
@@ -3590,11 +3766,23 @@ impl Runtime {
                                         20.,
                                     );
                                 }
-                                b.button(70, 372., 240., 380., text(ui, T::CheckUpdates), false);
+                                // Spec 119 R3: one update slot. The button
+                                // offers the action and the line under it
+                                // states the outcome; focus stays on 70.
+                                b.button(70, 372., 240., 380., self.update_button_label(ui), false);
+                                if let Some(line) = self.update_line(ui) {
+                                    let size =
+                                        if matches!(self.update_state, UpdateState::Available(_)) {
+                                            24.
+                                        } else {
+                                            22.
+                                        };
+                                    b.label(372., 304., 816., 40., line, size);
+                                }
                                 b.row(
                                     71,
                                     372.,
-                                    324.,
+                                    352.,
                                     816.,
                                     text(ui, T::Rollback),
                                     s.previous
@@ -3602,37 +3790,11 @@ impl Runtime {
                                         .map_or_else(|| text(ui, T::NoRollback), Into::into),
                                     s.previous.is_some(),
                                 );
-                                if !self.updates.is_empty() {
-                                    b.button(
-                                        72,
-                                        372.,
-                                        420.,
-                                        816.,
-                                        text(ui, T::ReviewedUpdate),
-                                        false,
-                                    );
-                                } else {
-                                    b.label(
-                                        372.,
-                                        420.,
-                                        816.,
-                                        48.,
-                                        text(
-                                            ui,
-                                            if self.updates_checked {
-                                                T::NoUpdates
-                                            } else {
-                                                T::PreCheck
-                                            },
-                                        ),
-                                        20.,
-                                    );
-                                }
                                 // Spec 019 R5: the catalog in use, the manual
                                 // check and the automatic toggle.
                                 b.label(
                                     372.,
-                                    486.,
+                                    420.,
                                     816.,
                                     40.,
                                     catalog_summary(ui, &s.catalog),
@@ -3641,7 +3803,7 @@ impl Runtime {
                                 b.button(
                                     73,
                                     372.,
-                                    534.,
+                                    468.,
                                     380.,
                                     text(ui, T::CheckCatalogUpdates),
                                     false,
@@ -3649,7 +3811,7 @@ impl Runtime {
                                 b.row(
                                     74,
                                     372.,
-                                    600.,
+                                    540.,
                                     816.,
                                     text(ui, T::CatalogAutoUpdates),
                                     text(ui, if s.catalog.auto_update { T::On } else { T::Off }),
@@ -4514,7 +4676,7 @@ fn problem_copy(p: &Problem) -> T {
         Problem::State | Problem::Unreadable(_) => T::ErrorState,
         Problem::Network => T::ErrorNetwork,
         Problem::Stalled => T::ErrorStalled,
-        Problem::Update => T::UpdateError,
+        Problem::Update => T::UpdateFailed,
         Problem::Catalog => T::ErrorCatalog,
         Problem::CatalogNeedsNewer { .. } => T::ErrorCatalogNeedsNewerUnknown,
         Problem::Checksum => T::ErrorChecksum,
@@ -6588,5 +6750,220 @@ mod favorites_focus_tests {
             "focus stays on the same mapset"
         );
         assert_focus_visible(&runtime, &ui);
+    }
+}
+
+/// Spec 119: the engine update slot and its honest trust copy.
+#[cfg(test)]
+mod engine_update_feedback_tests {
+    use super::*;
+    use ddl_core::engines::dsda::{InstalledEngine, Mode, Origin};
+
+    fn environment() -> Environment {
+        // Unique per call: tests run in parallel and must not share state.
+        static NEXT: std::sync::atomic::AtomicUsize = std::sync::atomic::AtomicUsize::new(0);
+        let unique = NEXT.fetch_add(1, std::sync::atomic::Ordering::SeqCst);
+        let home =
+            std::env::temp_dir().join(format!("ddl-119-engine-{}-{unique}", std::process::id()));
+        let paths = ddl_core::platform::paths::resolve(&|key: &str| {
+            (key == "HOME").then(|| home.display().to_string())
+        })
+        .expect("paths resolve from HOME");
+        Environment {
+            paths,
+            home,
+            screen: None,
+            test: None,
+        }
+    }
+
+    fn engine(version: &str, reviewed: bool, origin: Origin) -> InstalledEngine {
+        InstalledEngine {
+            version: version.to_owned(),
+            path: PathBuf::from(format!("/tmp/dsda-doom-{version}")),
+            mode: match origin {
+                Origin::Manual => Mode::Manual,
+                Origin::Downloaded => Mode::Appimage,
+            },
+            sha256: "0".repeat(64),
+            source_url: None,
+            tag: Some(format!("v{version}")),
+            reviewed,
+            origin,
+            installed_at: 0,
+        }
+    }
+
+    /// A Settings → Engine runtime whose snapshot carries `active`.
+    fn settings_runtime(active: Option<InstalledEngine>) -> (Runtime, AppWindow) {
+        let (_window, ui) = crate::headless::setup();
+        let env = environment();
+        let services = Services::open(env.clone()).expect("services open");
+        let mut snapshot = services.snapshot().expect("snapshot");
+        snapshot.engine = active;
+        snapshot.previous = Some("0.30.0".into());
+        let mut runtime = Runtime::new(env);
+        runtime.snapshot = Some(snapshot);
+        runtime.screen = Screen::Settings;
+        runtime.settings_section = 0;
+        runtime.focus = 70;
+        runtime.sync(&ui);
+        (runtime, ui)
+    }
+
+    fn label(ui: &AppWindow, text: &str) -> bool {
+        ui.get_nodes().iter().any(|node| node.label == text)
+    }
+
+    fn button_label(ui: &AppWindow) -> String {
+        ui.get_nodes()
+            .iter()
+            .find(|node| node.id == 70)
+            .expect("the update slot renders")
+            .label
+            .to_string()
+    }
+
+    fn assert_focus_70(runtime: &Runtime, ui: &AppWindow) {
+        assert_eq!(runtime.focus, 70, "focus stays on the update slot");
+        assert_eq!(ui.get_focused(), 70);
+    }
+
+    /// A1 (R1, R2, R6): the trust line names each engine kind, the first-run
+    /// copy drops "reviewed", and no engine/first-run node says it either.
+    #[test]
+    fn trust_copy_describes_each_engine_kind_honestly() {
+        if crate::headless::isolated(
+            module_path!(),
+            "trust_copy_describes_each_engine_kind_honestly",
+        ) {
+            return;
+        }
+        let (mut runtime, ui) = settings_runtime(Some(engine("0.30.2", true, Origin::Downloaded)));
+        assert!(
+            label(&ui, "Official DSDA-Doom release · SHA-256 verified"),
+            "a reviewed install is an official release"
+        );
+
+        runtime.snapshot.as_mut().unwrap().engine =
+            Some(engine("0.30.2", false, Origin::Downloaded));
+        runtime.sync(&ui);
+        assert!(
+            label(&ui, "Unreviewed DSDA-Doom release · SHA-256 verified"),
+            "the unreviewed opt-in is named as such"
+        );
+
+        runtime.snapshot.as_mut().unwrap().engine = Some(engine("0.30.2", false, Origin::Manual));
+        runtime.sync(&ui);
+        assert!(
+            label(&ui, "Manual engine · not verified by DDL"),
+            "a manual engine claims no verification"
+        );
+
+        runtime.snapshot.as_mut().unwrap().engine = None;
+        runtime.sync(&ui);
+        assert!(
+            ui.get_nodes()
+                .iter()
+                .all(|node| !node.label.contains("verified")
+                    && !node.label.contains("Manual engine")),
+            "no engine means no trust line"
+        );
+
+        // First run with an installed engine (R2).
+        runtime.snapshot.as_mut().unwrap().engine =
+            Some(engine("0.30.2", true, Origin::Downloaded));
+        runtime.screen = Screen::FirstRun;
+        runtime.focus = 1;
+        runtime.sync(&ui);
+        assert!(
+            label(&ui, "Engine installed · SHA-256 verified"),
+            "first run reports the verified transfer, not a review"
+        );
+        assert!(
+            ui.get_nodes()
+                .iter()
+                .all(|node| !node.label.to_lowercase().contains("reviewed")),
+            "no engine-section or first-run node claims a review"
+        );
+    }
+
+    /// A2 (R3–R5): every row of the state table, the inert check, and the
+    /// reset rules, with focus held on 70.
+    #[test]
+    fn the_update_slot_follows_one_state_machine() {
+        if crate::headless::isolated(module_path!(), "the_update_slot_follows_one_state_machine") {
+            return;
+        }
+        let (mut runtime, ui) = settings_runtime(Some(engine("0.30.1", true, Origin::Downloaded)));
+        assert_focus_70(&runtime, &ui);
+
+        // Not checked yet.
+        assert!(label(&ui, "Check whether a newer DSDA-Doom is available."));
+        assert_eq!(button_label(&ui), "Check for updates");
+        assert_eq!(runtime.update_state.action(), UpdateAction::Check);
+
+        // Checking (in flight): the line reports it and the slot is inert.
+        runtime.begin_update_check();
+        runtime.sync(&ui);
+        assert!(label(&ui, "Checking for updates…"));
+        assert_eq!(button_label(&ui), "Checking…");
+        assert_eq!(runtime.update_state.action(), UpdateAction::Inert);
+        assert_focus_70(&runtime, &ui);
+
+        // Update found: the newest offer drives the line and the button.
+        runtime.update_checked(vec!["0.30.4".into(), "0.30.2".into()]);
+        runtime.sync(&ui);
+        assert!(label(&ui, "New version 0.30.4 available!"));
+        assert_eq!(button_label(&ui), "Update now");
+        assert_eq!(
+            runtime.update_state.action(),
+            UpdateAction::Install("0.30.4".into()),
+            "A installs the newest offered version"
+        );
+        assert_focus_70(&runtime, &ui);
+
+        // A failed install returns to "Update found" for the same version.
+        runtime.update_install = Some("0.30.4".into());
+        runtime.update_install_failed("0.30.4");
+        runtime.sync(&ui);
+        assert!(label(&ui, "New version 0.30.4 available!"));
+        assert_focus_70(&runtime, &ui);
+
+        // A successful update reports the version, leaves the new engine up to
+        // date and offers the previous one for rollback.
+        runtime.update_install = Some("0.30.4".into());
+        runtime.snapshot.as_mut().unwrap().engine =
+            Some(engine("0.30.4", true, Origin::Downloaded));
+        assert!(runtime.update_install_succeeded(&ui, "0.30.4"));
+        runtime.sync(&ui);
+        assert_eq!(ui.get_toast(), "Updated to DSDA-Doom 0.30.4");
+        assert!(label(&ui, "DSDA-Doom 0.30.4 is up to date."));
+        assert_eq!(button_label(&ui), "Check for updates");
+        assert_focus_70(&runtime, &ui);
+
+        // Up to date after a check with no newer release.
+        runtime.update_checked(Vec::new());
+        runtime.sync(&ui);
+        assert!(label(&ui, "DSDA-Doom 0.30.4 is up to date."));
+        assert_eq!(runtime.update_state.action(), UpdateAction::Check);
+
+        // Check failed: retryable in place, no focus-stealing panel.
+        runtime.update_check_failed();
+        runtime.sync(&ui);
+        assert!(label(
+            &ui,
+            "Could not check for updates. Connect and try again."
+        ));
+        assert_eq!(button_label(&ui), "Check for updates");
+        assert_eq!(runtime.update_state.action(), UpdateAction::Check);
+        assert_focus_70(&runtime, &ui);
+
+        // R5: an engine install or rollback drops the answer.
+        runtime.update_checked(vec!["0.30.5".into()]);
+        runtime.engine_selection_changed();
+        runtime.sync(&ui);
+        assert!(label(&ui, "Check whether a newer DSDA-Doom is available."));
+        assert_focus_70(&runtime, &ui);
     }
 }

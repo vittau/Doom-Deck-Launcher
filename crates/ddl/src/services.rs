@@ -6868,7 +6868,7 @@ license = "GPL-2.0-or-later"
         assert_eq!(
             seen,
             Some(Vec::new()),
-            "the runtime then shows the existing 'no reviewed update' text"
+            "the runtime then says the active engine is up to date (spec 119 R3)"
         );
     }
 
