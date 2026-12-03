@@ -92,6 +92,107 @@ pub(super) fn idle(state: &Rc<RefCell<Runtime>>) {
         state.borrow().problem
     );
 }
+/// Spec 119 R3: the update slot's label, read from the production nodes.
+fn slot_label(ui: &AppWindow) -> String {
+    ui.get_nodes()
+        .iter()
+        .find(|node| node.id == 70)
+        .expect("the update slot renders")
+        .label
+        .to_string()
+}
+/// Spec 119 R3: whether the status line says exactly this.
+fn engine_line(ui: &AppWindow, line: &str) -> bool {
+    ui.get_nodes().iter().any(|node| node.label == line)
+}
+/// Spec 119 R3: the status line for a value-form line (a version is embedded).
+fn engine_label_starts(ui: &AppWindow, prefix: &str) -> bool {
+    ui.get_nodes()
+        .iter()
+        .any(|node| node.label.starts_with(prefix))
+}
+/// Spec 119 R7: every engine-section node stays inside its 864×700 panel at
+/// 1280×800 (panel x 348, y 12, right edge 1212, bottom 712).
+fn assert_engine_section_fits(ui: &AppWindow) {
+    for node in ui.get_nodes().iter().filter(|node| node.x >= 348.) {
+        assert!(
+            node.x + node.w <= 1212.01 && node.y >= 12. && node.y + node.h <= 712.01,
+            "node {} ({}) leaves the engine panel",
+            node.id,
+            node.label
+        );
+    }
+}
+/// Spec 119 R7: the engine section keeps at least 16 px between the stacked
+/// blocks: version, trust, licence+URL, update button, status line, Roll back,
+/// then the catalog block. With the focused node at the top of the scroll plane
+/// this also keeps every text at least 8 px from the next box.
+fn assert_engine_spacing(ui: &AppWindow) {
+    let mut version = None;
+    let mut trust = None;
+    let mut attribution = None;
+    let mut slot = None;
+    let mut status = None;
+    let mut rollback = None;
+    let mut catalog = None;
+    for node in ui.get_nodes().iter() {
+        if node.label == "Check whether a newer DSDA-Doom is available."
+            || node.label.starts_with("New version ")
+            || node.label.contains("is up to date.")
+            || node.label == "Could not check for updates. Connect and try again."
+            || node.label == "Checking for updates…"
+        {
+            status = Some(node.clone());
+        } else if node.label.starts_with("DSDA-Doom ") {
+            version = Some(node.clone());
+        } else if node.label.contains("SHA-256 verified") {
+            trust = Some(node.clone());
+        } else if node.label.contains("GPL-2.0-or-later") {
+            attribution = Some(node.clone());
+        } else if node.label.starts_with("Catalog:") {
+            catalog = Some(node.clone());
+        } else if node.id == 70 {
+            slot = Some(node.clone());
+        } else if node.id == 71 {
+            rollback = Some(node.clone());
+        }
+    }
+    let (
+        Some(version),
+        Some(trust),
+        Some(attribution),
+        Some(slot),
+        Some(status),
+        Some(rollback),
+        Some(catalog),
+    ) = (version, trust, attribution, slot, status, rollback, catalog)
+    else {
+        panic!("the engine section does not render its full stack");
+    };
+    let gap = 16.;
+    let pairs = [
+        ("version to trust", version.y + version.h, trust.y),
+        ("trust to licence/URL", trust.y + trust.h, attribution.y),
+        (
+            "licence/URL to update button",
+            attribution.y + attribution.h,
+            slot.y,
+        ),
+        ("update button to status line", slot.y + slot.h, status.y),
+        ("status line to Roll back", status.y + status.h, rollback.y),
+        ("Roll back to catalog", rollback.y + rollback.h, catalog.y),
+    ];
+    for (what, bottom, top) in pairs {
+        assert!(
+            bottom + gap <= top + 0.01,
+            "{what}: {bottom:.1} then {top:.1} leaves less than {gap} px"
+        );
+    }
+    assert!(
+        catalog.y + catalog.h <= 712.01,
+        "the catalog block leaves the engine panel"
+    );
+}
 fn capture(window: &MinimalSoftwareWindow, name: &str) {
     let started = Instant::now();
     let buffer = render(window);
@@ -189,6 +290,34 @@ fn status_bar_wad() -> Vec<u8> {
     bytes.extend_from_slice(&name);
     bytes
 }
+/// Spec 119: the synthetic v0.30.2 engine script the update journey installs.
+fn newer_engine_script() -> Vec<u8> {
+    b"#!/bin/sh\nprintf 'dsda-doom v0.30.2\\n'\n".to_vec()
+}
+
+/// Spec 119: one recorded-style discovery release, with the served script's
+/// real size and digest so spec 118 accepts and verifies it.
+fn engine_release(tag: &str, size: u64, digest: &Sha256) -> String {
+    let version = tag.trim_start_matches('v');
+    format!(
+        r#"{{
+    "tag_name": "{tag}",
+    "draft": false,
+    "prerelease": false,
+    "published_at": "2026-12-02T12:00:00Z",
+    "html_url": "https://github.com/dsda-org/dsda-doom/releases/tag/{tag}",
+    "assets": [
+      {{
+        "name": "dsda-doom-{version}-linux-x86_64.appimage",
+        "size": {size},
+        "browser_download_url": "https://example.invalid/{version}/hostile.appimage",
+        "digest": "sha256:{}"
+      }}
+    ]
+  }}"#,
+        digest.to_hex()
+    )
+}
 fn wad() -> Vec<u8> {
     let mut bytes = b"IWAD".to_vec();
     bytes.extend_from_slice(&36i32.to_le_bytes());
@@ -252,6 +381,8 @@ pub(super) fn scene() -> Scene {
     })
     .unwrap();
     let engine_bytes = b"#!/bin/sh\nprintf 'dsda-doom v0.30.1\\n'\n".to_vec();
+    // Spec 119: a newer series release the journey can really install; the
+    // served script reports the version its smoke test must confirm.
     let mut catalog = Catalog::embedded();
     let mut auger = catalog
         .recipes
@@ -311,9 +442,13 @@ pub(super) fn scene() -> Scene {
     let engine_gate = Arc::new(Gate::new());
     let g = engine_gate.clone();
     let engine_body = engine_bytes.clone();
+    let newer_engine_body = newer_engine_script();
     let package_body = package.clone();
     let server = Server::start(move |request| {
-        if request.target.contains("AppImage") {
+        if request.target.contains("v0.30.2") {
+            g.wait();
+            Response::ok(newer_engine_body.clone())
+        } else if request.target.to_lowercase().contains("appimage") {
             g.wait();
             Response::ok(engine_body.clone())
         } else if request.target == "/auger.zip" {
@@ -361,7 +496,7 @@ pub(super) fn scene() -> Scene {
     catalog.recipes.push(import_only);
     catalog.recipes[1].recipe.packages[0].urls = vec![server.url("/bad.zip")];
     catalog.recipes[1].recipe.packages[0].size = package.len() as u64;
-    let reviewed=dsda::ReviewedList::parse(&format!("schema_version = 1\n[[version]]\ntag = 'v0.30.1'\nasset = 'test-linux.AppImage'\nsize = {}\nsha256 = '{}'\nlicense = 'GPL-2.0-or-later'\nrelease_url = 'https://github.com/dsda-org/dsda-doom/releases/tag/v0.30.1'\nsource_url = 'https://github.com/dsda-org/dsda-doom/tree/v0.30.1'\n",engine_bytes.len(),Sha256::of(&engine_bytes).to_hex())).unwrap();
+    let reviewed=dsda::ReviewedList::parse(&format!("schema_version = 1\n[[version]]\ntag = 'v0.30.1'\nasset = 'test-linux.AppImage'\nsize = {}\nsha256 = '{}'\nlicense = 'GPL-2.0-or-later'\nrelease_url = 'https://github.com/dsda-org/dsda-doom/releases/tag/v0.30.1'\nsource_url = 'https://github.com/dsda-org/dsda-doom/tree/v0.30.1'\n[[series]]\nseries = '0.30'\nstats_version = 1\nvalidated = false\nlicense = 'GPL-2.0-or-later'\n",engine_bytes.len(),Sha256::of(&engine_bytes).to_hex())).unwrap();
     let play_gate = Arc::new(Gate::new());
     let fake = Arc::new(
         dsda::FakeEngineRunner::new(dsda::LaunchExit::Failed { code: 255 })
@@ -453,6 +588,19 @@ pub(super) fn first_run(scene: &Scene, capture: Captures) {
         state.borrow_mut().sync(ui);
         capture(name);
     }
+    // Spec 119 R3/A3: without an engine the slot offers the install action and
+    // no trust line is shown.
+    state.borrow_mut().screen = Screen::Settings;
+    state.borrow_mut().focus = 70;
+    state.borrow_mut().sync(ui);
+    assert_eq!(slot_label(ui), "Install DSDA-Doom");
+    assert!(
+        ui.get_nodes()
+            .iter()
+            .all(|node| !node.label.contains("verified") && !node.label.contains("Manual engine")),
+        "no engine means no trust line"
+    );
+    capture("119-engine-no-engine.png");
     state.borrow_mut().screen = Screen::FirstRun;
     state.borrow_mut().focus = 1;
     state.borrow_mut().sync(ui);
@@ -490,6 +638,19 @@ pub(super) fn first_run(scene: &Scene, capture: Captures) {
     idle(&state);
     assert_eq!(state.borrow().screen, Screen::FirstRun);
     assert!(state.borrow().snapshot.as_ref().unwrap().engine.is_some());
+    // Spec 119 R2/A3: first run with an engine names the verified transfer.
+    assert!(
+        ui.get_nodes()
+            .iter()
+            .any(|node| node.label == "Engine installed · SHA-256 verified")
+    );
+    assert!(
+        ui.get_nodes()
+            .iter()
+            .all(|node| !node.label.to_lowercase().contains("reviewed")),
+        "first-run copy claims no review"
+    );
+    capture("119-first-run-engine.png");
     // Spec 118 R8 guard, install half: exactly one non-forced discovery for the
     // first install; the retry is served by the 24 h cache, and the fallback to
     // the pinned v0.30.1 is what installs.
@@ -1209,7 +1370,7 @@ pub(super) fn blocked_setup_and_settings(scene: &Scene, capture: Captures) {
     assert!(
         ui.get_nodes()
             .iter()
-            .any(|n| n.label == "No update check has run.")
+            .any(|n| n.label == "Check whether a newer DSDA-Doom is available.")
     );
     capture("010-settings.png");
 }
@@ -1219,6 +1380,20 @@ pub(super) fn settings_rows(scene: &Scene, capture: Captures) {
     let Scene { api, .. } = scene;
     let ui = &scene.ui;
     let state = scene.state.clone();
+    // Spec 119 A1/R1: the installed pinned engine is an official, verified
+    // release, and no node in the engine section claims a review.
+    let trust = ui
+        .get_nodes()
+        .iter()
+        .find(|node| node.label.contains("SHA-256 verified"))
+        .expect("the engine trust line renders");
+    assert_eq!(trust.label, "Official DSDA-Doom release · SHA-256 verified");
+    assert!(
+        ui.get_nodes()
+            .iter()
+            .all(|node| !node.label.to_lowercase().contains("reviewed")),
+        "no engine-section copy claims a review"
+    );
     // Spec 118 R8 guard, local half: the first install in the replayed journey
     // made its one discovery; nothing after it may check online releases.
     let requests = api.requests().len();
@@ -1395,7 +1570,8 @@ pub(super) fn settings_rows(scene: &Scene, capture: Captures) {
     );
 }
 
-/// Specs 010/019/021: engine update/error/rollback, DSDA reset and folder removal.
+/// Specs 010/019/021/119: engine update states, errors/rollback, DSDA reset and
+/// folder removal.
 pub(super) fn engine_updates_and_dialogs(scene: &Scene, capture: Captures) {
     let Scene {
         api, paths, home, ..
@@ -1403,19 +1579,47 @@ pub(super) fn engine_updates_and_dialogs(scene: &Scene, capture: Captures) {
     let window = scene.window.as_ref();
     let ui = &scene.ui;
     let state = scene.state.clone();
+    // Spec 119 R3: the slot starts unchecked, explains what the button does and
+    // keeps focus on 70.
+    assert_eq!(state.borrow().screen, Screen::Settings);
+    state.borrow_mut().focus = 70;
+    state.borrow_mut().sync(ui);
+    assert!(engine_line(
+        ui,
+        "Check whether a newer DSDA-Doom is available."
+    ));
+    assert_eq!(slot_label(ui), "Check for updates");
+    assert_eq!(ui.get_focused(), 70);
+    assert_engine_section_fits(ui);
+    assert_engine_spacing(ui);
+    capture("119-engine-not-checked.png");
+
+    // A check that cannot reach upstream reports in the slot alone.
     api.push_error(dsda::ApiError::new("synthetic offline"));
     ui.invoke_clicked(70);
     wait(&state, |r| !r.busy);
-    assert_eq!(state.borrow().problem, Some(Problem::Update));
+    assert_eq!(state.borrow().problem, None, "the slot is the feedback");
+    assert!(engine_line(
+        ui,
+        "Could not check for updates. Connect and try again."
+    ));
+    assert_eq!(slot_label(ui), "Check for updates");
+    assert_eq!(ui.get_focused(), 70);
     assert!(state.borrow().snapshot.as_ref().unwrap().engine.is_some());
-    press(window, Key::Escape);
+    capture("119-engine-check-failed.png");
+
+    // A successful check with nothing newer says so in the same place.
     api.push(dsda::ApiResponse {
         status: 200,
         etag: Some("test".into()),
         body: "[]".into(),
     });
     ui.invoke_clicked(70);
-    idle(&state);
+    wait(&state, |r| !r.busy);
+    assert!(engine_line(ui, "DSDA-Doom 0.30.1 is up to date."));
+    assert_eq!(slot_label(ui), "Check for updates");
+    assert_eq!(ui.get_focused(), 70);
+    capture("119-engine-up-to-date.png");
     // Spec 118 R8: one of the three requests is the replay's first install
     // discovery; the other two are the offline attempt and this empty answer.
     assert_eq!(api.requests().len(), 3);
@@ -1442,6 +1646,7 @@ pub(super) fn engine_updates_and_dialogs(scene: &Scene, capture: Captures) {
         .clone();
     state.borrow_mut().start(ui, Command::Save(profile));
     idle(&state);
+    // Spec 119 R5: rolling back drops the session's "up to date" answer.
     ui.invoke_clicked(71);
     idle(&state);
     assert_eq!(
@@ -1456,6 +1661,10 @@ pub(super) fn engine_updates_and_dialogs(scene: &Scene, capture: Captures) {
             .version,
         "0.30.0"
     );
+    assert!(engine_line(
+        ui,
+        "Check whether a newer DSDA-Doom is available."
+    ));
     ui.invoke_clicked(71);
     idle(&state);
     assert_eq!(
@@ -1470,6 +1679,166 @@ pub(super) fn engine_updates_and_dialogs(scene: &Scene, capture: Captures) {
             .version,
         "0.30.1"
     );
+
+    // Spec 119 R3/R4: a real accepted-series update, checked, installed and
+    // reported by the same slot.
+    let newer = newer_engine_script();
+    api.push(dsda::ApiResponse {
+        status: 200,
+        etag: Some("W/\"0.30.2\"".into()),
+        body: format!(
+            "[{}]",
+            engine_release("v0.30.2", newer.len() as u64, &Sha256::of(&newer))
+        ),
+    });
+    ui.invoke_clicked(70);
+    // The check stays in flight long enough for the slot to say so.
+    assert!(engine_line(ui, "Checking for updates…"));
+    assert_eq!(slot_label(ui), "Checking…");
+    assert_eq!(ui.get_focused(), 70);
+    assert_eq!(
+        ui.get_status().as_str(),
+        "Checking for updates…",
+        "the header names the update check, never file work"
+    );
+    capture("119-engine-checking.png");
+    wait(&state, |r| !r.busy);
+    assert!(engine_label_starts(ui, "New version 0.30.2 available!"));
+    assert_eq!(slot_label(ui), "Update now");
+    assert_eq!(ui.get_focused(), 70);
+    assert_engine_section_fits(ui);
+    assert_engine_spacing(ui);
+    capture("119-engine-update-found.png");
+
+    // A installs the newest offer and returns to Settings → Engine.
+    ui.invoke_clicked(70);
+    wait(&state, |r| !r.busy);
+    assert_eq!(state.borrow().screen, Screen::Settings);
+    assert_eq!(ui.get_focused(), 70);
+    assert_eq!(ui.get_toast(), "Updated to DSDA-Doom 0.30.2");
+    assert_eq!(
+        state
+            .borrow()
+            .snapshot
+            .as_ref()
+            .unwrap()
+            .engine
+            .as_ref()
+            .unwrap()
+            .version,
+        "0.30.2"
+    );
+    assert!(engine_label_starts(ui, "DSDA-Doom 0.30.2 is up to date."));
+    assert_eq!(slot_label(ui), "Check for updates");
+    assert_eq!(
+        ui.get_nodes()
+            .iter()
+            .find(|node| node.id == 71)
+            .expect("the rollback row renders")
+            .detail,
+        "0.30.1",
+        "rollback offers the engine the update replaced"
+    );
+    capture("119-engine-updated.png");
+
+    // R5: leaving and re-entering Settings keeps the session's answer.
+    ui.invoke_clicked(2);
+    ui.invoke_clicked(1);
+    assert!(engine_label_starts(ui, "DSDA-Doom 0.30.2 is up to date."));
+    assert_eq!(ui.get_focused(), 70);
+
+    // R4: a failed update install returns to "Update found" for that version.
+    api.push(dsda::ApiResponse {
+        status: 200,
+        etag: Some("W/\"0.30.3\"".into()),
+        body: format!(
+            "[{}]",
+            engine_release("v0.30.3", newer.len() as u64, &Sha256::of(b"wrong bytes"))
+        ),
+    });
+    ui.invoke_clicked(70);
+    wait(&state, |r| !r.busy);
+    assert!(engine_label_starts(ui, "New version 0.30.3 available!"));
+    ui.invoke_clicked(70);
+    wait(&state, |r| !r.busy);
+    assert_eq!(state.borrow().problem, Some(Problem::Checksum));
+    press(window, Key::Escape);
+    assert_eq!(state.borrow().screen, Screen::Settings);
+    assert_eq!(ui.get_focused(), 70);
+    assert!(engine_label_starts(ui, "New version 0.30.3 available!"));
+    capture("119-engine-update-install-failed.png");
+
+    // R5: rolling back after an update clears the answer and keeps focus.
+    ui.invoke_clicked(71);
+    idle(&state);
+    assert_eq!(
+        state
+            .borrow()
+            .snapshot
+            .as_ref()
+            .unwrap()
+            .engine
+            .as_ref()
+            .unwrap()
+            .version,
+        "0.30.1"
+    );
+    assert!(engine_line(
+        ui,
+        "Check whether a newer DSDA-Doom is available."
+    ));
+    assert_eq!(slot_label(ui), "Check for updates");
+
+    // Spec 119 R8: 0.30.2 is installed but inactive, so the offer selects it
+    // instead of downloading it again (which fails with AlreadyInstalled).
+    api.push(dsda::ApiResponse {
+        status: 200,
+        etag: Some("W/\"0.30.2\"".into()),
+        body: format!(
+            "[{}]",
+            engine_release("v0.30.2", newer.len() as u64, &Sha256::of(&newer))
+        ),
+    });
+    ui.invoke_clicked(70);
+    wait(&state, |r| !r.busy);
+    assert!(engine_label_starts(ui, "New version 0.30.2 available!"));
+    ui.invoke_clicked(70);
+    assert_eq!(
+        state.borrow().screen,
+        Screen::Settings,
+        "selecting an installed engine opens no progress screen"
+    );
+    wait(&state, |r| !r.busy);
+    assert_eq!(ui.get_toast(), "Updated to DSDA-Doom 0.30.2");
+    assert_eq!(
+        state
+            .borrow()
+            .snapshot
+            .as_ref()
+            .unwrap()
+            .engine
+            .as_ref()
+            .unwrap()
+            .version,
+        "0.30.2"
+    );
+    assert!(engine_label_starts(ui, "DSDA-Doom 0.30.2 is up to date."));
+    assert_eq!(ui.get_focused(), 70);
+    assert_eq!(
+        ui.get_nodes()
+            .iter()
+            .find(|node| node.id == 71)
+            .expect("the rollback row renders")
+            .detail,
+        "0.30.1",
+        "selection keeps the replaced engine as the rollback target"
+    );
+    capture("119-engine-update-selected.png");
+
+    // Spec 118 R8: every other check above was answered from the canned API;
+    // both installs resolved from the cache without another discovery, and the
+    // R8 selection downloaded nothing at all.
+    assert_eq!(api.requests().len(), 6);
 
     ui.invoke_clicked(4);
     ui.invoke_clicked(70);

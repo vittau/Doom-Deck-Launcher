@@ -514,6 +514,9 @@ pub struct Snapshot {
     /// The reviewed tag vocabulary, for Discover categories and chips.
     pub tags: TagVocabulary,
     pub engine: Option<dsda::InstalledEngine>,
+    /// Spec 119 R8: every installed engine version, active or not, so the
+    /// update slot can select one instead of downloading it again.
+    pub installed_versions: Vec<String>,
     pub previous: Option<String>,
     pub attribution: Option<dsda::Attribution>,
     pub iwads: Vec<RegistryEntry>,
@@ -649,6 +652,8 @@ pub enum Command {
     /// Spec 118 R8: install the newest `Reviewed` version discovery offers
     /// (cache honoured), falling back to the newest pinned entry.
     InstallNewestEngine,
+    /// Spec 119 R8: activate an already installed engine without downloading.
+    SelectEngine(String),
     Scan(Option<PathBuf>),
     Choose(PathBuf, String),
     RemoveFolder(PathBuf),
@@ -2075,6 +2080,11 @@ impl Services {
                 .as_ref()
                 .and_then(|e| self.engine.attribution(&e.version).ok()),
             engine,
+            installed_versions: engines
+                .installed
+                .iter()
+                .map(|e| e.version.clone())
+                .collect(),
             iwads: self.registry.entries().to_vec(),
             folders: self.state.folders.clone(),
             hidden_paths: iwads::visibility::hidden_paths(
@@ -2546,6 +2556,13 @@ impl Services {
             Command::InstallNewestEngine => {
                 let version = self.newest_reviewed_version();
                 self.install_engine_command(&version, cancel, emit)?;
+            }
+            // Spec 119 R8: an offered version that is installed but inactive is
+            // selected, so the rollback target becomes the running engine.
+            Command::SelectEngine(version) => {
+                self.engine
+                    .select_engine(&version)
+                    .map_err(|e| logged(Problem::Engine, e))?;
             }
             Command::Scan(folder) => self.scan(folder, cancel, emit)?,
             Command::Choose(path, variant) => {
@@ -6868,7 +6885,7 @@ license = "GPL-2.0-or-later"
         assert_eq!(
             seen,
             Some(Vec::new()),
-            "the runtime then shows the existing 'no reviewed update' text"
+            "the runtime then says the active engine is up to date (spec 119 R3)"
         );
     }
 
