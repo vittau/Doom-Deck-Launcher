@@ -242,12 +242,16 @@ below are the ones most easily lost between sessions.
 - Codex budget: two concurrent GPT-6.1 Sol medium workers (one implementation, one research)
   took the 5h window from ~3% to ~93% in about 25 minutes (2026-10-28). Check usage before each
   Codex dispatch and expect one wide Codex task per window; route the rest per the fallback.
+- `engine_install_reports_a_host_runtime_failure_actionably` can fail on Linux CI with
+  `Text file busy (os error 26)` (parallel tests exec a freshly written fake AppImage); rerun the
+  failed job before investigating (seen once, 2026-12-03, passed on rerun).
 - An opencode worker may end its turn while its own background `cargo test` still runs; it
   usually resumes when the shell finishes. Check for the test process before nudging.
 
 ## Open follow-ups (keep this list current)
 
-- Published app: `v0.0.22-engine-series` (`9fe8e3f`): any DSDA-Doom v0.30.x is accepted
+- Published app: `v0.0.23-update-flow` (`6231974`, pre-release): engine update flow (119);
+  Deck checks UF1–UF3 pending. GitHub Latest is `v0.0.22-engine-series` (`9fe8e3f`): any DSDA-Doom v0.30.x is accepted
   (118, D-046); Deck checks ES1–ES3 pending. The site stays DNS-only on Cloudflare and the
   purge configuration is removed (D-047); never enable the proxy without the owner. Before it, `v0.0.21-polish` (`927275f`): progress polish (117) on top of 0.0.20's
   per-mapset progress (116, D-045) and 0.0.19's menu launch (114, D-044). The owner validated

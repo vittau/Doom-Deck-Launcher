@@ -1,19 +1,25 @@
 # Status
 
-## Current checkpoint — 2026-12-02
+## Current checkpoint — 2026-12-03
 
-**Available for Deck testing:** [v0.0.22-engine-series](https://github.com/vittau/Doom-Deck-Launcher/releases/tag/v0.0.22-engine-series),
-immutable source `9fe8e3f`, the first full (non-prerelease) GitHub release, marked Latest at the
-owner's request on 2026-12-02; published as a Linux tarball and signed Flatpak at
-[doomdecklauncher.com](https://doomdecklauncher.com/). Release 46996544166, CI 46996540933 and
-packaging metadata 46996541045 succeeded; the tarball matches its published SHA-256. Flatpak run
-46996544167 published the signed repository (gh-pages `431d024`, site version 0.0.22, Pages
-built) and then failed only at its Cloudflare purge step (the purge token got HTTP 401). The site
-is DNS-only on Cloudflare and served straight from GitHub Pages, so nothing was stale; the served
-`repo/summary`, `repo/summary.sig` and page were checked byte-identical to `431d024` by hand. Per
-D-047 the purge configuration was removed, so later runs skip the purge. The catalog floor
-stays 0.0.20.
+**Available for Deck testing:** [v0.0.23-update-flow](https://github.com/vittau/Doom-Deck-Launcher/releases/tag/v0.0.23-update-flow)
+(pre-release), immutable source `6231974`, published as a Linux tarball and signed Flatpak at
+[doomdecklauncher.com](https://doomdecklauncher.com/). Release 47008485164, signed Flatpak
+47008485223 (site version 0.0.23; Cloudflare purge skipped per D-047, served files verified with
+a cache-busting query) and packaging metadata 47008482391 succeeded; the tarball matches its
+SHA-256. CI 47008482527 failed once on `cli_exec::tests::engine_install_reports_a_host_runtime_failure_actionably`
+with `Text file busy (os error 26)` (a parallel-test exec race on a freshly written fake
+AppImage; test unchanged since 2026-10-16) and passed on rerun (attempt 2). GitHub "Latest" is
+still `v0.0.22-engine-series` (`9fe8e3f`), the first full release, marked at the owner's request.
+The catalog floor stays 0.0.20.
 
+- **Engine update flow (119, since 0.0.23):** Settings → Engine has one update slot (focus 70)
+  with a status line: Check for updates → Checking… → Update now ("New version X available!") or
+  "DSDA-Doom X is up to date."; failures stay on the line; focus never moves; after updating a
+  toast says "Updated to DSDA-Doom X". An offered version that is already installed (after Roll
+  back) is selected without a download. The trust line no longer says "reviewed": official,
+  unreviewed or manual engine. Opencode worker plus one review round (spacing, header text);
+  ordinary suite passed; PNGs in docs/reports/119. Deck checks UF1–UF3 pending.
 - **Accepted DSDA-Doom series (118, D-046, since 0.0.22):** any stable upstream `v0.30.<n>`
   with a Linux AppImage and a GitHub SHA-256 digest counts as reviewed: Check for updates offers
   it (only versions newer than the active engine, newest first), the install verifies the API

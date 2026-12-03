@@ -1459,3 +1459,15 @@
     label follows a Not checked / Checking / Update found / Up to date / Failed state machine
     with a status line, focus kept on the slot, and an "Updated to" toast after installing.
   refs: [docs/specs/119-engine-update-feedback.md]
+
+- date: 2026-12-03
+  type: release
+  summary: >-
+    Spec 119 merged (engine update slot with status line, honest trust copy, already-installed
+    update selected without download) and published as v0.0.23-update-flow (6231974,
+    pre-release). Release 47008485164, signed Flatpak 47008485223 (purge skipped per D-047,
+    served files verified) and metadata 47008482391 succeeded; tarball SHA-256 matches. CI
+    47008482527 hit a one-off Text file busy race in a CLI engine-install test and passed on
+    rerun. Deck checks UF1–UF3 pending.
+  refs: [docs/specs/119-engine-update-feedback.md, docs/reports/119-engine-update-feedback.md,
+    docs/releases/v0.0.23-update-flow.md, docs/deck-testing.md]
