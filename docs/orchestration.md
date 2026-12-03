@@ -19,6 +19,9 @@ Read this before taking over as orchestrator. Workers only need `AGENTS.md` and 
     `responsive: true` and data `{question, context, options, request_id}` (Portuguese). Skip
     Telegram when answering a question the owner just asked in chat. Never use it for routine status.
   - When the owner says they are away, keep working autonomously and use Telegram only for real asks.
+  - Release testing (owner, 2026-12-02): verify on the Mac (tests, headless renders, live CLI
+    checks), then publish; the owner tests on the Deck straight from the Flatpak release. Mark a
+    release full/Latest only when the owner asks.
 - **Orchestrator** (Claude Opus 5.5, effort high, running in an Orca terminal): turns research
   into specs, writes task briefs, dispatches and monitors workers, reviews and merges their
   branches, pushes, tags pre-releases, and owns `docs/status.md`, `docs/journal.yml`,
