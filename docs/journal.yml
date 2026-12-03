@@ -1477,6 +1477,8 @@
   summary: >-
     D-047 amended by the owner: deleted the Cloudflare purge step from flatpak-remote.yml and
     project-site.yml, plus scripts/flatpak/purge_cloudflare_cache.py and its tests; both
-    workflows now always verify the served files with a cache-busting query. actionlint (only
-    the known ubuntu-26.04 label warning) and the served_urls test passed locally.
+    workflows now always verify the served files with a cache-busting query. The first website
+    run (50a3ad1) failed on test_identity's gated-step count (6 -> 5, fixed in f2b3ea2); website
+    run 47013676517 then published and verified the page. Helper tests pass with Python 3.14
+    (the system python3 lacks tomllib).
   refs: [docs/decisions.md, .github/workflows/flatpak-remote.yml, .github/workflows/project-site.yml]
