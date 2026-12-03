@@ -1,6 +1,6 @@
 # 119 — Engine update feedback and honest trust copy
 
-**Status:** Ready · **Milestone:** M4 · **Depends on:** 010, 019, 118 · **Decision:** D-046
+**Status:** Done (A4 needs Deck) · **Milestone:** M4 · **Depends on:** 010, 019, 118 · **Decision:** D-046
 **Origin:** owner, 2026-12-02 (asked to rethink the flow and apply something better), after updating to DSDA-Doom 0.30.2 on the Deck with 0.0.22: "a UI
 é um pouco estranha, pois fala que a versão é revisada" and "ao clicar em check for updates não
 tem nenhum feedback óbvio, aparece um botão embaixo".
@@ -77,14 +77,14 @@ Engine logic, D-046 policy, catalog check copy, any other screen's layout, Headl
 
 ## Acceptance criteria
 
-- [ ] **A1** (R1, R2, R6) — headless tests read the trust line for each engine kind and the
+- [x] **A1** (R1, R2, R6) — headless tests read the trust line for each engine kind and the
   first-run copy; a test asserts no node in the engine section/first run contains "reviewed".
-- [ ] **A2** (R3–R5) — runtime tests drive every row of the R3 table (including a check that
+- [x] **A2** (R3–R5) — runtime tests drive every row of the R3 table (including a check that
   stays in flight), assert the line, button label and that focus stays on 70; A on `Update now`
   installs the newest version; success returns with the toast and "Up to date"; a failed install
   returns to "Update found"; rollback resets the state; with the offered version already
   installed but inactive, A selects it without a download and reaches "Up to date" (R8).
-- [ ] **A3** — headless PNGs of Settings → Engine for each R3 state at 1280×800, plus first run
+- [x] **A3** — headless PNGs of Settings → Engine for each R3 state at 1280×800, plus first run
   with an engine; the coordinator reviews them before merging.
 - [ ] **A4** — *Needs Deck Validation:* Check for updates gives obvious feedback in both outcomes
   and the copy reads correctly at arm's length.
