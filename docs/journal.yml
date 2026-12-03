@@ -1482,3 +1482,12 @@
     run 47013676517 then published and verified the page. Helper tests pass with Python 3.14
     (the system python3 lacks tomllib).
   refs: [docs/decisions.md, .github/workflows/flatpak-remote.yml, .github/workflows/project-site.yml]
+
+- date: 2026-12-02
+  type: finding
+  summary: >-
+    The owner validated the 0.0.23 engine update flow on the Deck (UF1–UF3: Checking… then
+    Update now with the new-version line, instant switch to the installed 0.30.2 with the
+    Updated-to toast, honest trust copy). ES1 (0.30.2 offered and installed with 0.0.22) also
+    worked; ES2–ES3 were not reported separately.
+  refs: [docs/deck-testing.md, docs/status.md]

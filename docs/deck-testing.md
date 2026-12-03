@@ -361,7 +361,7 @@ in `v0.0.22-engine-series`.
 
 | Check | Journey | Mode | Result |
 | --- | --- | --- | --- |
-| ES1 | With 0.30.1 active, Settings → Engine → Check for updates offers DSDA-Doom 0.30.2; installing it shows progress and makes 0.30.2 the active engine, with 0.30.1 available for Rollback | Gaming | ⏳ |
+| ES1 | With 0.30.1 active, Settings → Engine → Check for updates offers DSDA-Doom 0.30.2; installing it shows progress and makes 0.30.2 the active engine, with 0.30.1 available for Rollback | Gaming | ✅ 0.0.22, 2026-12-02 |
 | ES2 | Launch a mapset on 0.30.2: it opens at DSDA-Doom's menu and plays; after finishing a map, its progress still shows in DDL | Gaming | ⏳ |
 | ES3 | Check for updates again with 0.30.2 active: it says no reviewed update is available | Gaming | ⏳ |
 
@@ -372,6 +372,6 @@ in `v0.0.22-engine-series`.
 
 | Check | Journey | Mode | Result |
 | --- | --- | --- | --- |
-| UF1 | With 0.30.1 active (Roll back from 0.30.2 first), Settings → Engine → Check for updates: the button shows Checking… and then Update now, with "New version 0.30.2 available!" below it; the cursor stays on the button | Gaming | ⏳ |
-| UF2 | Press A on Update now: it switches to 0.30.2 at once (no download, since it is still installed), shows "Updated to DSDA-Doom 0.30.2", the line says it is up to date and Roll back offers 0.30.1 | Gaming | ⏳ |
-| UF3 | The engine screen never says "reviewed"; the trust line reads "Official DSDA-Doom release · SHA-256 verified"; all lines read well at arm's length and nothing overlaps | Gaming | ⏳ |
+| UF1 | With 0.30.1 active (Roll back from 0.30.2 first), Settings → Engine → Check for updates: the button shows Checking… and then Update now, with "New version 0.30.2 available!" below it; the cursor stays on the button | Gaming | ✅ 0.0.23, 2026-12-02 |
+| UF2 | Press A on Update now: it switches to 0.30.2 at once (no download, since it is still installed), shows "Updated to DSDA-Doom 0.30.2", the line says it is up to date and Roll back offers 0.30.1 | Gaming | ✅ 0.0.23, 2026-12-02 |
+| UF3 | The engine screen never says "reviewed"; the trust line reads "Official DSDA-Doom release · SHA-256 verified"; all lines read well at arm's length and nothing overlaps | Gaming | ✅ 0.0.23, 2026-12-02 |

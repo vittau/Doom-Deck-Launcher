@@ -19,7 +19,7 @@ The catalog floor stays 0.0.20.
   toast says "Updated to DSDA-Doom X". An offered version that is already installed (after Roll
   back) is selected without a download. The trust line no longer says "reviewed": official,
   unreviewed or manual engine. Opencode worker plus one review round (spacing, header text);
-  ordinary suite passed; PNGs in docs/reports/119. Deck checks UF1–UF3 pending.
+  ordinary suite passed; PNGs in docs/reports/119. The owner validated UF1–UF3 on the Deck (2026-12-02).
 - **Accepted DSDA-Doom series (118, D-046, since 0.0.22):** any stable upstream `v0.30.<n>`
   with a Linux AppImage and a GitHub SHA-256 digest counts as reviewed: Check for updates offers
   it (only versions newer than the active engine, newest first), the install verifies the API
@@ -28,7 +28,7 @@ The catalog floor stays 0.0.20.
   0.30.2 (2026-12-02) is the first one. Opencode worker; ordinary suite (1,067 tests), fmt and
   Clippy passed; a live macOS install downloaded 0.30.2 and passed the size/hash check (the
   Linux smoke test cannot run on macOS). `ddl engine install` without `--version` still installs
-  the newest pinned entry (offline-safe; kept on purpose). Deck checks ES1–ES3 pending.
+  the newest pinned entry (offline-safe; kept on purpose). ES1 validated on the Deck with 0.0.22 (2026-12-02); ES2–ES3 not reported.
 - **Per-mapset progress (116, D-045 with two owner amendments):** read-only from DSDA-Doom's
   per-profile `stats.txt` (engine 0.30.1 only): Library `N/M maps` with a bar, Mapset detail
   summary bar and per-map table (done, exits, skill, kills %, secrets %, UV-Max mark); a map
