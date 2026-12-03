@@ -7,9 +7,11 @@ immutable source `9fe8e3f`, published as a Linux tarball and signed Flatpak at
 [doomdecklauncher.com](https://doomdecklauncher.com/). Release 46996544166, CI 46996540933 and
 packaging metadata 46996541045 succeeded; the tarball matches its published SHA-256. Flatpak run
 46996544167 published the signed repository (gh-pages `431d024`, site version 0.0.22, Pages
-built) and then failed only at its Cloudflare purge step: the `CLOUDFLARE_CACHE_PURGE_TOKEN`
-secret gets HTTP 401. The site is currently served straight from GitHub Pages (no Cloudflare
-headers), so nothing was left stale; the secret needs the owner. The catalog floor stays 0.0.20.
+built) and then failed only at its Cloudflare purge step (the purge token got HTTP 401). The site
+is DNS-only on Cloudflare and served straight from GitHub Pages, so nothing was stale; the served
+`repo/summary`, `repo/summary.sig` and page were checked byte-identical to `431d024` by hand. Per
+D-047 the purge configuration was removed, so later runs skip the purge. The catalog floor
+stays 0.0.20.
 
 - **Accepted DSDA-Doom series (118, D-046, since 0.0.22):** any stable upstream `v0.30.<n>`
   with a Linux AppImage and a GitHub SHA-256 digest counts as reviewed: Check for updates offers

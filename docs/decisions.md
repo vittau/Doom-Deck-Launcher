@@ -136,6 +136,18 @@ also carries the audited `stats.txt` format (`stats_version = 1`, D-045): DDL's 
 rejects any other format header, so a format change degrades to "progress unavailable", never a
 misread. Any other series (e.g. 0.31) stays unreviewed until the owner extends the rule. Spec 118.
 
+**D-047 — doomdecklauncher.com stays DNS-only on Cloudflare (Accepted, owner, 2026-12-02).**
+The site and the signed Flatpak remote are served straight from GitHub Pages; the Cloudflare
+proxy stays off (grey cloud). The owner wanted Cloudflare caching for latency but does not
+accept any risk to the Flatpak remote: a stale cached `summary`/`summary.sig` after a failed
+purge, or GitHub Pages failing to renew its HTTPS certificate behind the proxy, would break
+`flatpak install`/`update`. GitHub Pages already serves through its own CDN. The purge
+configuration (`CLOUDFLARE_CACHE_PURGE_TOKEN` secret, `CLOUDFLARE_ZONE_ID` variable) was removed,
+so the Flatpak workflow takes its documented skip path and verifies served files with a
+cache-busting query (specs 063 R6, 079 R5). Re-enabling the proxy needs a new owner decision, a
+working scoped purge token and a Cache Rule plan for `/repo/`. Zone id for that case:
+`24139bdf04cdc3a8d068c0839a47a2dd`.
+
 | ID | Decision | Status |
 | --- | --- | --- |
 | D-001 | **License GPL-3.0-or-later.** Slint is used under its GPLv3 option, so no Slint attribution badge is required. | Accepted |
