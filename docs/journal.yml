@@ -1448,3 +1448,14 @@
     and marked Latest on GitHub (the first non-prerelease). No workflow reacts to the change; the
     signed Flatpak already served 0.0.22. The owner tests ES1–ES3 by updating through Flatpak.
   refs: [docs/status.md]
+
+- date: 2026-12-02
+  type: decision
+  summary: >-
+    Owner feedback on 0.0.22 (0.30.2 update worked on the Deck): the engine screen still says
+    "reviewed", and Check for updates gives no obvious feedback (a button silently appears
+    below). The owner asked for "New version X available!" with an "Update now" button and to
+    rethink the flow. Spec 119: per-engine trust line without "reviewed", one update slot whose
+    label follows a Not checked / Checking / Update found / Up to date / Failed state machine
+    with a status line, focus kept on the slot, and an "Updated to" toast after installing.
+  refs: [docs/specs/119-engine-update-feedback.md]
