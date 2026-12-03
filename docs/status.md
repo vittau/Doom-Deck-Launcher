@@ -3,15 +3,13 @@
 ## Current checkpoint — 2026-12-03
 
 **Available for Deck testing:** [v0.0.23-update-flow](https://github.com/vittau/Doom-Deck-Launcher/releases/tag/v0.0.23-update-flow)
-(pre-release), immutable source `6231974`, published as a Linux tarball and signed Flatpak at
+(full release, marked Latest at the owner's request on 2026-12-02), immutable source `6231974`, published as a Linux tarball and signed Flatpak at
 [doomdecklauncher.com](https://doomdecklauncher.com/). Release 47008485164, signed Flatpak
 47008485223 (site version 0.0.23; Cloudflare purge skipped per D-047, served files verified with
 a cache-busting query) and packaging metadata 47008482391 succeeded; the tarball matches its
 SHA-256. CI 47008482527 failed once on `cli_exec::tests::engine_install_reports_a_host_runtime_failure_actionably`
 with `Text file busy (os error 26)` (a parallel-test exec race on a freshly written fake
-AppImage; test unchanged since 2026-10-16) and passed on rerun (attempt 2). GitHub "Latest" is
-still `v0.0.22-engine-series` (`9fe8e3f`), the first full release, marked at the owner's request.
-The catalog floor stays 0.0.20.
+AppImage; test unchanged since 2026-10-16) and passed on rerun (attempt 2). The catalog floor stays 0.0.20.
 
 - **Engine update flow (119, since 0.0.23):** Settings → Engine has one update slot (focus 70)
   with a status line: Check for updates → Checking… → Update now ("New version X available!") or

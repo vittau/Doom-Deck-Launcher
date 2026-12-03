@@ -1491,3 +1491,10 @@
     Updated-to toast, honest trust copy). ES1 (0.30.2 offered and installed with 0.0.22) also
     worked; ES2–ES3 were not reported separately.
   refs: [docs/deck-testing.md, docs/status.md]
+
+- date: 2026-12-02
+  type: release
+  summary: >-
+    At the owner's request after the Deck validation, v0.0.23-update-flow was changed from
+    pre-release to a full release and marked Latest on GitHub.
+  refs: [docs/status.md]
