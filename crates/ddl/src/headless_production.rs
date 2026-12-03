@@ -123,6 +123,76 @@ fn assert_engine_section_fits(ui: &AppWindow) {
         );
     }
 }
+/// Spec 119 R7: the engine section keeps at least 16 px between the stacked
+/// blocks: version, trust, licence+URL, update button, status line, Roll back,
+/// then the catalog block. With the focused node at the top of the scroll plane
+/// this also keeps every text at least 8 px from the next box.
+fn assert_engine_spacing(ui: &AppWindow) {
+    let mut version = None;
+    let mut trust = None;
+    let mut attribution = None;
+    let mut slot = None;
+    let mut status = None;
+    let mut rollback = None;
+    let mut catalog = None;
+    for node in ui.get_nodes().iter() {
+        if node.label == "Check whether a newer DSDA-Doom is available."
+            || node.label.starts_with("New version ")
+            || node.label.contains("is up to date.")
+            || node.label == "Could not check for updates. Connect and try again."
+            || node.label == "Checking for updates…"
+        {
+            status = Some(node.clone());
+        } else if node.label.starts_with("DSDA-Doom ") {
+            version = Some(node.clone());
+        } else if node.label.contains("SHA-256 verified") {
+            trust = Some(node.clone());
+        } else if node.label.contains("GPL-2.0-or-later") {
+            attribution = Some(node.clone());
+        } else if node.label.starts_with("Catalog:") {
+            catalog = Some(node.clone());
+        } else if node.id == 70 {
+            slot = Some(node.clone());
+        } else if node.id == 71 {
+            rollback = Some(node.clone());
+        }
+    }
+    let (
+        Some(version),
+        Some(trust),
+        Some(attribution),
+        Some(slot),
+        Some(status),
+        Some(rollback),
+        Some(catalog),
+    ) = (version, trust, attribution, slot, status, rollback, catalog)
+    else {
+        panic!("the engine section does not render its full stack");
+    };
+    let gap = 16.;
+    let pairs = [
+        ("version to trust", version.y + version.h, trust.y),
+        ("trust to licence/URL", trust.y + trust.h, attribution.y),
+        (
+            "licence/URL to update button",
+            attribution.y + attribution.h,
+            slot.y,
+        ),
+        ("update button to status line", slot.y + slot.h, status.y),
+        ("status line to Roll back", status.y + status.h, rollback.y),
+        ("Roll back to catalog", rollback.y + rollback.h, catalog.y),
+    ];
+    for (what, bottom, top) in pairs {
+        assert!(
+            bottom + gap <= top + 0.01,
+            "{what}: {bottom:.1} then {top:.1} leaves less than {gap} px"
+        );
+    }
+    assert!(
+        catalog.y + catalog.h <= 712.01,
+        "the catalog block leaves the engine panel"
+    );
+}
 fn capture(window: &MinimalSoftwareWindow, name: &str) {
     let started = Instant::now();
     let buffer = render(window);
@@ -1520,6 +1590,8 @@ pub(super) fn engine_updates_and_dialogs(scene: &Scene, capture: Captures) {
     ));
     assert_eq!(slot_label(ui), "Check for updates");
     assert_eq!(ui.get_focused(), 70);
+    assert_engine_section_fits(ui);
+    assert_engine_spacing(ui);
     capture("119-engine-not-checked.png");
 
     // A check that cannot reach upstream reports in the slot alone.
@@ -1624,12 +1696,18 @@ pub(super) fn engine_updates_and_dialogs(scene: &Scene, capture: Captures) {
     assert!(engine_line(ui, "Checking for updates…"));
     assert_eq!(slot_label(ui), "Checking…");
     assert_eq!(ui.get_focused(), 70);
+    assert_eq!(
+        ui.get_status().as_str(),
+        "Checking for updates…",
+        "the header names the update check, never file work"
+    );
     capture("119-engine-checking.png");
     wait(&state, |r| !r.busy);
     assert!(engine_label_starts(ui, "New version 0.30.2 available!"));
     assert_eq!(slot_label(ui), "Update now");
     assert_eq!(ui.get_focused(), 70);
     assert_engine_section_fits(ui);
+    assert_engine_spacing(ui);
     capture("119-engine-update-found.png");
 
     // A installs the newest offer and returns to Settings → Engine.

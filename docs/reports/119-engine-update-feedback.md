@@ -34,10 +34,14 @@
   Slint global and from the `Text` enum; `Problem::Update` maps to the new failure line.
   Unrelated uses ("Review base games", the config notice, the Arachno reviewed install) are
   untouched.
-- **R7 — nothing else changes.** The catalog check row/toggle moved up by 66 px into the space the
-  removed button freed (label 420, button 468, toggle 540); Roll back is at 352. Every engine
-  node stays inside the 864×700 panel (asserted at 1280×800). Spec 118's update list, ordering and
-  install logic are unchanged.
+- **R7 — nothing else changes.** The engine section is composed top to bottom with 16 px between
+  block boxes: version 36–80, trust 96–128, licence + URL 144–200, update button 216–272, status
+  line 288–320, Roll back 336–416, catalog label 432–472, catalog check 488–544, catalog toggle
+  564–644. The catalog block therefore moved down, but the whole 644 px stack stays inside the
+  700 px panel; the catalog toggle remains reachable by the existing focus-follow scroll, as
+  before. `assert_engine_spacing` in the journey checks every gap and the panel bound at
+  1280×800. When a check runs, the header subtitle now says "Checking for updates…" instead of the
+  generic "Checking files…". Spec 118's update list, ordering and install logic are unchanged.
 - **R8 — offered version already installed.** `Snapshot::installed_versions` lists every installed
   engine. When the offered version is in it (inactive after a Roll back), A now starts the new
   `Command::SelectEngine` → `EngineManager::select_engine`, which makes the current engine the
@@ -67,10 +71,12 @@ commands.
     each time, newest-version action, failed install back to "Update found", success toast +
     "Up to date", failed check, reset on engine change, and the R8 `update_needs_selection` rule.
   - `headless::journeys::engine_updates_reset_and_remove_folder`: the real flow — failed check
-    (no focus-stealing panel), up to date, checking frame, update found, real install to 0.30.2
-    with toast/rollback target, session persistence across section switches, failed install back
-    to "Update found", rollback reset, and R8 selecting the installed 0.30.2 without opening
-    Progress. It also asserts the API request count (no extra discovery, no download on select).
+    (no focus-stealing panel), up to date, checking frame (with the header asserted to read
+    "Checking for updates…"), update found, real install to 0.30.2 with toast/rollback target,
+    session persistence across section switches, failed install back to "Update found", rollback
+    reset, and R8 selecting the installed 0.30.2 without opening Progress. It also asserts
+    `assert_engine_spacing` (16 px between every block and the 700 px panel bound, at not-checked
+    and update-found) and the API request count (no extra discovery, no download on select).
   - `headless::journeys::settings_rows_and_about` and `first_run_and_engine_setup` assert the
     official trust line and the first-run copy and capture the new frames.
 

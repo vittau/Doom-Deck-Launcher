@@ -2509,7 +2509,13 @@ impl Runtime {
         } else if self.screen == Screen::FirstRun {
             None
         } else if self.busy {
-            Some(T::Working)
+            // Spec 119 R3: an update check is not file work; the header must
+            // not claim "Checking files…" for it.
+            if matches!(self.pending.as_ref(), Some(Command::Updates)) {
+                Some(T::UpdateChecking)
+            } else {
+                Some(T::Working)
+            }
         } else {
             match self.screen {
                 Screen::Review | Screen::Browser => Some(T::ScanHelp),
@@ -3773,7 +3779,7 @@ impl Runtime {
                                         372.,
                                         96.,
                                         816.,
-                                        36.,
+                                        32.,
                                         Self::engine_trust(ui, engine),
                                         20.,
                                     );
@@ -3781,9 +3787,9 @@ impl Runtime {
                                 if let Some(a) = &s.attribution {
                                     b.label(
                                         372.,
-                                        142.,
+                                        144.,
                                         816.,
-                                        64.,
+                                        56.,
                                         format!(
                                             "{}\n{}",
                                             a.license,
@@ -3796,7 +3802,7 @@ impl Runtime {
                                 // Spec 119 R3: one update slot. The button
                                 // offers the action and the line under it
                                 // states the outcome; focus stays on 70.
-                                b.button(70, 372., 240., 380., self.update_button_label(ui), false);
+                                b.button(70, 372., 216., 380., self.update_button_label(ui), false);
                                 if let Some(line) = self.update_line(ui) {
                                     let size =
                                         if matches!(self.update_state, UpdateState::Available(_)) {
@@ -3804,12 +3810,12 @@ impl Runtime {
                                         } else {
                                             22.
                                         };
-                                    b.label(372., 304., 816., 40., line, size);
+                                    b.label(372., 288., 816., 32., line, size);
                                 }
                                 b.row(
                                     71,
                                     372.,
-                                    352.,
+                                    336.,
                                     816.,
                                     text(ui, T::Rollback),
                                     s.previous
@@ -3821,7 +3827,7 @@ impl Runtime {
                                 // check and the automatic toggle.
                                 b.label(
                                     372.,
-                                    420.,
+                                    432.,
                                     816.,
                                     40.,
                                     catalog_summary(ui, &s.catalog),
@@ -3830,7 +3836,7 @@ impl Runtime {
                                 b.button(
                                     73,
                                     372.,
-                                    468.,
+                                    488.,
                                     380.,
                                     text(ui, T::CheckCatalogUpdates),
                                     false,
@@ -3838,7 +3844,7 @@ impl Runtime {
                                 b.row(
                                     74,
                                     372.,
-                                    540.,
+                                    564.,
                                     816.,
                                     text(ui, T::CatalogAutoUpdates),
                                     text(ui, if s.catalog.auto_update { T::On } else { T::Off }),
