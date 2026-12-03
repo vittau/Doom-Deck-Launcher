@@ -63,6 +63,14 @@ result with a toast (`Event::Catalog` → `invoke_show_toast`, spec 019 R5).
   keep their behaviour; move them only if the removed id-72 button frees space, and keep every
   node inside its panel at 1280×800. Spec 118's update logic is unchanged.
 
+- **R8 — Offered version already installed (found 2026-12-02, owner about to roll back).** After
+  Roll back from 0.30.2 to 0.30.1, 0.30.2 is still installed but inactive, so Check for updates
+  offers it and today's install fails with `Error::AlreadyInstalled`. When the version behind
+  `Update now` is already installed, A selects it (`select_engine`, which keeps the current one as
+  the Roll back target) instead of downloading, then follows R4 (toast `Updated to DSDA-Doom
+  {version}`, state "Up to date"). The status line and button stay as in R3. Applies to the CLI
+  only if it shares the code path; do not change `install_reviewed*` semantics for other callers.
+
 ## Out of scope
 
 Engine logic, D-046 policy, catalog check copy, any other screen's layout, Headless Chicken.
@@ -74,7 +82,8 @@ Engine logic, D-046 policy, catalog check copy, any other screen's layout, Headl
 - [ ] **A2** (R3–R5) — runtime tests drive every row of the R3 table (including a check that
   stays in flight), assert the line, button label and that focus stays on 70; A on `Update now`
   installs the newest version; success returns with the toast and "Up to date"; a failed install
-  returns to "Update found"; rollback resets the state.
+  returns to "Update found"; rollback resets the state; with the offered version already
+  installed but inactive, A selects it without a download and reaches "Up to date" (R8).
 - [ ] **A3** — headless PNGs of Settings → Engine for each R3 state at 1280×800, plus first run
   with an engine; the coordinator reviews them before merging.
 - [ ] **A4** — *Needs Deck Validation:* Check for updates gives obvious feedback in both outcomes
