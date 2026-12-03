@@ -7,7 +7,6 @@ on:
     paths:
       - packaging/flatpak/site/**
       - scripts/flatpak/render-site.py
-      - scripts/flatpak/purge_cloudflare_cache.py
       - scripts/flatpak/served_urls.sh
       - docs/screenshots/**
       - docs/design/logo/**
@@ -140,40 +139,15 @@ jobs:
           echo "::error::Pages did not build $PAGES_COMMIT within 8 minutes"
           exit 1
 
-      - name: Purge the Cloudflare cache prefix
-        if: steps.publication.outputs.ready == 'true'
-        env:
-          CLOUDFLARE_CACHE_PURGE_TOKEN: ${{ secrets.CLOUDFLARE_CACHE_PURGE_TOKEN }}
-          CLOUDFLARE_ZONE_ID: ${{ vars.CLOUDFLARE_ZONE_ID }}
-        run: |
-          set -euo pipefail
-          # One scoped prefix for the whole DDL tree (owner decision): never the
-          # zone, another host or purge_everything. Missing both settings skip
-          # the purge; a partial setup fails. The token is read from the
-          # environment and is never printed.
-          if [ -n "${CLOUDFLARE_CACHE_PURGE_TOKEN}" ] && [ -n "${CLOUDFLARE_ZONE_ID}" ]; then
-            echo "PURGE_CONFIGURED=true" >> "$GITHUB_ENV"
-          else
-            echo "PURGE_CONFIGURED=false" >> "$GITHUB_ENV"
-          fi
-          python3 scripts/flatpak/purge_cloudflare_cache.py --site-url "${SITE_BASE}/"
-
       - name: Verify the published files
         if: steps.publication.outputs.ready == 'true'
         run: |
           set -euo pipefail
           # shellcheck source=scripts/flatpak/served_urls.sh
           source scripts/flatpak/served_urls.sh
-          # With a successful purge the canonical URLs must already be fresh, so
-          # they are checked without a cache buster. Without purge credentials,
-          # fall back to the cache-busting query used before.
-          if [ "${PURGE_CONFIGURED:-false}" = "true" ]; then
-            echo "Cloudflare purge configured: verifying canonical URLs"
-            query=""
-          else
-            echo "Cloudflare purge not configured: verifying with a cache-busting query"
-            query="?v=${PAGES_COMMIT:0:12}"
-          fi
+          # The site is served straight from GitHub Pages (D-047), whose CDN may
+          # still hold the previous copy: verify with a cache-busting query.
+          query="?v=${PAGES_COMMIT:0:12}"
           mapfile -t urls < <(served_urls "$SITE_BASE" "$APP_ID" "$query")
           page_url="${urls[0]}"
           ref_url="${urls[1]}"

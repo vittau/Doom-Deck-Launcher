@@ -144,8 +144,10 @@ purge, or GitHub Pages failing to renew its HTTPS certificate behind the proxy, 
 `flatpak install`/`update`. GitHub Pages already serves through its own CDN. The purge
 configuration (`CLOUDFLARE_CACHE_PURGE_TOKEN` secret, `CLOUDFLARE_ZONE_ID` variable) was removed,
 so the Flatpak workflow takes its documented skip path and verifies served files with a
-cache-busting query (specs 063 R6, 079 R5). Re-enabling the proxy needs a new owner decision, a
-working scoped purge token and a Cache Rule plan for `/repo/`. Zone id for that case:
+cache-busting query (specs 063 R6, 079 R5). Amended the same day (owner: "Acho que pode apagar de vez"): the purge step,
+`scripts/flatpak/purge_cloudflare_cache.py` and its tests were deleted from both publishing
+workflows; they always verify with a cache-busting query. Re-enabling the proxy needs a new
+owner decision, a new scoped purge implementation and a Cache Rule plan for `/repo/`. Zone id for that case:
 `24139bdf04cdc3a8d068c0839a47a2dd`.
 
 | ID | Decision | Status |

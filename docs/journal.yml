@@ -1471,3 +1471,12 @@
     rerun. Deck checks UF1–UF3 pending.
   refs: [docs/specs/119-engine-update-feedback.md, docs/reports/119-engine-update-feedback.md,
     docs/releases/v0.0.23-update-flow.md, docs/deck-testing.md]
+
+- date: 2026-12-03
+  type: change
+  summary: >-
+    D-047 amended by the owner: deleted the Cloudflare purge step from flatpak-remote.yml and
+    project-site.yml, plus scripts/flatpak/purge_cloudflare_cache.py and its tests; both
+    workflows now always verify the served files with a cache-busting query. actionlint (only
+    the known ubuntu-26.04 label warning) and the served_urls test passed locally.
+  refs: [docs/decisions.md, .github/workflows/flatpak-remote.yml, .github/workflows/project-site.yml]
