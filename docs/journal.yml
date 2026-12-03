@@ -1440,3 +1440,11 @@
     so the Flatpak workflow skips the purge and verifies with a cache-busting query. The 0.0.22
     served summary, summary.sig and page were checked byte-identical to gh-pages 431d024.
   refs: [docs/decisions.md, docs/status.md, .github/workflows/flatpak-remote.yml]
+
+- date: 2026-12-02
+  type: release
+  summary: >-
+    At the owner's request, v0.0.22-engine-series was changed from pre-release to a full release
+    and marked Latest on GitHub (the first non-prerelease). No workflow reacts to the change; the
+    signed Flatpak already served 0.0.22. The owner tests ES1–ES3 by updating through Flatpak.
+  refs: [docs/status.md]

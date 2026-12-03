@@ -3,7 +3,8 @@
 ## Current checkpoint — 2026-12-02
 
 **Available for Deck testing:** [v0.0.22-engine-series](https://github.com/vittau/Doom-Deck-Launcher/releases/tag/v0.0.22-engine-series),
-immutable source `9fe8e3f`, published as a Linux tarball and signed Flatpak at
+immutable source `9fe8e3f`, the first full (non-prerelease) GitHub release, marked Latest at the
+owner's request on 2026-12-02; published as a Linux tarball and signed Flatpak at
 [doomdecklauncher.com](https://doomdecklauncher.com/). Release 46996544166, CI 46996540933 and
 packaging metadata 46996541045 succeeded; the tarball matches its published SHA-256. Flatpak run
 46996544167 published the signed repository (gh-pages `431d024`, site version 0.0.22, Pages
