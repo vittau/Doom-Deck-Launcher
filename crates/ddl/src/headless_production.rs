@@ -1663,6 +1663,12 @@ pub(super) fn engine_updates_and_dialogs(scene: &Scene, capture: Captures) {
     );
     capture("119-engine-updated.png");
 
+    // R5: leaving and re-entering Settings keeps the session's answer.
+    ui.invoke_clicked(2);
+    ui.invoke_clicked(1);
+    assert!(engine_label_starts(ui, "DSDA-Doom 0.30.2 is up to date."));
+    assert_eq!(ui.get_focused(), 70);
+
     // R4: a failed update install returns to "Update found" for that version.
     api.push(dsda::ApiResponse {
         status: 200,
@@ -1704,9 +1710,57 @@ pub(super) fn engine_updates_and_dialogs(scene: &Scene, capture: Captures) {
         "Check whether a newer DSDA-Doom is available."
     ));
     assert_eq!(slot_label(ui), "Check for updates");
+
+    // Spec 119 R8: 0.30.2 is installed but inactive, so the offer selects it
+    // instead of downloading it again (which fails with AlreadyInstalled).
+    api.push(dsda::ApiResponse {
+        status: 200,
+        etag: Some("W/\"0.30.2\"".into()),
+        body: format!(
+            "[{}]",
+            engine_release("v0.30.2", newer.len() as u64, &Sha256::of(&newer))
+        ),
+    });
+    ui.invoke_clicked(70);
+    wait(&state, |r| !r.busy);
+    assert!(engine_label_starts(ui, "New version 0.30.2 available!"));
+    ui.invoke_clicked(70);
+    assert_eq!(
+        state.borrow().screen,
+        Screen::Settings,
+        "selecting an installed engine opens no progress screen"
+    );
+    wait(&state, |r| !r.busy);
+    assert_eq!(ui.get_toast(), "Updated to DSDA-Doom 0.30.2");
+    assert_eq!(
+        state
+            .borrow()
+            .snapshot
+            .as_ref()
+            .unwrap()
+            .engine
+            .as_ref()
+            .unwrap()
+            .version,
+        "0.30.2"
+    );
+    assert!(engine_label_starts(ui, "DSDA-Doom 0.30.2 is up to date."));
+    assert_eq!(ui.get_focused(), 70);
+    assert_eq!(
+        ui.get_nodes()
+            .iter()
+            .find(|node| node.id == 71)
+            .expect("the rollback row renders")
+            .detail,
+        "0.30.1",
+        "selection keeps the replaced engine as the rollback target"
+    );
+    capture("119-engine-update-selected.png");
+
     // Spec 118 R8: every other check above was answered from the canned API;
-    // both installs resolved from the cache without another discovery.
-    assert_eq!(api.requests().len(), 5);
+    // both installs resolved from the cache without another discovery, and the
+    // R8 selection downloaded nothing at all.
+    assert_eq!(api.requests().len(), 6);
 
     ui.invoke_clicked(4);
     ui.invoke_clicked(70);

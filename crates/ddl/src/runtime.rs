@@ -467,7 +467,10 @@ impl Runtime {
         // session's update answer; R4 sets the post-install one on success.
         if matches!(
             command,
-            Command::InstallEngine(_) | Command::InstallNewestEngine | Command::Rollback
+            Command::InstallEngine(_)
+                | Command::InstallNewestEngine
+                | Command::SelectEngine(_)
+                | Command::Rollback
         ) {
             self.engine_selection_changed();
         }
@@ -701,6 +704,12 @@ impl Runtime {
                                     };
                                     self.history.pop();
                                 }
+                                // Spec 119 R8: selecting an already installed
+                                // engine is the same successful outcome as an
+                                // update install, without a progress screen.
+                                Some(Command::SelectEngine(version)) => {
+                                    self.update_install_succeeded(ui, &version);
+                                }
                                 // Spec 067 R2/R6: return to Audio with a valid
                                 // focus: Arachno once its install is published,
                                 // otherwise the Default row.
@@ -812,7 +821,11 @@ impl Runtime {
                                 // Spec 119 R4: a failed install started by
                                 // "Update now" returns the slot to "Update
                                 // found" for the same version.
-                                if let Some(Command::InstallEngine(version)) = &command {
+                                if let Some(
+                                    Command::InstallEngine(version)
+                                    | Command::SelectEngine(version),
+                                ) = &command
+                                {
                                     self.update_install_failed(version);
                                 }
                                 // Spec 075, R2: a failed write must not leave the
@@ -1571,7 +1584,14 @@ impl Runtime {
                             }
                             UpdateAction::Install(version) => {
                                 self.update_install = Some(version.clone());
-                                self.start(ui, Command::InstallEngine(version));
+                                // Spec 119 R8: an offered version that is
+                                // installed but inactive is selected, never
+                                // downloaded again (which would fail).
+                                if self.update_needs_selection(&version) {
+                                    self.start(ui, Command::SelectEngine(version));
+                                } else {
+                                    self.start(ui, Command::InstallEngine(version));
+                                }
                             }
                             // R3: "Checking…" is inert; the busy command that
                             // put it there is the only one running.
@@ -2365,6 +2385,13 @@ impl Runtime {
                 T::TrustUnreviewed
             },
         )
+    }
+    /// Spec 119 R8: whether the offered version is already installed but
+    /// inactive, so the slot must select it through `select_engine`.
+    fn update_needs_selection(&self, version: &str) -> bool {
+        self.snapshot
+            .as_ref()
+            .is_some_and(|s| s.installed_versions.iter().any(|v| v == version))
     }
     /// Spec 119 R3: the slot's one status line; hidden when no engine exists.
     fn update_line(&self, ui: &AppWindow) -> Option<SharedString> {
@@ -5739,6 +5766,7 @@ mod category_tests {
             profiles_with_saves: Default::default(),
             tags: catalog.tags.clone(),
             engine: None,
+            installed_versions: vec![],
             previous: None,
             attribution: None,
             iwads: vec![],
@@ -5989,6 +6017,7 @@ mod startup_and_pistol_tests {
             profiles_with_saves: Default::default(),
             tags: catalog.tags.clone(),
             engine: None,
+            installed_versions: vec![],
             previous: None,
             attribution: None,
             iwads: vec![],
@@ -6922,6 +6951,18 @@ mod engine_update_feedback_tests {
             "A installs the newest offered version"
         );
         assert_focus_70(&runtime, &ui);
+
+        // R8: an offered version already installed but inactive is selected
+        // through the engine state, not installed again.
+        runtime.snapshot.as_mut().unwrap().installed_versions = vec!["0.30.4".into()];
+        assert!(runtime.update_needs_selection("0.30.4"));
+        assert!(!runtime.update_needs_selection("0.30.5"));
+        runtime
+            .snapshot
+            .as_mut()
+            .unwrap()
+            .installed_versions
+            .clear();
 
         // A failed install returns to "Update found" for the same version.
         runtime.update_install = Some("0.30.4".into());
