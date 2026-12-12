@@ -1,0 +1,100 @@
+# Confirmed bytes and release metadata: docs/research/reference-120-a.md; gathered 2026-12-12.
+schema_version = 1
+id = "hell-revealed-2"
+title = "Hell Revealed II"
+authors = [
+  "Mattias Berggren",
+  "Ola Bjorling",
+  "Pedro A. Gomez Blanco",
+  "Jonas Feragen",
+  "Martin Friberg",
+  "Yashar Garibzadeh",
+  "Grave",
+  "Eugene Kapustin",
+  "Derek Mac Donald",
+  "Andy Olivera",
+  "Michael Reid",
+  "Eric James Roberts",
+  "Mike Watson",
+  "Sam Woodman",
+]
+release = "2003-12-31"
+# First public release (spec 090): hr2final.txt "Release date: 12/31/03", matching the WAD and text timestamps inside the archive.
+original_release = { year = 2003, month = 12, day = 31 }
+page = "https://www.doomworld.com/idgames/themes/hr/hr2final"
+description = "A 32-map sequel to Hell Revealed: a long, deliberately hard DOOM II campaign. The fight moves through new hellish strongholds and industrial spaces, and the later maps are where the authors expect players to struggle. The set brings its own music and graphics."
+permission = "Authors may not use the contents as a base for modification or reuse. Permissions have been obtained from the original authors for any of their resources included here. Redistribution is permitted provided hr2final.txt travels with the file, unmodified and intact. DDL downloads the unmodified archive and keeps the bundled text."
+tags = ["cacowards", "megawad", "classics", "challenging", "community-projects"]
+
+[base_game]
+game = "doom2"
+variants = []
+
+[compatibility]
+family = "limit-removing"
+complevel = "vanilla"
+
+[compatibility.engine]
+range = "=0.30.1"
+status = "inspected"
+
+[compatibility.runtime]
+# Single continuous DOOM II mapset (MAP01–MAP32, no UMAPINFO). The menu selects the map, so no warp is prescribed.
+
+[verification]
+status = "inspected"
+tester = "DDL desk research"
+date = "2026-12-12"
+engine_version = "0.30.1"
+inspected = [
+  "docs/research/reference-120-a.md",
+  "Archive, member and WAD lump inspection of themes/hr/hr2final.zip; authors' hr2final.txt",
+  "https://dsdarchive.com/wads/hr2final demo engine cells, read 2026-12-12",
+  "docs/research/dsda-engine.md (DSDA-Doom v0.30.1 complevel aliases)",
+  "docs/research/cacowards.md 2004 Top Ten (Wayback of https://www.doomworld.com/11years/best3.php)",
+]
+notes = "Confirmed archive and member identities from www.gamers.org, mirrors.lug.mtu.edu and ftp.fu-berlin.de (byte-identical). hr2final.wad has MAP01–MAP32, TEXTURE1, PNAMES and music lumps, and no DEHACKED, COMPLVL, UMAPINFO or MAPINFO lump. The text says Game: DooM2, Dehacked/BEX Patch: No, and 'Use a port if you intend to save' because of a savegame buffer overflow on many later levels, plus possible VPO on MAP07, MAP08 and MAP26. That is a vanilla engine limit, not a Boom feature, so the family is limit-removing and complevel vanilla (2 on Doom II) follows the limit-removing convention. Supporting evidence: of 568 demo rows on https://dsdarchive.com/wads/hr2final, 410 are tagged cl2 and 132 are DooM2 v1.9, including DSDA-Doom v0.28.3cl2; five are cl9. No gameplay test was performed. Tags: cacowards = 2004 Top Ten winner, https://www.doomworld.com/cacowards/2004/ (this session could not re-fetch Doomworld or the Wayback page; the year and Top Ten role are from docs/research/cacowards.md, which quotes https://www.doomworld.com/11years/best3.php); megawad = 32 maps in the text and the WAD; classics = released 2003-12-31, with the Cacoward as lasting recognition; challenging = the authors write 'I don't want to hear any whining about it being too difficult'; community-projects = the credited mapper, artist and music team in hr2final.txt."
+limitations = [
+  "Needs Deck Validation: Doom II IWAD selection, complevel, gameplay, audio and map selection.",
+  "The authors report a savegame buffer overflow on many later maps in vanilla Doom II, possible VPO on MAP07, MAP08 and MAP26, and occasional HOM. Confirm saves and those maps on the Deck.",
+]
+
+[[packages]]
+id = "free"
+page = "https://www.doomworld.com/idgames/themes/hr/hr2final"
+urls = [
+  "https://www.gamers.org/pub/idgames/themes/hr/hr2final.zip",
+  "https://mirrors.lug.mtu.edu/idgames/themes/hr/hr2final.zip",
+  "https://ftp.fu-berlin.de/pc/games/idgames/themes/hr/hr2final.zip",
+]
+size = 2552449
+sha256 = "df1ae9f86f339403c6b472b767e02610312727632c02de273cf722e2e62022d2"
+kind = "zip"
+idgames_path = "themes/hr/hr2final.zip"
+
+[[packages.members]]
+id = "maps"
+path = "hr2final.wad"
+size = 6588096
+sha256 = "e0ef0403d3f7eedbd4ac0ab97b2d3086920805140db4f7b18a3a398fa91ab1a3"
+keep = false
+
+[[packages.members]]
+id = "credits"
+path = "hr2final.txt"
+size = 2461
+sha256 = "edfa33c286810f9dbe9a3336d26688b8c9fd5ae825ebceee952f899d339ce3ef"
+keep = true
+
+[[components]]
+id = "main"
+label = "Hell Revealed II"
+description = "All 32 maps in one campaign, with the set's own music and graphics."
+optional = false
+default = true
+position = 1
+
+[[components.members]]
+package = "free"
+member = "maps"
+role = "maps"

@@ -1,0 +1,85 @@
+# Confirmed bytes and release metadata: docs/research/reference-120-a.md; gathered 2026-12-12.
+schema_version = 1
+id = "kama-sutra"
+title = "Kama Sutra"
+authors = ["Adolf Vojta", "Jakub Razak"]
+release = "2005-03-25"
+# First public release (spec 090): ksutra.txt "Date released: 25.03.2005" (day.month.year; both Czech authors). The WAD and text inside the archive are stamped 2005-03-25.
+original_release = { year = 2005, month = 3, day = 25 }
+page = "https://www.doomworld.com/idgames/levels/doom2/megawads/ksutra"
+description = "A 32-map DOOM II campaign for players who already made it through Hell Revealed. The maps run from underground bases, a hidden tech plant and a colosseum out to castles, red caves and a closing arena, and the authors aimed the combat at the hardest difficulty."
+permission = "Authors may not use these levels as a base to build additional levels. Redistribution is permitted provided ksutra.txt travels with the file, unmodified and intact. DDL downloads the unmodified archive and keeps the bundled text."
+tags = ["cacowards", "megawad", "classics", "challenging"]
+
+[base_game]
+game = "doom2"
+variants = []
+
+[compatibility]
+family = "limit-removing"
+complevel = "vanilla"
+
+[compatibility.engine]
+range = "=0.30.1"
+status = "inspected"
+
+[compatibility.runtime]
+# Single continuous DOOM II mapset (MAP01–MAP32, no UMAPINFO). The menu selects the map, so no warp is prescribed.
+
+[verification]
+status = "inspected"
+tester = "DDL desk research"
+date = "2026-12-12"
+engine_version = "0.30.1"
+inspected = [
+  "docs/research/reference-120-a.md",
+  "Archive, member and WAD lump inspection of levels/doom2/megawads/ksutra.zip; authors' ksutra.txt",
+  "https://dsdarchive.com/wads/ksutra demo engine cells, read 2026-12-12",
+  "docs/research/dsda-engine.md (DSDA-Doom v0.30.1 complevel aliases)",
+  "docs/research/cacowards.md 2005 Top Ten (Wayback of https://www.doomworld.com/12years/best2.php)",
+]
+notes = "Confirmed archive and member identities from www.gamers.org, mirrors.lug.mtu.edu and ftp.fu-berlin.de (byte-identical). ksutra.wad has MAP01–MAP32, TEXTURE1, PNAMES and music lumps, and no DEHACKED, COMPLVL, UMAPINFO or MAPINFO lump. The authors write 'KS was made for original doom2.exe' and 'A port is needed in order to not override the save game buffer in the majority of the levels.' Textures drawn from other games are already inside the WAD; the base game stays Doom II. The family is limit-removing because of that save-buffer limit, and complevel vanilla (2 on Doom II) follows both the authors' doom2.exe target and the limit-removing convention. Supporting evidence: of 661 demo rows on https://dsdarchive.com/wads/ksutra, 407 are tagged cl2 and 208 are DooM2 v1.9, including DSDA-Doom v0.28.2cl2; four are cl9. No gameplay test was performed. Tags: cacowards = 2005 Top Ten winner, https://www.doomworld.com/cacowards/2005/ (this session could not re-fetch Doomworld or the Wayback page; the year and Top Ten role are from docs/research/cacowards.md, which quotes https://www.doomworld.com/12years/best2.php); megawad = 32 maps in the text and the WAD; classics = released 2005-03-25, with the Cacoward as lasting recognition; challenging = the authors address 'HR-skilled' players and write that they focused gameplay on the hardest skill. Not tagged community-projects: two credited authors, not a larger credited team."
+limitations = [
+  "Needs Deck Validation: Doom II IWAD selection, complevel, gameplay, audio and map selection.",
+  "The authors say a port is needed so the save buffer is not overrun on most maps, and they left slight HOM and the chance of a leftover visplane error. Confirm saves and those spots on the Deck.",
+]
+
+[[packages]]
+id = "free"
+page = "https://www.doomworld.com/idgames/levels/doom2/megawads/ksutra"
+urls = [
+  "https://www.gamers.org/pub/idgames/levels/doom2/megawads/ksutra.zip",
+  "https://mirrors.lug.mtu.edu/idgames/levels/doom2/megawads/ksutra.zip",
+  "https://ftp.fu-berlin.de/pc/games/idgames/levels/doom2/megawads/ksutra.zip",
+]
+size = 5033142
+sha256 = "d4dd21e41633f497bdb1cf4ec6ed8c96d1065ce30430b96a57f7914f1506ee65"
+kind = "zip"
+idgames_path = "levels/doom2/megawads/ksutra.zip"
+
+[[packages.members]]
+id = "maps"
+path = "ksutra.wad"
+size = 15954937
+sha256 = "beec7878a91a18eaa3c9d6ea9d6c01440cd355e37bbb1ccbd16f0033609812c0"
+keep = false
+
+[[packages.members]]
+id = "credits"
+path = "ksutra.txt"
+size = 18631
+sha256 = "59c37e7c2d03250ad5e6d00459ec320199a53075dff4a82ae99cc1151263ca4f"
+keep = true
+
+[[components]]
+id = "main"
+label = "Kama Sutra"
+description = "All 32 maps in one campaign, aimed at players who already know Hell Revealed."
+optional = false
+default = true
+position = 1
+
+[[components.members]]
+package = "free"
+member = "maps"
+role = "maps"
