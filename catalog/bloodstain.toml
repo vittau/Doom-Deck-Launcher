@@ -1,0 +1,79 @@
+# Confirmed bytes and release metadata: docs/research/reference-120-f.md §3; gathered 2026-12-12.
+schema_version = 1
+id = "bloodstain"
+title = "Bloodstain"
+authors = ["Pavel Tvrzník"]
+release = "2016-01-01"
+# First public release: BStain.txt and BStainfo.txt both say 01/01/2016, and the zip timestamps are that day.
+original_release = { year = 2016, month = 1, day = 1 }
+page = "https://www.doomworld.com/idgames/levels/doom2/Ports/megawads/bstain"
+description = "A 32-map DOOM II campaign that moves from tech outposts and a toxic shore through gardens, keeps and mills into a dark abyss, with its own graphics and a compiled soundtrack."
+permission = "Authors may not use the contents as a base for modification or reuse. Redistribution is permitted provided BStain.txt travels with the file, unmodified and intact. DDL downloads the unmodified archive and keeps BStain.txt and BStainfo.txt."
+tags = ["megawad", "cacowards", "classics"]
+
+[base_game]
+game = "doom2"
+variants = []
+
+[compatibility]
+family = "limit-removing"
+complevel = "vanilla"
+
+[compatibility.engine]
+range = "=0.30.1"
+status = "inspected"
+
+[compatibility.runtime]
+# Continuous DOOM II set, MAP01–MAP32. The menu selects the map, so no warp is prescribed.
+
+[verification]
+status = "inspected"
+tester = "DDL desk research"
+date = "2026-12-12"
+engine_version = "0.30.1"
+inspected = ["docs/research/reference-120-f.md §3", "Archive, member and WAD lump inspection; author's BStain.txt and BStainfo.txt", "DSDA demo list https://dsdarchive.com/wads/bstain", "docs/research/dsda-engine.md complevel aliases and ZDoom MAPINFO removal", "docs/research/cacowards.md §2016"]
+notes = "Confirmed package and member identities from www.gamers.org, mirrors.lug.mtu.edu and ftp.fu-berlin.de, byte-identical. Thirty-two maps, MAP01–MAP32. No linedef special above 141, no sector special above 18, and vanilla node lumps. No COMPLVL or UMAPINFO. A ZDoom MAPINFO lump (6,808 bytes) sets titles, skies and music; DSDA-Doom v0.30.1 does not read ZDoom MAPINFO, so those skies do not apply. The author first says the set is limit-removing except MAP30, which would be Boom, then writes that the Boom idea for MAP30 was abandoned and the map stayed limit-removing; the bytes agree with the later sentence. Complevel vanilla: BStainfo.txt recommends complevel 2, says that is the best tested level, and says other levels are not guaranteed. vanilla resolves to 2 on Doom II. The DSDA list also has many PRBoom and DSDA-Doom demos marked cl9 (https://dsdarchive.com/wads/bstain); the recipe follows the author's tested level, not the more common demo tag. Embedded DEHACKED is 8,649 bytes and is not loaded a second time. Tags: megawad = 32 maps; cacowards = 2016 runner-up, https://www.doomworld.com/cacowards/2016/ (role from docs/research/cacowards.md; the live page returned 403 and Wayback timed out); classics = released 2016-01-01, with that Cacoward. Not challenging: the text does not aim the whole set at experienced players. Not community-projects: one author."
+limitations = ["Needs Deck Validation: Doom II IWAD selection, complevel, embedded DEHACKED application, load order, gameplay, audio and map selection.", "The ZDoom MAPINFO is inert in DSDA-Doom v0.30.1. The author says MAP32's sky is red in PrBoom without MAPINFO; expect the Doom II episode-3 sky there.", "Many recorded demos use complevel 9. The author says only complevel 2 was fully tested.", "The soundtrack compiles tracks from other games and bands. The licence text says permissions were obtained; DDL does not re-license them."]
+
+[[packages]]
+id = "free"
+page = "https://www.doomworld.com/idgames/levels/doom2/Ports/megawads/bstain"
+urls = ["https://www.gamers.org/pub/idgames/levels/doom2/Ports/megawads/bstain.zip", "https://mirrors.lug.mtu.edu/idgames/levels/doom2/Ports/megawads/bstain.zip", "https://ftp.fu-berlin.de/pc/games/idgames/levels/doom2/Ports/megawads/bstain.zip"]
+size = 11661669
+sha256 = "ba5f3d0fcb34ac23f0a6addccb67a246583fe69f10edc663f7c960724e66de8a"
+kind = "zip"
+idgames_path = "levels/doom2/Ports/megawads/bstain.zip"
+
+[[packages.members]]
+id = "maps"
+path = "BStain.wad"
+size = 32573881
+sha256 = "78515ea8a0e95eab3baeeafcc13741bd4953875b192c7df1143196a04e5599a1"
+keep = false
+
+[[packages.members]]
+id = "credits"
+path = "BStain.txt"
+size = 2462
+sha256 = "3b46548914545627e61ad908b87c005e8c8920bdb8c596ea438a9226ecac93db"
+keep = true
+
+[[packages.members]]
+id = "manual"
+path = "BStainfo.txt"
+size = 35711
+sha256 = "35f879ba8cbe3f86a0b0173f3d9d724476fb56be7456dd2b5b8326dfa03aeffa"
+keep = true
+
+[[components]]
+id = "main"
+label = "Bloodstain"
+description = "All 32 maps, from the opening outpost to the abyss and the two secret maps."
+optional = false
+default = true
+position = 1
+
+[[components.members]]
+package = "free"
+member = "maps"
+role = "maps"
