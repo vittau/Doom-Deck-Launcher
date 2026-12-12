@@ -1,0 +1,79 @@
+# Confirmed bytes and release metadata: docs/research/reference-120-h.md §3; gathered 2026-12-12.
+schema_version = 1
+id = "demonfear"
+title = "Demonfear"
+authors = ["Adam Windsor"]
+release = "idgames release 2000-03-17 (file timestamps 1999-12-18 and 1999-12-19; episodes composed 1995-1999)"
+# First public release of this compilation (spec 090): DoomWiki Demonfear, read 2026-12-12, dates the idgames release 17 March 2000. The ZIP timestamps are the 1999 build; the six source episodes are older.
+original_release = { year = 2000, month = 3, day = 17 }
+page = "https://www.doomworld.com/idgames/levels/doom2/megawads/dmonfear"
+description = "Thirty-two short, sharp DOOM II maps in six small episodes, from an overrun base and a colonel's car through a nightmare city and on into Hell."
+permission = "Authors may not use these levels as a base for additional levels. Redistribution is permitted provided Dmonfear.txt travels with the file, unmodified, and the WAD is not sold. DDL downloads the unmodified archive and keeps the bundled text."
+tags = ["megawad", "classics"]
+
+[base_game]
+game = "doom2"
+variants = []
+
+[compatibility]
+family = "vanilla"
+complevel = "vanilla"
+
+[compatibility.engine]
+range = "=0.30.1"
+status = "inspected"
+
+[compatibility.runtime]
+# MAP01–MAP32 replace Doom II. The menu selects the map, so no warp is prescribed.
+
+[verification]
+status = "inspected"
+tester = "DDL desk research"
+date = "2026-12-12"
+engine_version = "0.30.1"
+inspected = ["docs/research/reference-120-h.md §3", "Archive, member and WAD lump inspection; Dmonfear.txt and Dfearlvl.txt; DoomWiki Demonfear (read 2026-12-12); DSDA archive demos at complevel 2"]
+notes = "Confirmed 32 map markers MAP01–MAP32, no DEHACKED, COMPLVL, UMAPINFO or MAPINFO lump, and no music lumps. Complevel vanilla (2 on Doom II) follows the author's 'Engine: Doom 2' line, DoomWiki's 'Port: Vanilla', and DSDA demos recorded on Doom II v1.9 and on DSDA-Doom at cl2 (https://dsdarchive.com/wads/dmonfear). Tags: megawad = 32 maps in Dmonfear.txt and the WAD; classics = the 2000-03-17 public release is more than five years before this review, and DoomWiki says it was one of the ten 1999 mods in Doomworld's Top 100 WADs of All Time."
+limitations = ["Needs Deck Validation: Doom II IWAD selection, vanilla/2 behavior, load order, gameplay and audio.", "The level guide Dfearlvl.txt is kept but not loaded. A later fan music pack is not part of this archive."]
+
+[[packages]]
+id = "free"
+page = "https://www.doomworld.com/idgames/levels/doom2/megawads/dmonfear"
+urls = ["https://www.gamers.org/pub/idgames/levels/doom2/megawads/dmonfear.zip", "https://mirrors.lug.mtu.edu/idgames/levels/doom2/megawads/dmonfear.zip", "https://ftp.fu-berlin.de/pc/games/idgames/levels/doom2/megawads/dmonfear.zip"]
+size = 756547
+sha256 = "226b40ef8e0d0d691e9ebcff97991dbc752353c5a8100a7cf8445f0e8a7cd71a"
+kind = "zip"
+idgames_path = "levels/doom2/megawads/dmonfear.zip"
+
+[[packages.members]]
+id = "maps"
+path = "Dmonfear.wad"
+size = 1938809
+sha256 = "6ce8b4b0e602140261a202180dbe7c317453b8f1991985258e503643caf2ee26"
+keep = false
+
+[[packages.members]]
+id = "credits"
+path = "Dmonfear.txt"
+size = 2645
+sha256 = "56db06c6e65b54ca12d474f56f15a0bd7eabf0a6c184991660667d9e46079d59"
+keep = true
+
+[[packages.members]]
+id = "guide"
+path = "Dfearlvl.txt"
+size = 7617
+sha256 = "7e4bc1c7bfc0ecb973b98fce9e265cbc66790c403e6cd3baa24f7476496d4ade"
+keep = true
+
+[[components]]
+id = "main"
+label = "Demonfear"
+description = "All 32 maps, six short episodes from a captured base to the heart of the invasion."
+optional = false
+default = true
+position = 1
+
+[[components.members]]
+package = "free"
+member = "maps"
+role = "maps"

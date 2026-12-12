@@ -1,0 +1,72 @@
+# Confirmed bytes and release metadata: docs/research/reference-120-h.md §7; gathered 2026-12-12.
+schema_version = 1
+id = "formless-mother"
+title = "Formless Mother"
+authors = ["Treehouseminis"]
+release = "2024-10-22 (final idgames upload 2024-11-10; inspected WAD timestamp 2024-11-05)"
+# First public release (spec 090): Formless.txt "Release date: 10-22-2024"; DoomWiki Formless Mother agrees. The final idgames upload is 10 November 2024.
+original_release = { year = 2024, month = 10, day = 22 }
+page = "https://www.doomworld.com/idgames/levels/doom2/Ports/d-f/formless"
+description = "Five dark, very red DOOM II maps that sit between quiet unease and heavy set-piece fights, with a hidden path from the fourth map. On the hardest skill the combat can turn as oppressive as late Sunlust."
+permission = "Creative Commons Attribution 4.0 International. Copying, redistribution and adaptation are permitted, including commercially, with credit. DDL downloads the unmodified archive and keeps the bundled credits file."
+tags = ["episode", "cacowards", "challenging"]
+
+[base_game]
+game = "doom2"
+variants = []
+
+[compatibility]
+family = "mbf21"
+complevel = "mbf21"
+
+[compatibility.engine]
+range = "=0.30.1"
+status = "inspected"
+
+[compatibility.runtime]
+# MAP01–MAP04 plus secret MAP31. The menu selects the map, so no warp is prescribed.
+
+[verification]
+status = "inspected"
+tester = "DDL desk research"
+date = "2026-12-12"
+engine_version = "0.30.1"
+inspected = ["docs/research/reference-120-h.md §7", "Archive, member and WAD lump inspection; Formless.txt; DoomWiki Formless Mother (read 2026-12-12); DSDA archive demos at complevel 21"]
+notes = "Confirmed five map markers MAP01–MAP04 and MAP31, an embedded DEHACKED lump (6,592 B, Doom version 21), a UMAPINFO lump (428 B) that names the maps and sends MAP04's secret exit to MAP31, and no COMPLVL, MAPINFO, DECORATE or ZSCRIPT lump. Complevel mbf21 follows the author's 'Advanced engine needed: MBF21' line, the DEHACKED Doom version, the DSDA 0.28.1 test note, and DSDA demos recorded on DSDA-Doom at cl21 (https://dsdarchive.com/wads/formless). The embedded patch is applied from the WAD; no external DEH file is loaded. Tags: episode = five maps; cacowards = 2024 Cacowards runner-up, https://www.doomworld.com/cacowards/2024/ (DoomWiki and docs/research/cacowards.md §2024; the live year page was not re-read in this session); challenging = the author says UV combat 'can also get oppressive' and that players who struggle with late Sunlust on UV should start on HMP."
+limitations = ["Needs Deck Validation: Doom II IWAD selection, mbf21 behavior, embedded DEHACKED, UMAPINFO secret exit, load order, gameplay and audio.", "The author asks GZDoom players to enable an MBF21 compatibility option. That note is for GZDoom, not for DSDA-Doom's mbf21 complevel."]
+
+[[packages]]
+id = "free"
+page = "https://www.doomworld.com/idgames/levels/doom2/Ports/d-f/formless"
+urls = ["https://www.gamers.org/pub/idgames/levels/doom2/Ports/d-f/formless.zip", "https://mirrors.lug.mtu.edu/idgames/levels/doom2/Ports/d-f/formless.zip", "https://ftp.fu-berlin.de/pc/games/idgames/levels/doom2/Ports/d-f/formless.zip"]
+size = 36465833
+sha256 = "d55e5b8390f8d742654493626a73de05b8ed805c3d2b15cbecc3ac653726e950"
+kind = "zip"
+idgames_path = "levels/doom2/Ports/d-f/formless.zip"
+
+[[packages.members]]
+id = "maps"
+path = "Formless.wad"
+size = 54966351
+sha256 = "73adcca0e1f8056a2755563bc144e34993ed4082bcf108edc697b5bb7fb3fe49"
+keep = false
+
+[[packages.members]]
+id = "credits"
+path = "Formless.txt"
+size = 4706
+sha256 = "db1c6e6a3d5905e64450e6492b8793972aa7c90bf37e9902e721617d5618e55a"
+keep = true
+
+[[components]]
+id = "main"
+label = "Formless Mother"
+description = "Five red, uneasy maps, with a secret exit out of the fourth."
+optional = false
+default = true
+position = 1
+
+[[components.members]]
+package = "free"
+member = "maps"
+role = "maps"
