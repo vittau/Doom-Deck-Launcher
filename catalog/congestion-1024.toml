@@ -1,0 +1,73 @@
+# Confirmed bytes and release metadata: docs/research/reference-120-c.md §5; gathered 2026-12-12.
+schema_version = 1
+id = "congestion-1024"
+title = "Congestion 1024"
+authors = ["Various"]
+release = "2005-11-25"
+# First public release: 1024.txt "Release Date: 25th November, 2005".
+original_release = { year = 2005, month = 11, day = 25 }
+page = "https://www.doomworld.com/idgames/levels/doom2/Ports/megawads/1024"
+description = "Thirty-two short maps, each kept inside a 1024 by 1024 play area so the fights stay quick and crowded. Tech outposts, hellish pockets, warehouses and tight caves sit side by side, with the project's own music and graphics."
+permission = "Authors may not use the contents as a base for modification or reuse. Redistribution is permitted provided 1024.txt travels with the file, unmodified and intact. The release states that permission was obtained from the original authors of any modified or included content. DDL downloads the unmodified archive and keeps the bundled credits file."
+tags = ["cacowards", "megawad", "classics", "community-projects", "gimmick"]
+
+[base_game]
+game = "doom2"
+variants = []
+
+[compatibility]
+family = "limit-removing"
+complevel = "vanilla"
+
+[compatibility.engine]
+range = "=0.30.1"
+status = "inspected"
+
+[compatibility.runtime]
+# The authors recommend pistol starts. The menu selects the map, so no warp is prescribed.
+pistol_start = true
+
+[verification]
+status = "inspected"
+tester = "DDL desk research"
+date = "2026-12-12"
+engine_version = "0.30.1"
+inspected = ["docs/research/reference-120-c.md §5", "Archive, member and WAD lump inspection; 1024.txt; DSDA archive page https://dsdarchive.com/wads/1024"]
+notes = "Confirmed archive and member identities. 1024.txt says Game: Doom2. Advanced engine needed names ZDoom-based ports and PrBoom, tested with ZDoom 2.0.98 and PRBoom 2.02, and says the maps use Doom2.exe linedef actions and sector specials and may not run on anything else. There is no COMPLVL, DEHACKED, UMAPINFO or MAPINFO lump. No linedef special is above 141. Five sectors use type 21. Complevel vanilla follows the limit-removing convention for that Doom2.exe action set; the alias resolves to 2 on Doom II. The DSDA page lists 218 demos whose DSDA-Doom rows are at complevel 9, including DSDA-Doom v0.21.3cl9, which disagrees with this complevel. That disagreement is recorded for Deck validation rather than used to override the text. Tags: cacowards = 2005 Cacowards Top Ten winner, https://www.doomworld.com/cacowards/2005/ (page not read live this session; archived inventory docs/research/cacowards.md §2005); megawad = 32 maps in 1024.txt and the WAD; classics = released 2005-11-25, more than five years before this review, with the Cacoward as recognition; community-projects = team leader Thomas Lutrov and the credited mapper list in 1024.txt; gimmick = the author writes 32 maps no bigger than 1024 X 1024, with any area outside that block not part of the playing area. Pistol starts are recommended in the same text."
+limitations = ["Needs Deck Validation: Doom II IWAD selection, complevel, load order, gameplay, audio and map selection.", "The author says minor bugs may occur in PRBoom, and that the set may not run outside PrBoom and ZDoom-compatible ports.", "DSDA-Doom demos on https://dsdarchive.com/wads/1024 were recorded at complevel 9. Confirm on the Deck whether the authors' PRBoom 2.02 test matches complevel 2 or 9.", "Pistol starts are the authors' recommendation; the profile suggestion is on."]
+
+[[packages]]
+id = "free"
+page = "https://www.doomworld.com/idgames/levels/doom2/Ports/megawads/1024"
+urls = ["https://www.gamers.org/pub/idgames/levels/doom2/Ports/megawads/1024.zip", "https://mirrors.lug.mtu.edu/idgames/levels/doom2/Ports/megawads/1024.zip", "https://ftp.fu-berlin.de/pc/games/idgames/levels/doom2/Ports/megawads/1024.zip"]
+size = 3757369
+sha256 = "20a96780cf6162036170aa82a3c3513e13e0747516d5bb5b320b7b821d856765"
+kind = "zip"
+idgames_path = "levels/doom2/Ports/megawads/1024.zip"
+
+[[packages.members]]
+id = "maps"
+path = "1024.WAD"
+size = 11469954
+sha256 = "6d3cd2475642fa483830722c5657b39d58962594d96e4cce3e6aa60a6fc22a35"
+keep = false
+
+[[packages.members]]
+id = "credits"
+path = "1024.txt"
+size = 15121
+sha256 = "e9a6fa20b87ca30c23b8904de3e419fe7e3c10b5c00b1b738cf32ce1a947e951"
+keep = true
+
+[[components]]
+id = "main"
+label = "Congestion 1024"
+description = "All 32 short maps, each played inside a 1024 by 1024 space."
+optional = false
+default = true
+position = 1
+
+[[components.members]]
+package = "free"
+member = "maps"
+role = "maps"

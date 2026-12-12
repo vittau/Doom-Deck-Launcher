@@ -1,0 +1,72 @@
+# Confirmed bytes and release metadata: docs/research/reference-120-c.md §6; gathered 2026-12-12.
+schema_version = 1
+id = "jenesis"
+title = "Jenesis"
+authors = ["James \"Jimmy\" Paddock"]
+release = "2011-11-28"
+# The inspected text dates the complete megawad 28 November 2011 and does not date the earlier partial parts, so the field uses that complete-release day.
+original_release = { year = 2011, month = 11, day = 28 }
+page = "https://www.doomworld.com/idgames/levels/doom2/Ports/megawads/jenesis"
+description = "A 32-map solo campaign in the tradition of Memento Mori, Hell Revealed and Alien Vendetta, from Phobos refineries and canals through to a new final fight. It brings its own music and graphics, including a custom status bar."
+permission = "Authors may use the contents as a base for modification or reuse, but may not include any of these maps in another megawad. Redistribution is permitted provided jenesis.txt travels with the file, unmodified and intact. DDL downloads the unmodified archive and keeps the bundled credits file."
+tags = ["cacowards", "megawad", "classics"]
+
+[base_game]
+game = "doom2"
+variants = []
+
+[compatibility]
+family = "boom"
+complevel = "boom"
+
+[compatibility.engine]
+range = "=0.30.1"
+status = "inspected"
+
+[compatibility.runtime]
+# Single continuous DOOM II mapset (MAP01–MAP32). ZDoom and Eternity map-info lumps are not the progression source. No warp is prescribed.
+
+[verification]
+status = "inspected"
+tester = "DDL desk research"
+date = "2026-12-12"
+engine_version = "0.30.1"
+inspected = ["docs/research/reference-120-c.md §6", "Archive, member and WAD lump inspection; jenesis.txt; DSDA archive page https://dsdarchive.com/wads/jenesis"]
+notes = "Confirmed archive and member identities. jenesis.txt says Game: Doom 2 and describes a 32-level megawad for Boom that may not run well at any complevel below 9. There is no COMPLVL lump, so complevel boom follows that statement. The WAD has MAP01–MAP32 and an embedded DEHACKED lump of 9,007 bytes. A ZMAPINFO lump disables jumping and crouching for ZDoom, and an EMAPINFO lump carries Eternity level names. Neither is UMAPINFO. docs/research/dsda-stats.md says arbitrary ZDoom MAPINFO is not authoritative for Doom mapsets. The map markers themselves are MAP01–MAP32. The DSDA page lists 207 demos, including DSDA-Doom v0.27.5cl9. Tags: cacowards = 2011 Cacowards Top Ten winner, https://www.doomworld.com/cacowards/2011/ (page not read live this session; archived inventory docs/research/cacowards.md §2011); megawad = 32 maps in jenesis.txt and the WAD; classics = the complete megawad is dated 2011-11-28, more than five years before this review, with the Cacoward as recognition."
+limitations = ["Needs Deck Validation: Doom II IWAD selection, complevel, embedded DEHACKED, load order, gameplay, audio and map selection.", "ZMAPINFO and EMAPINFO are present for other ports. Confirm on the Deck that map titles and the new final fight still read correctly from the embedded DEHACKED lump.", "The author says MBF and Eternity were not fully tested, and that ZDoom modes other than Default, Boom or Boom strict may not run well."]
+
+[[packages]]
+id = "free"
+page = "https://www.doomworld.com/idgames/levels/doom2/Ports/megawads/jenesis"
+urls = ["https://www.gamers.org/pub/idgames/levels/doom2/Ports/megawads/jenesis.zip", "https://mirrors.lug.mtu.edu/idgames/levels/doom2/Ports/megawads/jenesis.zip", "https://ftp.fu-berlin.de/pc/games/idgames/levels/doom2/Ports/megawads/jenesis.zip"]
+size = 6665129
+sha256 = "8ab8f60fc3a92bdd7d819932abfe9eacb8e3bdbe0cf2dfc38ce70fe6fa0a26c0"
+kind = "zip"
+idgames_path = "levels/doom2/Ports/megawads/jenesis.zip"
+
+[[packages.members]]
+id = "maps"
+path = "jenesis.wad"
+size = 21026425
+sha256 = "0d7d8705515aa7316ee7d8b09dfb93cad2b2607564b0bf03ef3fb6dfe7d89620"
+keep = false
+
+[[packages.members]]
+id = "credits"
+path = "jenesis.txt"
+size = 18476
+sha256 = "4b06ca94cdec6b66a78725683923e93a2c18395a832fa452f27ef8e3a5e7bf94"
+keep = true
+
+[[components]]
+id = "main"
+label = "Jenesis"
+description = "All 32 maps in one campaign, from the Phobos plants to the new finale."
+optional = false
+default = true
+position = 1
+
+[[components.members]]
+package = "free"
+member = "maps"
+role = "maps"

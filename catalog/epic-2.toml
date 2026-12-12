@@ -1,0 +1,72 @@
+# Confirmed bytes and release metadata: docs/research/reference-120-c.md §7; gathered 2026-12-12.
+schema_version = 1
+id = "epic-2"
+title = "Epic 2"
+authors = ["Alexander \"Eternal\" S."]
+release = "2010-11-25"
+# First public release: epic2.txt "Release date: November 25, 2010".
+original_release = { year = 2010, month = 11, day = 25 }
+page = "https://www.doomworld.com/idgames/levels/doom2/megawads/epic2"
+description = "A 32-map DOOM II campaign of large maps with a custom soundtrack, new sounds and graphics, played as one continuous run."
+permission = "Authors may not use the contents as a base for modification or reuse. Redistribution is permitted provided epic2.txt travels with the file, unmodified and intact. The release states that permission was obtained from the original authors of any modified or included content. DDL downloads the unmodified archive and keeps the bundled credits file."
+tags = ["cacowards", "megawad", "classics"]
+
+[base_game]
+game = "doom2"
+variants = []
+
+[compatibility]
+family = "vanilla"
+complevel = "vanilla"
+
+[compatibility.engine]
+range = "=0.30.1"
+status = "inspected"
+
+[compatibility.runtime]
+# Single continuous DOOM II mapset (MAP01–MAP32). The ZDoom MAPINFO lump is not the progression source. No warp is prescribed.
+
+[verification]
+status = "inspected"
+tester = "DDL desk research"
+date = "2026-12-12"
+engine_version = "0.30.1"
+inspected = ["docs/research/reference-120-c.md §7", "Archive, member and WAD lump inspection; epic2.txt; DSDA archive page https://dsdarchive.com/wads/epic2"]
+notes = "Confirmed archive and member identities. epic2.txt says Game: DOOM2, that all levels are designed for vanilla Doom2, and that the recommended engine is prBoom-plus with -complevel 2. No linedef special is above 141 and there is no COMPLVL lump, so complevel vanilla follows that statement; the alias resolves to 2 on Doom II. The WAD has MAP01–MAP32, an embedded DEHACKED lump of 3,526 bytes, and a ZMAPINFO lump. docs/research/dsda-stats.md says arbitrary ZDoom MAPINFO is not authoritative for Doom mapsets. epic2gl.wad is an optional OpenGL sky add-on and is not loaded. stuff.zip holds authoring files, including deutex.exe, which was not executed. The DSDA page lists 200 demos, including DSDA-Doom v0.29.4cl2. Tags: cacowards = 2010 Cacowards Top Ten winner, https://www.doomworld.com/cacowards/2010/ (page not read live this session; archived inventory docs/research/cacowards.md §2010); megawad = 32 maps in epic2.txt and the WAD; classics = released 2010-11-25, more than five years before this review, with the Cacoward as recognition."
+limitations = ["Needs Deck Validation: Doom II IWAD selection, complevel, embedded DEHACKED, load order, gameplay, audio and map selection.", "epic2.txt reports savegame buffer overflows on maps 14, 26, 28, 29 and 31, and disappearing sprites on maps 26 and 29, under DOOM2.EXE.", "epic2gl.wad and the nested stuff.zip are deliberately not loaded. Confirm the campaign still plays from epic2.wad alone.", "The ZDoom MAPINFO lump does not drive DSDA-Doom episodes; the maps are the ordinary MAP01–MAP32 set."]
+
+[[packages]]
+id = "free"
+page = "https://www.doomworld.com/idgames/levels/doom2/megawads/epic2"
+urls = ["https://www.gamers.org/pub/idgames/levels/doom2/megawads/epic2.zip", "https://mirrors.lug.mtu.edu/idgames/levels/doom2/megawads/epic2.zip", "https://ftp.fu-berlin.de/pc/games/idgames/levels/doom2/megawads/epic2.zip"]
+size = 17293561
+sha256 = "678c6dc804687f1bd68f82b739ed75ae3fde0c867be4abbf3311908ee945de4c"
+kind = "zip"
+idgames_path = "levels/doom2/megawads/epic2.zip"
+
+[[packages.members]]
+id = "maps"
+path = "epic2.wad"
+size = 37243712
+sha256 = "d0a0b34fb6f718f381a77b883bdf248395eea1c9291f59b498431488f159f35a"
+keep = false
+
+[[packages.members]]
+id = "credits"
+path = "epic2.txt"
+size = 4413
+sha256 = "c7fd2e4c07cb2ead8ccc0c2ee01c9c5eeccf57b48193dd891c77eea16fd9335a"
+keep = true
+
+[[components]]
+id = "main"
+label = "Epic 2"
+description = "All 32 maps in one continuous campaign, with the set's music, sounds and graphics."
+optional = false
+default = true
+position = 1
+
+[[components.members]]
+package = "free"
+member = "maps"
+role = "maps"

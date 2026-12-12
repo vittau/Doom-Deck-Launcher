@@ -1,0 +1,86 @@
+# Confirmed bytes and release metadata: docs/research/reference-120-c.md §4; gathered 2026-12-12.
+schema_version = 1
+id = "unholy-realms"
+title = "Unholy Realms"
+authors = ["Brian Knox"]
+release = "2013-11-16"
+# First public release: ur.txt "Release date: November 16, 2013".
+original_release = { year = 2013, month = 11, day = 16 }
+page = "https://www.doomworld.com/idgames/levels/doom2/megawads/ur"
+description = "Thirty-two mid-sized maps of violent, knockabout fights. The early maps take on a Plutonia-like difficulty in water plants and nukage works, the middle moves outdoors, and the end is a hard run that mostly stays short of slaughter. Guest mappers join Brian Knox, and the set has its own music and graphics."
+permission = "Authors may not use the contents as a base for modification or reuse. Redistribution is permitted provided ur.txt travels with the file, unmodified and intact. The release states that permission was obtained from the original authors of any modified or included content. DDL downloads the unmodified archive and keeps the bundled credits, manual and texture-credit files."
+tags = ["cacowards", "megawad", "classics", "challenging"]
+
+[base_game]
+game = "doom2"
+variants = []
+
+[compatibility]
+family = "limit-removing"
+complevel = "vanilla"
+
+[compatibility.engine]
+range = "=0.30.1"
+status = "inspected"
+
+[compatibility.runtime]
+# Single continuous DOOM II mapset (MAP01–MAP32). No warp is prescribed.
+
+[verification]
+status = "inspected"
+tester = "DDL desk research"
+date = "2026-12-12"
+engine_version = "0.30.1"
+inspected = ["docs/research/reference-120-c.md §4", "Archive, member and WAD lump inspection; ur.txt and urinfo.txt; DSDA archive page https://dsdarchive.com/wads/ur"]
+notes = "Confirmed archive and member identities. ur.txt says Game: DOOM2, Advanced engine needed: Limit-Removing, and Tested With: PrBoom+ with -complevel 2. The zip member is ur_final.wad, not the ur.wad name in the text. The WAD has MAP01–MAP32 and an embedded DEHACKED lump of 6,256 bytes, and no COMPLVL, UMAPINFO or MAPINFO lump. Complevel vanilla follows the author's -complevel 2 test; the alias resolves to 2 on Doom II. One MAP31 linedef uses special 24720, a generalized floor type, which complevel 2 does not activate. The DSDA page lists 230 demos, including DSDA-Doom v0.25.6cl2. Tags: cacowards = 2013 Cacowards Top Ten winner, https://www.doomworld.com/cacowards/2013/ (page not read live this session; archived inventory docs/research/cacowards.md §2013); megawad = 32 maps in ur.txt and the WAD; classics = released 2013-11-16, more than five years before this review, with the Cacoward as recognition; challenging = urinfo.txt says Map01–Map11 were made with a difficulty of Plutonia in mind, Map12–Map20 are a challenge designed to make grizzled, veteran Doomers sweat, and Map21–Map30 are highly difficult. Not community-projects: one author with guest mappers, not a community-team release."
+limitations = ["Needs Deck Validation: Doom II IWAD selection, complevel, embedded DEHACKED, load order, gameplay, audio and map selection.", "ur.txt says the set may not run with Doom2.exe or Chocolate Doom, and that Map27 has node-builder issues.", "One MAP31 linedef special (24720) is a generalized floor type. Confirm on the Deck that complevel 2 still matches the author's PrBoom+ test."]
+
+[[packages]]
+id = "free"
+page = "https://www.doomworld.com/idgames/levels/doom2/megawads/ur"
+urls = ["https://www.gamers.org/pub/idgames/levels/doom2/megawads/ur.zip", "https://mirrors.lug.mtu.edu/idgames/levels/doom2/megawads/ur.zip", "https://ftp.fu-berlin.de/pc/games/idgames/levels/doom2/megawads/ur.zip"]
+size = 9292587
+sha256 = "44db4e81a785031cbad4b32531debf9e51847515ff8a1103592dc6f87b93b117"
+kind = "zip"
+idgames_path = "levels/doom2/megawads/ur.zip"
+
+[[packages.members]]
+id = "maps"
+path = "ur_final.wad"
+size = 29236097
+sha256 = "a1fdde9c087b700f24ed6f7911ef910ce09eb748ac21aaf75c5e962f42c368ed"
+keep = false
+
+[[packages.members]]
+id = "credits"
+path = "ur.txt"
+size = 2869
+sha256 = "e1512543fe9b8adc25682c3e513f4b7cd426a216ddcdcde5eeb482f449ab8f03"
+keep = true
+
+[[packages.members]]
+id = "manual"
+path = "urinfo.txt"
+size = 19921
+sha256 = "61ebb325400a08f57905548bd9da98a9ff9493e34335ffbfc2cbee955aa9013f"
+keep = true
+
+[[packages.members]]
+id = "texture-credits"
+path = "cc4-tex.txt"
+size = 1092
+sha256 = "343865bb496efa59adac928ff313572e58c7e732c777c80ec1be16ebd2242b42"
+keep = true
+
+[[components]]
+id = "main"
+label = "Unholy Realms"
+description = "All 32 maps in one campaign, from the plants and courtyards through the harder outdoor maps."
+optional = false
+default = true
+position = 1
+
+[[components.members]]
+package = "free"
+member = "maps"
+role = "maps"

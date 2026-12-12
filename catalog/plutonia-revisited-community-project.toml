@@ -1,0 +1,79 @@
+# Confirmed bytes and release metadata: docs/research/reference-120-c.md §1; gathered 2026-12-12.
+schema_version = 1
+id = "plutonia-revisited-community-project"
+title = "Plutonia Revisited Community Project"
+authors = ["Various"]
+release = "2011-04-19"
+# First public release: PRCP.txt "Release date: 19/04/2011" (day/month; month 19 is impossible).
+original_release = { year = 2011, month = 4, day = 19 }
+page = "https://www.doomworld.com/idgames/levels/doom2/Ports/megawads/prcp"
+description = "A 32-map community follow-up to The Plutonia Experiment, from stone forts and flooded ruins to temples, gardens and slaughter set pieces. The story picks up as a personal vendetta, and the set brings its own music and graphics."
+permission = "Authors may not use the contents as a base for modification or reuse. Redistribution is permitted provided PRCP.txt travels with the file, unmodified and intact. The release states that permission was obtained from the original authors of any modified or included content. DDL downloads the unmodified archive and keeps the bundled credits file and manual."
+tags = ["cacowards", "megawad", "classics", "community-projects"]
+
+[base_game]
+game = "plutonia"
+variants = []
+
+[compatibility]
+family = "vanilla"
+complevel = "vanilla"
+
+[compatibility.engine]
+range = "=0.30.1"
+status = "inspected"
+
+[compatibility.runtime]
+# Single continuous Plutonia mapset (MAP01–MAP32). The ZDoom MAPINFO lump is not the progression source. No warp is prescribed.
+
+[verification]
+status = "inspected"
+tester = "DDL desk research"
+date = "2026-12-12"
+engine_version = "0.30.1"
+inspected = ["docs/research/reference-120-c.md §1", "Archive, member and WAD lump inspection; PRCP.txt and PRCPINFO.txt; DSDA archive page https://dsdarchive.com/wads/prcp"]
+notes = "Confirmed archive and member identities. PRCP.txt says Game: Plutonia, and PRCPINFO.txt says the set is vanilla compatible and that Plutonia.wad is a prerequisite (chocolate-doom -iwad plutonia.wad). The /idgames levels/doom2 path is not the base game. The WAD has 32 map markers (MAP01–MAP32), an embedded DEHACKED lump of 5,396 bytes that is byte-identical to PRCP.deh, and no COMPLVL or UMAPINFO lump. A ZDoom MAPINFO lump of 4,998 bytes is present; docs/research/dsda-stats.md says arbitrary ZDoom MAPINFO is not authoritative for Doom mapsets. Complevel vanilla follows the author's vanilla-compatible statement; the alias resolves to 4 on Plutonia. The DSDA page lists 247 demos, including DSDA-Doom v0.29.4cl4 and v0.25.6cl4. The external PRCP.deh is not loaded: docs/research/dsda-engine.md says -deh patches run after embedded DEHACKED, and the two files match, so a second load would apply the patch twice. Tags: cacowards = 2011 Cacowards Top Ten winner, https://www.doomworld.com/cacowards/2011/ (page not read live this session; archived inventory docs/research/cacowards.md §2011); megawad = 32 maps in PRCP.txt and the WAD; classics = released 2011-04-19, more than five years before this review, with the Cacoward as recognition; community-projects = Author: Various, with the contributor list in PRCPINFO.txt."
+limitations = ["Needs Deck Validation: Plutonia IWAD selection, complevel, embedded DEHACKED, load order, gameplay, audio and map selection.", "PRCPINFO.txt warns that the yellow-key area of MAP05 may cause a visplane overflow.", "The ZDoom MAPINFO lump does not drive DSDA-Doom map titles or episodes; confirm the embedded DEHACKED names on the Deck.", "The external PRCP.deh is deliberately not a loaded member."]
+
+[[packages]]
+id = "free"
+page = "https://www.doomworld.com/idgames/levels/doom2/Ports/megawads/prcp"
+urls = ["https://www.gamers.org/pub/idgames/levels/doom2/Ports/megawads/prcp.zip", "https://mirrors.lug.mtu.edu/idgames/levels/doom2/Ports/megawads/prcp.zip", "https://ftp.fu-berlin.de/pc/games/idgames/levels/doom2/Ports/megawads/prcp.zip"]
+size = 5180022
+sha256 = "f4c836d17edf5842ae22bb52a92649b31cd102b92b0640845150d2dd528bce6f"
+kind = "zip"
+idgames_path = "levels/doom2/Ports/megawads/prcp.zip"
+
+[[packages.members]]
+id = "maps"
+path = "PRCP.wad"
+size = 15409097
+sha256 = "42225da303861573cf70752be6e3f374e5fcb09a084763cbb40b95705a0e523b"
+keep = false
+
+[[packages.members]]
+id = "credits"
+path = "PRCP.txt"
+size = 2041
+sha256 = "e92c192f78ead663178dec70daef992d5dd251f8ddc3ecd5b6f8a76b69cd0c8c"
+keep = true
+
+[[packages.members]]
+id = "manual"
+path = "PRCPINFO.txt"
+size = 50103
+sha256 = "27fd3e0c1176b3fd2980135c71dc1a8498092f858b1f46736213860f2f1a5e01"
+keep = true
+
+[[components]]
+id = "main"
+label = "Plutonia Revisited Community Project"
+description = "All 32 maps in one Plutonia campaign, with the project's music and graphics."
+optional = false
+default = true
+position = 1
+
+[[components.members]]
+package = "free"
+member = "maps"
+role = "maps"
