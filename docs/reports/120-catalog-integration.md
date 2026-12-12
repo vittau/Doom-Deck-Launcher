@@ -4,9 +4,9 @@
 
 ## Result
 
-The catalog grows from 118 to **175** recipes: 56 downloadable mapsets from `/idgames` mirrors
-already on the host allowlist, plus Legacy of Rust as a player-supplied import. Three titles
-were dropped with evidence; two of the eleven alternates were used.
+The catalog grows from 118 to **174** recipes: 56 downloadable mapsets from `/idgames` mirrors
+already on the host allowlist. Three titles were dropped with evidence, two of the eleven
+alternates were used, and Legacy of Rust is held back (below).
 
 Eight Orca workers (Grok 4.7, effort high, at the owner's request; the first wave briefly
 started on OpenCode and was stopped before any edit) each owned a disjoint set of recipes,
@@ -50,9 +50,23 @@ tests, research and report files. No runtime, schema, UI, engine, dependency or 
   unknown (no local copy), so imports carry the existing unknown-hash warning. ID24
   intermissions and animated skies do not appear in DSDA-Doom. MAP99 (test map) is excluded
   from progress.
-- **Screenshots:** only Cydonia has one (an in-game MAP01 view from a review page). Doomworld
-  and DoomWiki return 403 to automation, and the Piña Colada images were removed because no
-  page showing them could be confirmed. The other recipes use the painted fallback.
+- **Legacy of Rust held back (coordinator decision).** The recipe is ready on
+  `vittau/pwads-120-h`, but none of the eight visible Discover tags fits a sixteen-map official
+  expansion with evidence, so it would be unreachable
+  (`every_embedded_mapset_is_reachable_from_a_requested_category` and the compact card-chip
+  journey failed on it). Proposed follow-up: an "Official expansions" category (owner decision).
+- **Screenshots (spec 121).** The first pass left 55 recipes on the painted fallback, so
+  Discover's first category opened on four fallback cards and
+  `headless::journeys::title_band_fades_from_panel` failed. Spec 121 added real in-game images
+  for 39 more (Doomworld Cacowards and file pages via Wayback, author sites, Realm667, iddqd.ru,
+  Bethesda's add-on page, and WikiTeam's DoomWiki dump on archive.org); with Cydonia, 40 of 56
+  have screenshots. The 16 left (Eternal Doom, 2002: A Doom Odyssey, Pagodia, Capybara, Ultimate
+  Doom in Name Only, Whispers of Satan, Hadephobia, Bloodstain, Doom 404, 2022: A Doom Odyssey,
+  Simulacrum, In the Doghouse, 32in24-14, Altars of Madness, Machete, Piña Colada) have known
+  images only in Wayback captures, which timed out from this machine all evening; the URLs are in
+  reports 121-a to 121-d. Native 320×200 shots may be enlarged 3× nearest-neighbour (now in
+  CONTRIBUTING.md). The Grok account hit its weekly limit mid-task; spec 121 continued on
+  Claude Opus 5.5 high per the owner's global routing rules.
 
 ## Verification
 

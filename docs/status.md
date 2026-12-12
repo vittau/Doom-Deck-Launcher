@@ -1,5 +1,19 @@
 # Status
 
+## Catalog checkpoint — 2026-12-12
+
+- **Fifty-six more curated PWADs (120, 121):** the catalog grows from 118 to 174 recipes, picked
+  from Cacowards entries and pre-2004 classics ranked by DSDA archive demo counts: Hell Revealed
+  1–2, Requiem, Icarus, Eternal Doom, Kama Sutra, the Community Chests, Plutonia Revisited,
+  Romero's E1M4b/E1M8b and forty more. All are `/idgames` zips on allowlisted mirrors with pinned
+  hashes; gameplay is Needs Deck Validation. Dropped with evidence: Revolution! (implode + DeuSF),
+  Deus Vult II (ZDoom-MAPINFO-only order), Master Levels (twenty files / unseen KEX file). Legacy
+  of Rust is held back until an official-expansions category exists (owner decision pending).
+  40 of 56 have real screenshots; 16 wait for a Wayback pass (reports 121-a..d). Grok 4.7 workers
+  at the owner's request; the Grok weekly limit moved spec 121 to Claude Opus 5.5. Published
+  through the catalog branch on merge (no app release). Report:
+  [120-catalog-integration](reports/120-catalog-integration.md).
+
 ## Current checkpoint — 2026-12-03
 
 **Available for Deck testing:** [v0.0.23-update-flow](https://github.com/vittau/Doom-Deck-Launcher/releases/tag/v0.0.23-update-flow)

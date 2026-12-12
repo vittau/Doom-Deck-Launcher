@@ -1,6 +1,6 @@
 # 120 — Fifty more curated PWADs
 
-**Status:** In progress — 2026-12-12  ·  **Depends on:** 087 (recipe batch conventions)
+**Status:** Done — 2026-12-12. 56 recipes added (catalog 174); Revolution!, Deus Vult II and Master Levels dropped; Legacy of Rust held back (no fitting visible tag). See docs/reports/120-catalog-integration.md.  ·  **Depends on:** 087 (recipe batch conventions)
 **Origin:** owner, 2026-12-12: "Eu gostaria de mais uns 50 WADs no catálogo", approving the
 coordinator's recommendation to rank Cacowards entries and pre-2004 classics by their
 DSDA demo archive activity.
@@ -144,17 +144,17 @@ directories, `docs/research/reference-120-x.md`, `docs/reports/120-x.md` and
 
 ## Acceptance criteria
 
-- [ ] **A1** (R1–R3) — about 50 new recipes embedded (target 168 total), every new recipe
+- [x] **A1** (R1–R3) — about 50 new recipes embedded (target 168 total), every new recipe
   passes `ddl catalog lint` offline and with `--fetch`; each dropped title has a recorded reason.
-- [ ] **A2** (R2) — per-worker tests pin package/member hashes, base game, complevel, load order
+- [x] **A2** (R2) — per-worker tests pin package/member hashes, base game, complevel, load order
   and tags; no network in tests.
-- [ ] **A3** (R2) — screenshots pass image/provenance lint, or the report records why none.
-- [ ] **A4** (R4) — Legacy of Rust and Master Levels each have a recipe or a research finding
+- [x] **A3** (R2) — screenshots pass image/provenance lint, or the report records why none.
+- [x] **A4** (R4) — Legacy of Rust and Master Levels each have a recipe or a research finding
   explaining what blocks them.
-- [ ] **A5** — merged result passes `cargo fmt --all --check`,
+- [x] **A5** — merged result passes `cargo fmt --all --check`,
   `cargo clippy --workspace --all-targets -- -D warnings` and the ordinary test command in
   `docs/orchestration.md`.
-- [ ] **A6** — a coordinator integration report lists added and dropped titles with reasons.
+- [x] **A6** — a coordinator integration report lists added and dropped titles with reasons.
 
 ## Out of scope
 

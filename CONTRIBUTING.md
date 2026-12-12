@@ -225,7 +225,16 @@ request. Add them in the same pull request as the recipe.
 Prefer the mapset's own site or release page, the project repository, an author page, or a
 community screenshot posted in the official release thread. Doomworld and DoomWiki block
 automated fetches; when a page is reachable only through the Wayback Machine, record the page you
-read and the exact image URL you downloaded.
+read and the exact image URL you downloaded. DoomWiki images are also in WikiTeam's dump on
+archive.org (`https://archive.org/download/wiki-doomwiki.org-20231010/images.zip/`): cite the
+DoomWiki `File:` page as `source_page` and the dump URL as `source_url` (spec 121).
+
+A genuine in-game screenshot taken at the game's native resolution (for example 320×200) may be
+enlarged by an exact integer factor with nearest-neighbour sampling only
+(`ffmpeg -i in.png -vf scale=iw*3:ih*3:flags=neighbor out.png`), then passed through
+`scripts/lean-image.sh`. Keep the real source size in `original_size` and say in `permission`
+that it was enlarged without interpolation. Never enlarge a downscaled thumbnail, and never use
+filtered, AI or retouched upscaling (spec 121).
 
 The same rule covers the UI art in `crates/ddl/ui/assets/`: raster art with no real transparency
 is a JPEG of at most 1280×800 (`scripts/lean-image.sh`). The exceptions are art that uses its alpha

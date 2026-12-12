@@ -1498,3 +1498,23 @@
     At the owner's request after the Deck validation, v0.0.23-update-flow was changed from
     pre-release to a full release and marked Latest on GitHub.
   refs: [docs/status.md]
+- date: 2026-12-12
+  type: change
+  summary: >-
+    Spec 120 — 56 curated PWADs added (catalog 174) from Cacowards entries and pre-2004 classics
+    ranked by DSDA archive demo counts; Revolution!, Deus Vult II and Master Levels dropped with
+    evidence; Legacy of Rust held back for lack of a fitting visible tag.
+  refs: [docs/specs/120-fifty-more-curated-pwads.md, docs/reports/120-catalog-integration.md]
+- date: 2026-12-12
+  type: change
+  summary: >-
+    Spec 121 — real screenshots for 39 of the 55 new recipes (40 of 56 with Cydonia); 16 wait for
+    a Wayback pass. CONTRIBUTING allows exact integer nearest-neighbour enlargement of native
+    320x200 shots and documents the WikiTeam DoomWiki dump on archive.org.
+  refs: [docs/specs/121-spec-120-screenshots.md, CONTRIBUTING.md]
+- date: 2026-12-12
+  type: decision
+  summary: >-
+    Owner: no OpenCode workers; spec 120 ran on Grok 4.7 high. Worker routing otherwise follows
+    the owner's global agent-spawning rules (docs/orchestration.md).
+  refs: [docs/orchestration.md]

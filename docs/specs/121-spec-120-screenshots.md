@@ -1,6 +1,6 @@
 # 121 — Screenshots for the spec 120 mapsets
 
-**Status:** In progress — 2026-12-12  ·  **Depends on:** 120, 103 (precedent), 035, D-024
+**Status:** Done — 2026-12-12. 39 of 55 recipes got screenshots; 16 stay on the fallback because their only known images need the Wayback Machine, which was unreachable (follow-up).  ·  **Depends on:** 120, 103 (precedent), 035, D-024
 **Origin:** coordinator, 2026-12-12, during spec 120 integration. Fifty-five of the 56 new
 recipes have no screenshot, so Discover would open its first category (Cacowards, oldest first)
 on four painted-fallback cards; `headless::journeys::title_band_fades_from_panel` fails on
@@ -46,9 +46,9 @@ block of `catalog/<id>.toml` for its ids, plus `docs/reports/121-<x>.md`.
 
 ## Acceptance criteria
 
-- [ ] **A1** (R1–R2) — `ddl catalog lint` passes offline; each added image has complete provenance.
-- [ ] **A2** (R4) — `headless::journeys::title_band_fades_from_panel` passes on the merged branch.
-- [ ] **A3** (R3) — each report lists recipes left on the fallback and the sources tried.
+- [x] **A1** (R1–R2) — `ddl catalog lint` passes offline; each added image has complete provenance.
+- [x] **A2** (R4) — `headless::journeys::title_band_fades_from_panel` passes on the merged branch.
+- [x] **A3** (R3) — each report lists recipes left on the fallback and the sources tried.
 
 ## Out of scope
 
