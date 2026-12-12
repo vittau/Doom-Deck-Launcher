@@ -11,6 +11,18 @@ description = "John Romero's single-map return to the Phobos Anomaly. The door s
 permission = "Authors may not use the contents as a base for modification or reuse. Redistribution is permitted provided e1m8b.txt travels with the file, unmodified and intact. DDL downloads the unmodified archive and keeps the bundled credits file."
 tags = ["episode", "cacowards", "classics"]
 
+[[screenshots]]
+asset = "tech-gone-bad/01.jpg"
+credit = "John Romero"
+
+[[screenshots]]
+asset = "tech-gone-bad/02.jpg"
+credit = "John Romero"
+
+[[screenshots]]
+asset = "tech-gone-bad/03.jpg"
+credit = "John Romero"
+
 [base_game]
 game = "doom"
 # E1M8 runs on registered Doom and Ultimate Doom. The readme also names Doom1.wad; shareware stays unplayable in the IWAD table, not in this recipe.
