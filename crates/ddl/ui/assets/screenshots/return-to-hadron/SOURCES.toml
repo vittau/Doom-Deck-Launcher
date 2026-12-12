@@ -1,0 +1,15 @@
+# Bundled screenshot sources and credit (spec 023, D-024).
+# Screenshots are the mapset authors' material: each file records its source URL,
+# source page, credit, original size, retrieval date and any permission text found.
+# A screenshot is removed on the author's request (D-024). Never edit the images
+# by hand; regenerate them from the recorded source at card size (scripts/lean-image.sh).
+schema_version = 1
+
+[[screenshot]]
+file = "01.jpg"
+source_url = "https://web.archive.org/web/20211118163120id_/https://www.doomworld.com/images/newstuff/482/hadron01.png"
+source_page = "https://www.doomworld.com/files/file/18117-return-to-hadron/"
+credit = "Matt \"cannonball\" Powell"
+original_size = "960x540"
+retrieved = "2026-12-12"
+permission = "In-game screenshot published on the Doomworld file page for Return to Hadron (see source_page). No separate image licence text was found on the page. The file text embedded on that page is the WAD redistribution note, not an image licence. Bundled as a representative in-game view under decision D-024, credited to the mapset author, and removed on the author's request. The page and the image were read through Wayback Machine captures on 2026-12-12 because doomworld.com returns HTTP 403 to automated fetches."
