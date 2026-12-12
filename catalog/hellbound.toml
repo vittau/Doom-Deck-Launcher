@@ -11,6 +11,18 @@ description = "A 32-map Doom II campaign that chains city streets, canals, facil
 permission = "Authors may use the contents as a base for modification or reuse; the text says permissions were obtained from the original authors of included resources. Hellbnd.txt has no separate redistribution sentence and does not forbid redistribution. DDL downloads the unmodified archive and keeps that text."
 tags = ["cacowards", "megawad", "classics"]
 
+[[screenshots]]
+asset = "hellbound/01.jpg"
+credit = "Zoltán Sófalvi (Z86)"
+
+[[screenshots]]
+asset = "hellbound/02.jpg"
+credit = "Zoltán Sófalvi (Z86)"
+
+[[screenshots]]
+asset = "hellbound/03.jpg"
+credit = "Zoltán Sófalvi (Z86)"
+
 [base_game]
 game = "doom2"
 variants = []

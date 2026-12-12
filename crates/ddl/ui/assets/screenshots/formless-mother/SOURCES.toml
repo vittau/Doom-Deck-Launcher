@@ -1,0 +1,31 @@
+# Bundled screenshot sources and credit (spec 121, D-024).
+# Screenshots are the mapset authors' material: each file records its source URL,
+# source page, credit, original size, retrieval date and any permission text found.
+schema_version = 1
+
+[[screenshot]]
+file = "01.jpg"
+source_url = "https://i.redd.it/4lzpcqh2ecwd1.png"
+source_page = "https://www.reddit.com/r/DoomMods/comments/1g9nqhh/my_new_mod/"
+credit = "Treehouseminis"
+original_size = "1920x1040"
+retrieved = "2026-12-12"
+permission = "In-game view posted by Treehouseminis on 22 October 2024 (the release day in Formless.txt) as the first image of the gallery \"My new mod\" on r/DoomMods, account u/Tophat_Benny. The post text says the Doomworld thread is in the comments, and that account linked https://www.doomworld.com/forum/topic/148914-formless-mother-mbf21/. The red meat architecture matches the author's description of the set. No separate image licence text was found on the post. The Doomworld release thread's own screenshot spoiler was not readable (HTTP 403, and the indexed copy only shows \"Reveal hidden contents\"). Bundled under decision D-024, credited to the mapset author, and removed on request."
+
+[[screenshot]]
+file = "02.jpg"
+source_url = "https://i.redd.it/0cv2bjf2ecwd1.png"
+source_page = "https://www.reddit.com/r/DoomMods/comments/1g9nqhh/my_new_mod/"
+credit = "Treehouseminis"
+original_size = "1920x1038"
+retrieved = "2026-12-12"
+permission = "In-game view from the same author gallery as 01.jpg (third image). No separate image licence text was found. Bundled under decision D-024, credited to the mapset author, and removed on request."
+
+[[screenshot]]
+file = "03.jpg"
+source_url = "https://i.redd.it/7fowqmd2ecwd1.png"
+source_page = "https://www.reddit.com/r/DoomMods/comments/1g9nqhh/my_new_mod/"
+credit = "Treehouseminis"
+original_size = "1920x1038"
+retrieved = "2026-12-12"
+permission = "In-game view from the same author gallery as 01.jpg (second image). No separate image licence text was found. Bundled under decision D-024, credited to the mapset author, and removed on request."

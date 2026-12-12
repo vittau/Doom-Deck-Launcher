@@ -11,6 +11,18 @@ description = "A 32-map DOOM II campaign for players who already made it through
 permission = "Authors may not use these levels as a base to build additional levels. Redistribution is permitted provided ksutra.txt travels with the file, unmodified and intact. DDL downloads the unmodified archive and keeps the bundled text."
 tags = ["cacowards", "megawad", "classics", "challenging"]
 
+[[screenshots]]
+asset = "kama-sutra/01.jpg"
+credit = "Adolf Vojta and Jakub Razak"
+
+[[screenshots]]
+asset = "kama-sutra/02.jpg"
+credit = "Adolf Vojta and Jakub Razak"
+
+[[screenshots]]
+asset = "kama-sutra/03.jpg"
+credit = "Adolf Vojta and Jakub Razak"
+
 [base_game]
 game = "doom2"
 variants = []

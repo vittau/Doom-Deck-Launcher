@@ -1,0 +1,22 @@
+# Bundled screenshot sources and credit (spec 121, D-024).
+# Screenshots are the mapset authors' material: each file records its source URL,
+# source page, credit, original size, retrieval date and any permission text found.
+schema_version = 1
+
+[[screenshot]]
+file = "01.jpg"
+source_url = "https://media.moddb.com/images/mods/1/16/15316/DOOM0116.png"
+source_page = "https://www.moddb.com/mods/base-ganymede"
+credit = "Adam \"Khorus\" Woodmansey"
+original_size = "800x600"
+retrieved = "2026-12-12"
+permission = "In-game screenshot published by Kaikhorus (Adam Woodmansey) on his ModDB page for Base Ganymede, which describes the January 2012 three-episode complete release. No separate image licence text was found on the page. Bundled as a representative in-game view under decision D-024, credited to the author, and removed on request."
+
+[[screenshot]]
+file = "02.jpg"
+source_url = "https://media.moddb.com/images/mods/1/16/15316/bge2m21.png"
+source_page = "https://www.moddb.com/mods/base-ganymede/images"
+credit = "Adam \"Khorus\" Woodmansey"
+original_size = "640x480"
+retrieved = "2026-12-12"
+permission = "In-game screenshot published by Kaikhorus on the same ModDB gallery, dated 11 May 2010 on the page and filed as an episode 2 view. Episode 2's maps are included in Base Ganymede: Complete. No separate image licence text was found. Bundled under decision D-024, credited to the author, and removed on request."
