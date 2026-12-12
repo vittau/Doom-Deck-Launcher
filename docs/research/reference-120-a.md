@@ -188,8 +188,9 @@ DSDA (<https://dsdarchive.com/wads/icarus>): 794 rows, 558 cl2, 165 DooM2 v1.9, 
 `DSDA-Doom v0.25.6cl2`.
 
 Tags: megawad (32), community-projects (TeamTNT). No Cacoward (the awards start in 2004).
-Classics was not applied: the age test passes, and no recognition page could be read this
-session. Challenging was not applied: the text does not aim the set at experienced players.
+Classics: sixth of the ten 1996 entries, in page order, on Doomworld's 2003 Top 100 WADs of
+All Time. See the citation section below. Challenging was not applied: the text does not aim
+the set at experienced players.
 
 ### Eternal Doom
 
@@ -229,7 +230,8 @@ The demo page does not publish a SHA-256, so it supports complevel, not byte ide
 `ETERNALL.WAD`.
 
 Tags: megawad (32 in the loaded WAD), community-projects (CREDITS.TXT and ETERNAL.LEV).
-No Cacoward. Classics withheld for the same unread-recognition-page reason as Icarus.
+No Cacoward. Classics: second of the ten 1997 entries on Doomworld's 2003 Top 100, which
+files this 1996 release under 1997. See the citation section below.
 
 ### Requiem
 
@@ -257,8 +259,9 @@ the `doom2` command line. DSDA (<https://dsdarchive.com/wads/requiem>): 878 rows
 v1.9, 207 cl2, including `DSDA-Doom v0.24.3cl2`. One row's note, quoted from the page:
 "Recorded in -complevel 9 but plays back in -complevel 2."
 
-Tags: megawad, community-projects (the Requiem team). No Cacoward. Classics withheld, same
-reason as Icarus. Challenging withheld: the tips say to drop a skill level or "play pacman",
+Tags: megawad, community-projects (the Requiem team). No Cacoward. Classics: first of the
+ten 1997 entries on Doomworld's 2003 Top 100. See the citation section below. Challenging
+withheld: the tips say to drop a skill level or "play pacman",
 which is a joke, not a statement that the set is for experienced players.
 
 ### Hell Revealed (`themes/hr/hr.zip`)
@@ -294,8 +297,8 @@ DooM2 v1.9, 34 cl2, including `DSDA-Doom v0.28.3cl2`. One row is cl9. The page d
 publish a SHA-256.
 
 Tags: megawad (32), challenging ("extreme challenge"). Not community-projects (two authors).
-No Cacoward (the feature began in 2004). Classics withheld, same unread-recognition-page
-reason as Icarus.
+No Cacoward (the feature began in 2004). Classics: eighth of the ten 1997 entries on
+Doomworld's 2003 Top 100. See the citation section below.
 
 ### 32in24-14
 
@@ -351,6 +354,40 @@ Tags: cacowards = 2015 runner-up in `docs/research/cacowards.md` (Wayback of
 re-fetched); megawad = 42; classics = 2015 plus that Cacoward; community-projects = The
 32in24 Team and one credited mapper per map; gimmick = the one-day layout sentence.
 Challenging withheld: the difficulty line is not aimed at experienced players.
+
+## Classics citations (2003 Top 100)
+
+Doomworld's own site returns HTTP 403 from this host. `web.archive.org` replay (port 443 and
+port 80) timed out on 2026-12-12. The Internet Archive availability API still named raw
+snapshots:
+
+- 1996 page: `https://web.archive.org/web/20251112135306id_/https://www.doomworld.com/10years/bestwads/1996.php`
+- 1997 page: `https://web.archive.org/web/20260112013814id_/https://www.doomworld.com/10years/bestwads/1997.php`
+
+The pages were read from arquivo.pt raw `id_` captures of the same Doomworld URLs, taken
+2009-07-17. **Confirmed.** Neither page prints numerals. Rank below is the order of the ten
+entries on the page. The index of the feature says the list is ten WADs per year.
+
+| Recipe | Page order | Quote from the capture |
+| --- | --- | --- |
+| `icarus-alien-vanguard` | 6th of the 1996 ten | "Icarus is TeamTNT's second megawad after Evilution, their commercialized freshman effort that became half of Final Doom." (Ling) |
+| `requiem` | 1st of the 1997 ten | "Requiem is another one of those 'givens' that pretty much was on the list before we even thought of the list." (Cyb) |
+| `eternal-doom` | 2nd of the 1997 ten | "Eternal Doom remains famous for one thing: the massive, massive maps." (Cyb). The capture files this 1996 release under 1997. |
+| `hell-revealed` | 8th of the 1997 ten | "If I could pick one word to describe Hell Revealed, it would have to be 'hard'." (Cyb) |
+
+Captures read:
+
+- `https://arquivo.pt/wayback/20090717104937id_/http://www.doomworld.com/10years/bestwads/1996.php`
+- `https://arquivo.pt/wayback/20090717095552id_/http://www.doomworld.com/10years/bestwads/1997.php`
+
+The 1996 page order is Memento Mori, Memento Mori 2, Dystopia 3, All Hell is Breaking Loose,
+AOD-DOOM, Icarus, Polygon Base, 99 Ways to Die, Trooper's Playground, Hidden Mountain Factory.
+The 1997 page order is Requiem, Eternal Doom, Gothic DM, STRAIN, Mordeth, Talosian Incident,
+Dawn of the Dead, Hell Revealed, Hell's Eventide, Chord_ng.
+
+The 1998 "5 Years of Doom" index at `https://5years.doomworld.com/topten/winners/` is a poll
+of level makers, not a WAD ranking. It was not used. All four titles are on the 2003 list, so
+none was left without `classics`.
 
 ## Artwork
 

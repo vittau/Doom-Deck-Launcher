@@ -472,7 +472,11 @@ fn assigned_recipes_load_author_order() {
 fn assigned_recipes_keep_their_reviewed_tags() {
     let catalog = Catalog::embedded();
     let cases: [(&str, &[&str], Option<&str>); 7] = [
-        ("hell-revealed", &["challenging", "megawad"], None),
+        (
+            "hell-revealed",
+            &["challenging", "classics", "megawad"],
+            None,
+        ),
         (
             "hell-revealed-2",
             &[
@@ -491,11 +495,19 @@ fn assigned_recipes_keep_their_reviewed_tags() {
         ),
         (
             "icarus-alien-vanguard",
-            &["community-projects", "megawad"],
+            &["classics", "community-projects", "megawad"],
             None,
         ),
-        ("eternal-doom", &["community-projects", "megawad"], None),
-        ("requiem", &["community-projects", "megawad"], None),
+        (
+            "eternal-doom",
+            &["classics", "community-projects", "megawad"],
+            None,
+        ),
+        (
+            "requiem",
+            &["classics", "community-projects", "megawad"],
+            None,
+        ),
         (
             "32in24-14",
             &[
@@ -532,6 +544,28 @@ fn assigned_recipes_keep_their_reviewed_tags() {
         for tag in &recipe.tags {
             assert!(catalog.tags.get(tag).is_some(), "{id} tag {tag}");
         }
+    }
+
+    let classics = [
+        ("hell-revealed", "bestwads/1997.php"),
+        ("requiem", "bestwads/1997.php"),
+        ("eternal-doom", "bestwads/1997.php"),
+        ("icarus-alien-vanguard", "bestwads/1996.php"),
+    ];
+    for (id, page) in classics {
+        let recipe = recipe(&catalog, id);
+        assert!(
+            recipe.tags.iter().any(|tag| tag == "classics"),
+            "{id} is tagged classics"
+        );
+        assert!(
+            recipe.verification.notes.contains(page),
+            "{id} cites the Top 100 capture ({page})"
+        );
+        assert!(
+            recipe.verification.notes.contains("id_/"),
+            "{id} cites a raw id_ capture"
+        );
     }
 }
 
