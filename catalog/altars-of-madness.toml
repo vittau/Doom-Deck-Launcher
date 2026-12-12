@@ -1,0 +1,80 @@
+# Confirmed bytes and release metadata: docs/research/reference-120-g.md §7; gathered 2026-12-12.
+schema_version = 1
+id = "altars-of-madness"
+title = "Altars of Madness"
+authors = ["myolden"]
+release = "6 July 2022 (aom.txt writes 7.6.2022; archive members dated 2022-07-06)"
+# First public release (spec 090): aom.txt 'Release date: 7/6/2022'. The zip
+# stamps are 2022-07-06, so this is read as 6 July 2022 (month/day), not 7 June.
+original_release = { year = 2022, month = 7, day = 6 }
+page = "https://www.doomworld.com/idgames/levels/doom2/Ports/a-c/aom"
+description = "Twelve short Doom II maps, each meant to be started fresh and finished in a few minutes, plus a last closing map. The set has its own graphics and music."
+permission = "Creative Commons Attribution 4.0 International. Copying, redistribution and adaptation are permitted, including commercial use, provided appropriate credit is given, a link to the license is provided, and changes are indicated. DDL downloads the unmodified archive and keeps the bundled text file."
+tags = ["cacowards"]
+
+# Progress (spec 116): MAP13 is the author's closing map ("The End"), with 21
+# things and no monsters, past the twelve listed levels.
+[progress]
+exclude_maps = ["MAP13"]
+
+[base_game]
+game = "doom2"
+variants = []
+
+[compatibility]
+family = "boom"
+complevel = "boom"
+
+[compatibility.engine]
+range = "=0.30.1"
+status = "inspected"
+
+[compatibility.runtime]
+# Doom II maps MAP01–MAP13. Each of the twelve levels ends in a death exit so
+# the next one starts fresh. The menu selects the map, so no warp is prescribed.
+pistol_start = true
+
+[verification]
+status = "inspected"
+tester = "DDL desk research"
+date = "2026-12-12"
+engine_version = "0.30.1"
+inspected = ["docs/research/reference-120-g.md §7", "Archive, member, WAD lump, linedef-special, MAPINFO and embedded DEHACKED inspection; aom.txt", "docs/research/dsda-engine.md", "https://github.com/dsda-org/dsda-doom/releases/tag/v0.30.0", "https://dsdarchive.com/wads/aom read 2026-12-12"]
+notes = "Confirmed package and member identities from three byte-identical mirrors. aom.txt says 'a set of 12 Doom 2 maps in Boom format', target port prboom+, tested with prboom, dsda doom and GZDoom, release date 7/6/2022, author myolden. 'Each map is designed to be pistol started, and a death exit is placed at the end of each map to force this.' The maps 'are relatively small and can be beaten in under 10 minutes.' The WAD has 13 doom-format MAP markers. MAP13 has 21 things and no monsters, and the embedded DEHACKED lump names it 'The End'. Linedefs include Boom generalized specials (835 at or above 0x2F80). There is no COMPLVL and no UMAPINFO. A 35-byte MAPINFO lump is ZDoom syntax (defaultmap nocrouch nojump). ZDoom MAPINFO support was removed in DSDA-Doom v0.30.0, so that lump is inert. The author does not name a complevel number; family boom and complevel boom (9) follow the Boom format and the boom convention. DSDA archive demos are all cl9, including 27 on DSDA-Doom v0.24.3cl9 (https://dsdarchive.com/wads/aom, 41 demos). The pistol-start sentence is the runtime suggestion. Tags: cacowards = 2022 runner-up, https://www.doomworld.com/cacowards/2022/ (live page HTTP 403; role from docs/research/cacowards.md, best1). Not episode (twelve listed maps), not megawad, not classics (July 2022 is under five years), not challenging (the author describes short maps), not community-projects (one author; the other names are testers). No gameplay test was performed."
+limitations = ["Needs Deck Validation: Doom II IWAD, complevel 9, embedded DEHACKED names and the yellow-torch frames, death exits, pistol starts, load order, gameplay, audio and map selection.", "MAPINFO's nocrouch/nojump block is not applied. Jumping and crouching stay at the port's own defaults.", "Ordinary Doom II progression continues from MAP12 into MAP13 and then into the base game's MAP14. MAP13 is the closing map; quit from the intermission to stop after it."]
+
+[[packages]]
+id = "free"
+page = "https://www.doomworld.com/idgames/levels/doom2/Ports/a-c/aom"
+urls = ["https://www.gamers.org/pub/idgames/levels/doom2/Ports/a-c/aom.zip", "https://mirrors.lug.mtu.edu/idgames/levels/doom2/Ports/a-c/aom.zip", "https://ftp.fu-berlin.de/pc/games/idgames/levels/doom2/Ports/a-c/aom.zip"]
+size = 8895790
+sha256 = "0d5ed85db0e97341e4cf91babbb3e67d27e1cc8713f4a6299d703d9edb49b68b"
+kind = "zip"
+idgames_path = "levels/doom2/Ports/a-c/aom.zip"
+
+[[packages.members]]
+id = "maps"
+path = "aom.wad"
+size = 27956359
+sha256 = "ba8b9e8dd721ed49852fd95bc1a17d3d0db05b02205fb4ce3a773b41c0d76ef1"
+keep = false
+
+[[packages.members]]
+id = "credits"
+path = "aom.txt"
+size = 3506
+sha256 = "fed3bdbcd31a3ea076d5be2331801e13f93f33d9a34ee6ee1803cc1cf08244e7"
+keep = true
+
+[[components]]
+id = "main"
+label = "Altars of Madness"
+description = "The twelve short maps and the closing map after them, with the set's own graphics and music."
+optional = false
+default = true
+position = 1
+
+[[components.members]]
+package = "free"
+member = "maps"
+role = "maps"

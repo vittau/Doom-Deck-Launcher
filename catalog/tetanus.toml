@@ -1,0 +1,87 @@
+# Confirmed bytes and release metadata: docs/research/reference-120-g.md §4; gathered 2026-12-12.
+schema_version = 1
+id = "tetanus"
+title = "Tetanus"
+authors = ["AD_79", "Bobby (lolmcswagger)", "Egg Boy", "myolden", "Skronkidonk", "T.Will", "uber", "Yugiboy85", "ZeMystic"]
+release = "2023 (the texts write 02.03.2023; inspected members are dated May and August 2023)"
+# First public release (spec 090): both texts say '02/03/2023', which could be
+# 2 March or 3 February. Zip members are later (TTNS.deh 2023-05-10, texts and
+# demos 2023-08-09, TTNS.wad 2023-08-10), so only the year is evidenced.
+original_release = { year = 2023 }
+page = "https://www.doomworld.com/idgames/levels/doom2/s-u/ttns"
+description = "Ten Doom II maps inside a rusting seaside facility, laid out to be clean and easy to read. The look takes after source-engine facilities and a steam garden, and the set brings its own soundtrack. A short thank-you map follows the tenth."
+permission = "Creative Commons Attribution-NonCommercial-NoDerivatives 4.0 International, as stated in TTNS.txt: copying and redistribution are permitted with credit, a link to the license, and a note of changes; commercial use and distribution of modified material are not. README.TXT also says the authors may not use the levels as a base, and that redistribution is permitted when that text file is included unmodified. DDL downloads the unmodified archive and keeps both text files."
+tags = ["cacowards", "community-projects"]
+
+# Progress (spec 116): MAP11 is the author's thank-you map (DEHACKED name
+# "Thank You!", 11 things and no monsters), not one of the ten listed levels.
+[progress]
+exclude_maps = ["MAP11"]
+
+[base_game]
+game = "doom2"
+variants = []
+
+[compatibility]
+family = "vanilla"
+complevel = "vanilla"
+
+[compatibility.engine]
+range = "=0.30.1"
+status = "inspected"
+
+[compatibility.runtime]
+# Continuous Doom II maps MAP01–MAP11. The thank-you map is excluded from the
+# progress total only. The menu selects the map, so no warp is prescribed.
+
+[verification]
+status = "inspected"
+tester = "DDL desk research"
+date = "2026-12-12"
+engine_version = "0.30.1"
+inspected = ["docs/research/reference-120-g.md §4", "Archive, member, WAD lump, linedef-special and embedded DEHACKED inspection; TTNS.txt and README.TXT", "docs/research/dsda-engine.md (embedded DEHACKED; vanilla alias resolves to 2 on Doom II)", "https://dsdarchive.com/wads/ttns read 2026-12-12"]
+notes = "Confirmed package and member identities from three byte-identical mirrors. TTNS.txt and README.TXT call it a vanilla-compatible Doom 2 set, 'New levels: 10 + 1', Map01-Map10, tested with Chocolate Doom and 'DSDA-Doom (Complevel 2)'. The WAD has 11 MAP markers. MAP11 has 11 things and no monsters, and the embedded DEHACKED lump renames it 'Thank You!'. Linedef specials stay inside 0-141 (none above 141). There is no UMAPINFO, COMPLVL or MAPINFO. Family vanilla and complevel vanilla (2 on Doom II) follow the author's Complevel 2. The embedded DEHACKED lump is 1,497 bytes and byte-identical to the external TTNS.deh, which is not loaded again. DSDA archive demos are all cl2, including DSDA-Doom v0.25.6cl2 and v0.26.2cl2 (https://dsdarchive.com/wads/ttns, 61 demos). Tags: cacowards = 2023 runner-up, https://www.doomworld.com/cacowards/2023/ (live page HTTP 403; role from docs/research/cacowards.md, best3); community-projects = nine named authors, each credited with a map or shared work. episode is not claimed: the tag is nine maps or fewer, and the WAD has eleven slots with ten listed levels. megawad, classics and challenging are not claimed. The written date 02/03/2023 does not say which number is the month, so original_release is the year 2023 only. No gameplay test was performed."
+limitations = ["Needs Deck Validation: Doom II IWAD, complevel 2, embedded DEHACKED names and story text, load order, gameplay, audio and map selection.", "Doom II's ordinary progression continues from MAP10 into MAP11 and then into the base game's MAP12. MAP11 is the thank-you map; quit from the intermission to stop after it.", "TTNS.deh matches the embedded lump and is not a loaded file. The Demos directory is a speedrun pack and is not loaded."]
+
+[[packages]]
+id = "free"
+page = "https://www.doomworld.com/idgames/levels/doom2/s-u/ttns"
+urls = ["https://www.gamers.org/pub/idgames/levels/doom2/s-u/ttns.zip", "https://mirrors.lug.mtu.edu/idgames/levels/doom2/s-u/ttns.zip", "https://ftp.fu-berlin.de/pc/games/idgames/levels/doom2/s-u/ttns.zip"]
+size = 5199017
+sha256 = "43b46b175ef1bc80ff58e434c10b6604c095fee78859a290aab75a50c236f59f"
+kind = "zip"
+idgames_path = "levels/doom2/s-u/ttns.zip"
+
+[[packages.members]]
+id = "maps"
+path = "TTNS.wad"
+size = 13799811
+sha256 = "c89db9dd8494141ef57b1dd32843c66031d228f670c2197db5494be241bab6e7"
+keep = false
+
+[[packages.members]]
+id = "credits"
+path = "TTNS.txt"
+size = 4323
+sha256 = "8ea135e4b8985ee7d75165213feb50b7c3e47793735ebd2b1419674483f6f539"
+keep = true
+
+[[packages.members]]
+id = "manual"
+path = "README.TXT"
+size = 21561
+sha256 = "10725a415108b7b791f326362d28f3eb41f09f6d3551b78d23512b0268ed7bbf"
+keep = true
+
+[[components]]
+id = "main"
+label = "Tetanus"
+description = "The ten maps and the short thank-you map that follows them, with the set's own music and graphics."
+optional = false
+default = true
+position = 1
+
+[[components.members]]
+package = "free"
+member = "maps"
+role = "maps"

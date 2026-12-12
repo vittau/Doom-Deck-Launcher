@@ -1,0 +1,75 @@
+# Confirmed bytes and release metadata: docs/research/reference-120-g.md §1; gathered 2026-12-12.
+schema_version = 1
+id = "whitemare-2"
+title = "Whitemare 2"
+authors = ["Russian Doom Community"]
+release = "02.03.2014 in white2.txt; inspected archive members dated 2014-03-09"
+# First public release (spec 090): white2.txt 'Release date: 02.03.2014', read as 2 March 2014
+# because the same file dates the build '06.01.2013 - 03.02.2014'. The hashed zip's members
+# are stamped 2014-03-09, a later package of that release. See reference-120-g.md §1.
+original_release = { year = 2014, month = 3, day = 2 }
+page = "https://www.doomworld.com/idgames/levels/doom2/Ports/megawads/white2"
+description = "A 32-map DOOM II campaign from a Russian community of speedmapping contests, about a marine whose New Year is interrupted when monsters steal the winter. The journey runs through mountains, castles, a flooded city, a lonely island and the edge of hell, with its own music and graphics."
+permission = "Authors may not use the levels as a base for modification or reuse. Redistribution is permitted provided white2.txt travels with the file, unmodified and intact, and the author states permission was obtained for included resources. DDL downloads the unmodified archive and keeps the bundled credits file."
+tags = ["cacowards", "megawad", "classics", "community-projects"]
+
+[base_game]
+game = "doom2"
+variants = []
+
+[compatibility]
+family = "boom"
+complevel = "boom"
+
+[compatibility.engine]
+range = "=0.30.1"
+status = "inspected"
+
+[compatibility.runtime]
+# Continuous DOOM II mapset (MAP01–MAP32). ZMAPINFO is not read by DSDA-Doom.
+# The menu selects the map, so no warp is prescribed.
+
+[verification]
+status = "inspected"
+tester = "DDL desk research"
+date = "2026-12-12"
+engine_version = "0.30.1"
+inspected = ["docs/research/reference-120-g.md §1", "Archive, member, WAD lump, linedef-special, embedded DEHACKED and ZMAPINFO inspection; white2.txt", "docs/research/dsda-engine.md (embedded DEHACKED, vanilla alias)", "https://github.com/dsda-org/dsda-doom/releases/tag/v0.30.0", "https://dsdarchive.com/wads/white2 read 2026-12-12"]
+notes = "Confirmed package and member identities from three byte-identical mirrors. white2.txt names the Russian Doom Community, Doom 2, maps 01-32, release date 02.03.2014, 'Advanced engine needed: prboom-plus' and 'May Not Run With: vanilla'. The WAD has 32 MAP markers, 35 D_* music lumps, an embedded DEHACKED lump (3,394 bytes, map names and cluster text) and a ZMAPINFO lump (6,498 bytes). There is no COMPLVL and no UMAPINFO. Linedefs include Boom generalized specials, so family boom and complevel boom (9) follow the port and the boom convention; the author does not name a number. DSDA archive demos are at cl9, including DSDA-Doom v0.24.3cl9 (https://dsdarchive.com/wads/white2, 68 demos). ZDoom MAPINFO support was removed in DSDA-Doom v0.30.0, so ZMAPINFO is inert; its next-map chain matches ordinary Doom II except MAP12's secret exit, which the lump sends to MAP01. Tags: cacowards = 2014 runner-up, https://www.doomworld.com/cacowards/2014/ (live page HTTP 403; role from docs/research/cacowards.md, citing the 21years/best2.php feature); megawad = 32 maps; classics = released 2014, more than five years before this review, with that Cacoward; community-projects = the text credits the Russian Doom Community and the contest mappers listed map by map. No gameplay test was performed."
+limitations = ["Needs Deck Validation: Doom II IWAD, complevel, embedded DEHACKED, load order, gameplay, audio and map selection.", "ZMAPINFO is not applied. MAP15's secret exit should still reach MAP31 under ordinary Doom II rules; MAP12's secret exit to MAP01 exists only in ZMAPINFO.", "Story text is attached to custom ZMAPINFO clusters. The embedded DEHACKED still replaces the standard Doom II cluster strings, so those texts appear at the usual cluster boundaries instead."]
+
+[[packages]]
+id = "free"
+page = "https://www.doomworld.com/idgames/levels/doom2/Ports/megawads/white2"
+urls = ["https://www.gamers.org/pub/idgames/levels/doom2/Ports/megawads/white2.zip", "https://mirrors.lug.mtu.edu/idgames/levels/doom2/Ports/megawads/white2.zip", "https://ftp.fu-berlin.de/pc/games/idgames/levels/doom2/Ports/megawads/white2.zip"]
+size = 43518449
+sha256 = "cb42223ddfa3fbe8099e049dfdf41da18522a2083361f2aeabece6aca3cd55ac"
+kind = "zip"
+idgames_path = "levels/doom2/Ports/megawads/white2.zip"
+
+[[packages.members]]
+id = "maps"
+path = "white2.wad"
+size = 81645310
+sha256 = "9460a152f6e6d82c6556b127978cc968d54c061c42b2520b0584c5e02cadb3e0"
+keep = false
+
+[[packages.members]]
+id = "credits"
+path = "white2.txt"
+size = 7314
+sha256 = "44b3eacbe90bb6ad5f1ae19d77f48b8bde7a10cf462c3a7cc361b6c098d6f61d"
+keep = true
+
+[[components]]
+id = "main"
+label = "Whitemare 2"
+description = "All 32 maps in one campaign, with the set's own music and graphics."
+optional = false
+default = true
+position = 1
+
+[[components.members]]
+package = "free"
+member = "maps"
+role = "maps"
