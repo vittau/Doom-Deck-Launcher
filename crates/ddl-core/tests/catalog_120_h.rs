@@ -38,9 +38,8 @@ fn recipe<'a>(catalog: &'a Catalog, id: &str) -> &'a Recipe {
         .unwrap_or_else(|| panic!("{id} must be embedded"))
 }
 
-/// The seven downloaded recipes load from the embedded catalog. Legacy of Rust is
-/// held back until an official-expansions category exists (none of the visible tags
-/// fits it; see docs/reports/120-catalog-integration.md). Master Levels stays out.
+/// The seven downloaded recipes and the player-supplied Legacy of Rust entry
+/// load from the embedded catalog. Master Levels stays out.
 #[test]
 fn assigned_recipes_embed_without_skips() {
     let catalog = Catalog::embedded();
@@ -58,9 +57,13 @@ fn assigned_recipes_embed_without_skips() {
             .count();
         assert_eq!(matches, 1, "{id} must appear exactly once");
     }
-    assert!(
-        catalog.recipe("legacy-of-rust").is_none(),
-        "Legacy of Rust is held back; see 120-catalog-integration.md"
+    assert_eq!(
+        catalog
+            .recipes
+            .iter()
+            .filter(|held| held.recipe.id == "legacy-of-rust")
+            .count(),
+        1
     );
     assert!(
         catalog.recipe("master-levels").is_none(),
@@ -373,6 +376,13 @@ fn assigned_recipes_keep_their_base_game_and_complevel() {
             family: PortFamily::Mbf21,
             alias: ComplevelAlias::Mbf21,
         },
+        Expected {
+            id: "legacy-of-rust",
+            game: Game::Doom2,
+            variants: &[],
+            family: PortFamily::Mbf21,
+            alias: ComplevelAlias::Mbf21,
+        },
     ];
 
     let catalog = Catalog::embedded();
@@ -447,11 +457,51 @@ fn assigned_downloads_load_only_the_map_wad() {
     }
 }
 
+/// R4: Legacy of Rust is one imported id1.wad, with no download and no claimed hash.
+#[test]
+fn legacy_of_rust_is_one_unhashed_player_import() {
+    let catalog = Catalog::embedded();
+    let recipe = recipe(&catalog, "legacy-of-rust");
+    assert!(recipe.packages.is_empty(), "DDL never downloads id1.wad");
+    assert!(recipe.permission.contains("No redistribution permission"));
+    assert_eq!(recipe.components.len(), 1);
+    let main = &recipe.components[0];
+    assert!(main.user_supplied);
+    assert!(!main.optional && main.default);
+    assert_eq!(main.position, 1);
+    assert!(main.known_sha256.is_empty(), "no inspected hash to claim");
+    let obtain = main.obtain.as_deref().expect("import instructions");
+    assert!(obtain.to_ascii_lowercase().contains("id1.wad"));
+    assert_eq!(main.members.len(), 1);
+    assert_eq!(main.members[0].role, Role::Maps);
+    assert!(main.members[0].package.is_none());
+    assert!(main.members[0].member.is_none());
+
+    let order = recipe
+        .load_order(&[])
+        .expect("the required import loads by default");
+    assert_eq!(order.files.len(), 1);
+    assert_eq!(order.files[0].role, Role::Maps);
+    assert!(order.deh.is_empty());
+
+    let excluded = recipe
+        .progress
+        .as_ref()
+        .map(|progress| progress.exclude_maps.as_slice())
+        .unwrap_or(&[]);
+    assert_eq!(excluded, ["MAP99"]);
+    assert!(
+        recipe.verification.notes.contains("Test Map Please Ignore"),
+        "the exclusion cites the author's map name"
+    );
+    assert!(recipe.verification.notes.contains("v0.30.1cl21"));
+}
+
 /// R3: tags are the reviewed vocabulary, with the Cacowards year when earned.
 #[test]
 fn assigned_recipes_keep_their_reviewed_tags() {
     let catalog = Catalog::embedded();
-    let cases: [(&str, &[&str], Option<&str>); 7] = [
+    let cases: [(&str, &[&str], Option<&str>); 8] = [
         (
             "ultimate-doom-in-name-only",
             &["cacowards", "challenging", "community-projects", "megawad"],
@@ -461,10 +511,10 @@ fn assigned_recipes_keep_their_reviewed_tags() {
         ("demonfear", &["classics", "megawad"], None),
         (
             "tech-gone-bad",
-            &["cacowards", "classics", "episode"],
+            &["cacowards", "classics", "episode", "official"],
             Some("cacowards/2016"),
         ),
-        ("phobos-mission-control", &["episode"], None),
+        ("phobos-mission-control", &["episode", "official"], None),
         (
             "neon-overdrive",
             &["cacowards", "community-projects"],
@@ -475,6 +525,7 @@ fn assigned_recipes_keep_their_reviewed_tags() {
             &["cacowards", "challenging", "episode"],
             Some("cacowards/2024"),
         ),
+        ("legacy-of-rust", &["official"], None),
     ];
 
     for (id, expected, year) in cases {
@@ -523,6 +574,7 @@ fn pistol_starts_follow_the_authors() {
         "tech-gone-bad",
         "phobos-mission-control",
         "formless-mother",
+        "legacy-of-rust",
     ] {
         assert_eq!(
             recipe(&catalog, id).compatibility.runtime.pistol_start,
@@ -556,9 +608,10 @@ fn product_copy_stays_plain_english() {
         ("phobos-mission-control", "complevel"),
         ("neon-overdrive", "dehacked"),
         ("formless-mother", "mbf21"),
+        ("legacy-of-rust", "mbf21"),
     ];
 
-    for id in DOWNLOADS.iter() {
+    for id in DOWNLOADS.iter().chain(["legacy-of-rust"].iter()) {
         let recipe = recipe(&catalog, id);
         let mut copy = vec![recipe.description.as_str()];
         copy.extend(recipe.components.iter().map(|c| c.description.as_str()));
