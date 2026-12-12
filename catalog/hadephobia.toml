@@ -1,0 +1,79 @@
+# Confirmed bytes and release metadata: docs/research/reference-120-e.md §1; gathered 2026-12-12.
+schema_version = 1
+id = "hadephobia"
+title = "Hadephobia"
+authors = ["Team Progfic"]
+release = "Updated 2013-05-27 (first release 2013-02-28)"
+# First public release: h_phobia.txt "Release date: 28th February 2013". The pinned archive is the 27 May 2013 update.
+original_release = { year = 2013, month = 2, day = 28 }
+page = "https://www.doomworld.com/idgames/levels/doom2/Ports/megawads/h_phobia"
+description = "A 35-map Doom II community campaign with a running story, opening on easier maps and climbing into a much harder second half. It has its own music and graphics."
+permission = "Authors may not use the contents as a base for modification or reuse without permission from the individual map authors. Redistribution is permitted provided h_phobia.txt travels with the file, unmodified and intact. DDL downloads the unmodified archive and keeps the bundled credits files."
+tags = ["cacowards", "megawad", "classics", "community-projects"]
+
+[base_game]
+game = "doom2"
+variants = []
+
+[compatibility]
+family = "boom"
+complevel = "boom"
+
+[compatibility.engine]
+range = "=0.30.1"
+status = "inspected"
+
+[compatibility.runtime]
+# Continuous Doom II run (MAP01–MAP32, with MAP33–MAP35 present). The menu selects the map, so no warp is prescribed.
+
+[verification]
+status = "inspected"
+tester = "DDL desk research"
+date = "2026-12-12"
+engine_version = "0.30.1"
+inspected = ["docs/research/reference-120-e.md §1", "Archive, member and WAD lump inspection; authors' h_phobia.txt, credits.txt and story.txt; DSDA-Doom v0.30.1 complevel aliases"]
+notes = "Confirmed archive/member identities on three byte-identical mirrors. h_phobia.txt says Game: Doom 2, 35 new levels, Map # 1-32 plus 33-35, and 'Advanced engine needed: PRBoom+ (comp level 9) recommended' / 'May Not Run With... Vanilla and other comp levels of PRBoom+'. The WAD has 35 map markers (MAP01–MAP35), 32 music lumps and an embedded DEHACKED lump (4,581 B, WhackEd boom.cfg); no COMPLVL, UMAPINFO or MAPINFO. Complevel boom is the author's stated comp level 9. Supporting demos on https://dsdarchive.com/wads/h_phobia are 142 recordings, almost all at cl9, including DSDA-Doom v0.29.4cl9 (page read 2026-12-12). Tags: cacowards = 2013 Cacowards runner-up, https://www.doomworld.com/cacowards/2013/ (doomworld.com returned 403 and the Wayback Machine timed out, so the page was not read live; role from docs/research/cacowards.md §2013); megawad = 35 maps in the WAD and h_phobia.txt; classics = first release 2013-02-28, more than five years before this review, with the Cacoward as lasting recognition; community-projects = the text calls it the Progressive Fiction Community Project by Team Progfic, and credits.txt names the map authors. Not tagged challenging: the author grades MAP01–05 as easy and only the later maps as hard."
+limitations = ["Needs Deck Validation: Doom II IWAD selection, complevel, embedded DEHACKED application, load order, gameplay, audio and map selection.", "MAP33–MAP35 are in the WAD but the text says they are reached with a warp; the recipe does not prescribe one. Confirm how DSDA-Doom lists them."]
+
+[[packages]]
+id = "free"
+page = "https://www.doomworld.com/idgames/levels/doom2/Ports/megawads/h_phobia"
+urls = ["https://www.gamers.org/pub/idgames/levels/doom2/Ports/megawads/h_phobia.zip", "https://mirrors.lug.mtu.edu/idgames/levels/doom2/Ports/megawads/h_phobia.zip", "https://ftp.fu-berlin.de/pc/games/idgames/levels/doom2/Ports/megawads/h_phobia.zip"]
+size = 7304646
+sha256 = "76a7a1c88e3ef2b784e3e3685ee114a0c200da5e53336931e8f2ee05a2425801"
+kind = "zip"
+idgames_path = "levels/doom2/Ports/megawads/h_phobia.zip"
+
+[[packages.members]]
+id = "maps"
+path = "h_phobia.wad"
+size = 22222384
+sha256 = "c6124ada3b551bfc473840c12f46b03552a253255ff6e8dda3d43a998ad239b6"
+keep = false
+
+[[packages.members]]
+id = "credits"
+path = "h_phobia.txt"
+size = 4104
+sha256 = "c7c53c4177f0966200236326427d08e9bd97e8f2f608a7cb78f5d7eb8816e871"
+keep = true
+
+[[packages.members]]
+id = "credits-list"
+path = "credits.txt"
+size = 2579
+sha256 = "92ec626617394c4277a44b6e4154c10e18fd0f10b38cfdd171ba0e1b2c785b00"
+keep = true
+
+[[components]]
+id = "main"
+label = "Hadephobia"
+description = "All 35 maps in one campaign, with the set's own music and graphics."
+optional = false
+default = true
+position = 1
+
+[[components.members]]
+package = "free"
+member = "maps"
+role = "maps"

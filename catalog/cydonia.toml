@@ -1,0 +1,79 @@
+# Confirmed bytes and release metadata: docs/research/reference-120-e.md §3; gathered 2026-12-12.
+schema_version = 1
+id = "cydonia"
+title = "Cydonia"
+authors = ["Scotty", "AD_79"]
+release = "2021-06-17 (inspected WAD dated 2021-12-27)"
+# First public release: Cydonia.txt "Release date: 17/06/2021". The WAD timestamp inside the zip is 2021-12-27.
+original_release = { year = 2021, month = 6, day = 17 }
+page = "https://www.doomworld.com/idgames/levels/doom2/Ports/megawads/cydonia"
+description = "A Plutonia set of compact, high-impact maps in the style of the original Casali levels, with a 21-map run and two secret maps. It includes its own music and graphics."
+permission = "Authors may not use the contents as a base for modification or reuse. Redistribution is permitted provided Cydonia.txt travels with the file, unmodified and intact. DDL downloads the unmodified archive and keeps the bundled text."
+tags = ["cacowards", "classics"]
+
+# Bundled screenshot (spec 103, D-024): the image lives under
+# crates/ddl/ui/assets/screenshots/cydonia/ with source, credit and permission
+# text in SOURCES.toml beside it; the build embeds it for card, detail and band.
+[[screenshots]]
+asset = "cydonia/01.jpg"
+credit = "Scotty and AD_79"
+
+[base_game]
+game = "plutonia"
+variants = []
+
+[compatibility]
+family = "limit-removing"
+complevel = "vanilla"
+
+[compatibility.engine]
+range = "=0.30.1"
+status = "inspected"
+
+[compatibility.runtime]
+# MAP01–MAP21 plus secret maps MAP31 and MAP32. The menu selects the map, so no warp is prescribed.
+
+[verification]
+status = "inspected"
+tester = "DDL desk research"
+date = "2026-12-12"
+engine_version = "0.30.1"
+inspected = ["docs/research/reference-120-e.md §3", "Archive, member, WAD lump, MAPINFO and embedded DEHACKED inspection; authors' Cydonia.txt; DSDA-Doom v0.30.1 complevel aliases and the v0.30.0 removal of ZDoom MAPINFO"]
+notes = "Confirmed archive/member identities on three byte-identical mirrors. Cydonia.txt says Game: Plutonia, Advanced engine needed: Limit Removing, Tested With: DSDA-Doom 0.2.3 and PRBoom+ 2.5.1.5, and May Not Run With: non limit-removing ports. The WAD has map markers MAP01–MAP21, MAP31 and MAP32 (23 slots). The text says 'New levels: 22' and 'Map #: MAP01-MAP21' and then lists those 21 maps plus MAP31 and MAP32. An embedded DEHACKED lump (2,681 B) sets level-name strings. A ZDoom MAPINFO lump (3,793 B) is present; DSDA-Doom removed ZDoom MAPINFO support in v0.30.0, so it does not drive progression. No COMPLVL or UMAPINFO lump. Complevel vanilla follows the author's limit-removing statement and the limit-removing convention; the vanilla alias resolves to 4 on Plutonia. Supporting demos on https://dsdarchive.com/wads/cydonia are mostly recorded at cl4, including DSDA-Doom v0.28.1cl4 (129 demos on the page read 2026-12-12; five have no complevel suffix). Tags: cacowards = 2021 Cacowards runner-up, https://www.doomworld.com/cacowards/2021/ (page not read live; doomworld.com returned 403 and the Wayback Machine timed out; role from docs/research/cacowards.md §2021); classics = stated release 2021-06-17, more than five years before this review, with the Cacoward as lasting recognition. Not tagged megawad: 23 map slots, under thirty. Not tagged episode: more than nine maps."
+limitations = ["Needs Deck Validation: Plutonia IWAD selection, complevel, embedded DEHACKED level names, load order, gameplay, audio and map selection.", "ZDoom MAPINFO is inert in DSDA-Doom v0.30.1, so map titles and the MAPINFO next-map links do not apply. The maps themselves are ordinary slots the menu can select."]
+
+[[packages]]
+id = "free"
+page = "https://www.doomworld.com/idgames/levels/doom2/Ports/megawads/cydonia"
+urls = ["https://www.gamers.org/pub/idgames/levels/doom2/Ports/megawads/cydonia.zip", "https://mirrors.lug.mtu.edu/idgames/levels/doom2/Ports/megawads/cydonia.zip", "https://ftp.fu-berlin.de/pc/games/idgames/levels/doom2/Ports/megawads/cydonia.zip"]
+size = 1409566
+sha256 = "12c521f4fcb1c5bae6453e2b27dbc8f71144a809cb8c5c97fe43489abeb71ff1"
+kind = "zip"
+idgames_path = "levels/doom2/Ports/megawads/cydonia.zip"
+
+[[packages.members]]
+id = "maps"
+path = "Cydonia.wad"
+size = 4357140
+sha256 = "bdfe38c7dcd5f660b0b99d68252ed43f847546c74bebddfae4ffd680d47512f7"
+keep = false
+
+[[packages.members]]
+id = "credits"
+path = "Cydonia.txt"
+size = 5023
+sha256 = "4aa16aa4e9f3001524d72e7da0514c7cae5e1933ea3f859fb9f4776811c4733c"
+keep = true
+
+[[components]]
+id = "main"
+label = "Cydonia"
+description = "The Plutonia maps and two secrets, with the set's own music and graphics."
+optional = false
+default = true
+position = 1
+
+[[components.members]]
+package = "free"
+member = "maps"
+role = "maps"

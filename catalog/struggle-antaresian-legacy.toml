@@ -1,0 +1,72 @@
+# Confirmed bytes and release metadata: docs/research/reference-120-e.md §4; gathered 2026-12-12.
+schema_version = 1
+id = "struggle-antaresian-legacy"
+title = "Struggle: Antaresian Legacy"
+authors = ["antares031"]
+release = "2018-08-19"
+# First public release: STRG.txt "Release date: August 19. 2018" and "idgames release: August 19. 2018". ZIP timestamps match that day. Earlier lines are labelled betas.
+original_release = { year = 2018, month = 8, day = 19 }
+page = "https://www.doomworld.com/idgames/levels/doom2/Ports/megawads/strg"
+description = "A 32-map Doom II campaign about surviving a sudden invasion, with replacement weapons, new monsters, and its own music and graphics. A bonus early version of the opening map is included."
+permission = "Creative Commons Attribution-NonCommercial 4.0 International. Copying, redistribution and adaptation are allowed with appropriate credit. Commercial use is not allowed. DDL downloads the unmodified archive and keeps the bundled readme."
+tags = ["cacowards", "megawad", "classics"]
+
+[base_game]
+game = "doom2"
+variants = []
+
+[compatibility]
+family = "limit-removing"
+complevel = "vanilla"
+
+[compatibility.engine]
+range = "=0.30.1"
+status = "inspected"
+
+[compatibility.runtime]
+# MAP01–MAP32 plus bonus MAP33. The menu selects the map, so no warp is prescribed.
+
+[verification]
+status = "inspected"
+tester = "DDL desk research"
+date = "2026-12-12"
+engine_version = "0.30.1"
+inspected = ["docs/research/reference-120-e.md §4", "Archive, member, WAD lump, MAPINFO, LANGUAGE and embedded DEHACKED inspection; authors' STRG.txt; DSDA-Doom v0.30.1 complevel aliases and the v0.30.0 removal of ZDoom MAPINFO"]
+notes = "Confirmed archive/member identities on three byte-identical mirrors. STRG.txt says Game: Doom 2, 'limit removing compatibility', 'May Not Run With: Vanilla Doom source ports', and 'Tested With: PrBoom+ 2.5.1.5 w/ complevel 2'. The main WAD has MAP01–MAP33. MAP33 is titled 'At the Entrance (2006)' in the ZDoom MAPINFO lump; the author counts 32 levels (MAP01–MAP32). Embedded DEHACKED is 44,033 B and carries the weapon and monster changes. ZDoom MAPINFO (4,400 B) and LANGUAGE (257 B) are present; DSDA-Doom removed ZDoom MAPINFO support in v0.30.0, and the author already tested a port that does not need that lump. No COMPLVL or UMAPINFO. Complevel vanilla follows the author's stated complevel 2; the vanilla alias resolves to 2 on Doom II. Supporting demos on https://dsdarchive.com/wads/strg include DSDA-Doom v0.29.4cl2 (98 demos on the page read 2026-12-12). STRG_M28.wad is an optional lighter MAP28 the text says to try only for framerate trouble; it is not loaded. Tags: cacowards = 2018 Cacowards Top Ten winner, https://www.doomworld.com/cacowards/2018/ (page not read live; doomworld.com returned 403 and the Wayback Machine timed out; role from docs/research/cacowards.md §2018); megawad = 32 campaign maps, and 33 markers in the WAD; classics = released 2018-08-19, more than five years before this review, with the Cacoward as lasting recognition. The text licenses the work under Creative Commons Attribution-NonCommercial 4.0 (http://creativecommons.org/licenses/by-nc/4.0/): redistribution and adaptation are allowed with credit, and commercial use is not."
+limitations = ["Needs Deck Validation: Doom II IWAD selection, complevel, embedded DEHACKED weapons and monsters, load order, gameplay, audio and map selection.", "ZDoom MAPINFO and LANGUAGE are inert in DSDA-Doom v0.30.1, so those map titles and obituary strings may not appear. The Dehacked gameplay changes are in the embedded lump.", "STRG_M28.wad is not loaded. It is only the author's lighter MAP28 for machines that struggle with the main version."]
+
+[[packages]]
+id = "free"
+page = "https://www.doomworld.com/idgames/levels/doom2/Ports/megawads/strg"
+urls = ["https://www.gamers.org/pub/idgames/levels/doom2/Ports/megawads/strg.zip", "https://mirrors.lug.mtu.edu/idgames/levels/doom2/Ports/megawads/strg.zip", "https://ftp.fu-berlin.de/pc/games/idgames/levels/doom2/Ports/megawads/strg.zip"]
+size = 20710259
+sha256 = "a742467fbd6ed4b274acd5902597469ab8c5e4723cfb3e86aa2c8e5fbfe8603a"
+kind = "zip"
+idgames_path = "levels/doom2/Ports/megawads/strg.zip"
+
+[[packages.members]]
+id = "maps"
+path = "STRG.wad"
+size = 61670357
+sha256 = "fb69e8af93909dbd0f4ea5d40c7557170b6831c4abd9b1bd0c9284f2ca10c565"
+keep = false
+
+[[packages.members]]
+id = "credits"
+path = "STRG.txt"
+size = 17745
+sha256 = "4d31c3d417c04d47ac929d3819976ffb38d91f6f9a9c28a26b834afa0ca368fc"
+keep = true
+
+[[components]]
+id = "main"
+label = "Struggle: Antaresian Legacy"
+description = "All 32 maps and the bonus opening map, with the set's own weapons, monsters, music and graphics."
+optional = false
+default = true
+position = 1
+
+[[components.members]]
+package = "free"
+member = "maps"
+role = "maps"
