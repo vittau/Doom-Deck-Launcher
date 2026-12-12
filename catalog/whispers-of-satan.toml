@@ -1,0 +1,98 @@
+# Confirmed bytes and release metadata: docs/research/reference-120-b.md §6; gathered 2026-12-12.
+schema_version = 1
+id = "whispers-of-satan"
+title = "Whispers of Satan"
+authors = ["Paul Corfiatis", "Kristian Aro"]
+release = "12 December 2009 coop fix (first release 2009-09-15)"
+# First public release (spec 090): WOS.txt 'Release Date: September 15, 2009' and wos_changelog.txt '15 SEP 2009 - Original Release'. Later lines in the changelog run through 12 DEC 2009; the wad member is timestamped 2009-12-07.
+original_release = { year = 2009, month = 9, day = 15 }
+page = "https://www.doomworld.com/idgames/levels/doom2/Ports/megawads/wos"
+description = "A long DOOM II journey from frozen bases and sewers through temples into a burning hell, with new music by both authors. Secret maps branch off the main path."
+permission = "Authors may not use the levels or music as a base for modification or reuse. Music may be reused only with the composers' permission, except map 22's music, which the text says is a remix of an id track and free to use. Other contents may be reused. Redistribution is permitted provided WOS.txt travels with the file, unmodified and intact. DDL downloads the unmodified archive and keeps the bundled text files."
+tags = ["cacowards", "classics", "megawad"]
+
+[base_game]
+game = "doom2"
+variants = []
+
+[compatibility]
+family = "boom"
+complevel = "boom"
+
+[compatibility.engine]
+range = "=0.30.1"
+status = "inspected"
+
+[compatibility.runtime]
+# MAP01–MAP35 plus MAP99. The menu selects the map, so no warp is prescribed.
+
+[verification]
+status = "inspected"
+tester = "DDL desk research"
+date = "2026-12-12"
+engine_version = "0.30.1"
+inspected = [
+  "docs/research/reference-120-b.md §6",
+  "Archive, member, WAD lump, MAPINFO and embedded DEHACKED inspection; WOS.txt, WOS_Readme.txt and wos_changelog.txt",
+  "https://dsdarchive.com/wads/wos demos, read 2026-12-12",
+  "docs/research/cacowards.md 2009 Top Ten, page 3",
+]
+notes = "Confirmed archive and member identities on three allowlisted mirrors. WOS.wad has MAP01–MAP35 and MAP99 (36 markers), a 4,707-byte embedded DEHACKED lump (WhackEd2, boom.cfg, including a custom cyberdemon), and a 7,347-byte ZDoom MAPINFO. No COMPLVL or UMAPINFO lump. WOS.txt says 'Advanced engine needed: Boom compatible', 'Game: Doom 2', '30 levels, 5 secret levels', and '01-35 including 3 Zdoom only secret maps (32 levels in Boom / PrBoom)'. The readme says it 'will not run under Doom2.exe' and recommends ZDoom for extra animations while 'works fine with Boom/Prboom'. Secret-exit notes mark MAP32 to MAP35 and MAP35 to MAP34 as ZDoom-only, and say MAP33 is reached only by warp. MAP99 (14 things) is the MAPINFO secret from MAP01 and is not named in the readme. ZDoom MAPINFO is inert in DSDA-Doom v0.30.1, so those secret links do not fire; the map lumps themselves remain. Complevel boom (9) follows the author's Boom line. https://dsdarchive.com/wads/wos shows mostly complevel 9, including DSDA-Doom v0.28.2 and v0.25.6 and PRBoom, plus a minority at complevel -1. No v0.30.1 row was on the page read this session. Tags: cacowards = 2009 Top Ten, https://www.doomworld.com/cacowards/2009/, role winner, from docs/research/cacowards.md (Wayback of /16years/best3.php; a fresh fetch timed out); classics = first released 2009-09-15, over five years old, with that Cacoward; megawad = 36 map markers, and the text's 30 levels plus secrets is still at least 30. Not tagged challenging: 'challenging enjoyment' in the readme is not a statement that the set is aimed at experienced players."
+limitations = [
+  "Needs Deck Validation: Doom II IWAD selection, complevel, embedded DEHACKED application, load order, gameplay, audio and map selection.",
+  "Three secret exits are marked ZDoom-only in the readme (MAP32 to MAP35, MAP35 to MAP34, and MAP33 by warp). DSDA-Doom v0.30.1 does not read the ZDoom MAPINFO that wires them. Confirm which of MAP33, MAP34, MAP35 and MAP99 the menu offers and whether they are finishable.",
+]
+
+[[packages]]
+id = "free"
+page = "https://www.doomworld.com/idgames/levels/doom2/Ports/megawads/wos"
+urls = [
+  "https://www.gamers.org/pub/idgames/levels/doom2/Ports/megawads/wos.zip",
+  "https://mirrors.lug.mtu.edu/idgames/levels/doom2/Ports/megawads/wos.zip",
+  "https://ftp.fu-berlin.de/pc/games/idgames/levels/doom2/Ports/megawads/wos.zip",
+]
+size = 11434706
+sha256 = "b9caf90c6cb0a7e16d4834042a0b374765a1cc9015acc7a849553020ba19bd21"
+kind = "zip"
+idgames_path = "levels/doom2/Ports/megawads/wos.zip"
+
+[[packages.members]]
+id = "maps"
+path = "WOS.wad"
+size = 37101320
+sha256 = "2bae5d4b7632c7ab76fb3515a8819b7b95ffab744af295f8b5ec6f4d1df331c7"
+keep = false
+
+[[packages.members]]
+id = "credits"
+path = "WOS.txt"
+size = 6844
+sha256 = "d0844c6bb7f3e88115f5cf8d59d9a4fe47a2e305e579dcb185cb606f6c5d6d5a"
+keep = true
+
+[[packages.members]]
+id = "readme"
+path = "WOS_Readme.txt"
+size = 12105
+sha256 = "0a520f5dc35c9b3eaabdacdc114627c4070d019531609d29d5508453549a3066"
+keep = true
+
+[[packages.members]]
+id = "changelog"
+path = "wos_changelog.txt"
+size = 318
+sha256 = "61b302a6aa403bc1937e2f62682521a74b6e536df34e19d25a84e73aae1e76ac"
+keep = true
+
+[[components]]
+id = "main"
+label = "Whispers of Satan"
+description = "The campaign and its secret maps, with music by both authors."
+optional = false
+default = true
+position = 1
+
+[[components.members]]
+package = "free"
+member = "maps"
+role = "maps"

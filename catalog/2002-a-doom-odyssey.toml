@@ -1,0 +1,94 @@
+# Confirmed bytes and release metadata: docs/research/reference-120-b.md §1; gathered 2026-12-12.
+schema_version = 1
+id = "2002-a-doom-odyssey"
+title = "2002: A Doom Odyssey"
+authors = [
+  "Paul Corfiatis",
+  "Chris Hansen",
+  "Kristian Aro",
+  "VIRGIL (the Doom Poet)",
+  "Sam Woodman",
+  "Rory Habich",
+  "Anthony Soto",
+  "Joseph Pallai",
+]
+release = "Text file timestamped 2002-07-23; wad member timestamped 2004-07-30"
+# First public release (spec 090): 2002ado.txt has no release-date line. Its ZIP timestamp is 2002-07-23. The wad in the same archive is timestamped 2004-07-30 and adds E5M1, which the text does not name. See reference-120-b.md §1.
+original_release = { year = 2002, month = 7, day = 23 }
+page = "https://www.doomworld.com/idgames/levels/doom/Ports/megawads/2002ado"
+description = "Four new episodes for Ultimate Doom, moving from military bases and toxic plants into hellish fortresses, with a soundtrack written for the set. The later episodes ask more of the player than the opening ones."
+permission = "Authors may not use these levels as a base to build additional levels. Redistribution is permitted provided 2002ado.txt travels with the file, unmodified and intact, in any electronic format. DDL downloads the unmodified archive and keeps the bundled credits file."
+tags = ["challenging", "megawad"]
+
+[base_game]
+game = "doom"
+# E4 is Ultimate Doom only. The KEX re-release carries the same episode data.
+variants = ["doom-1.9ud", "doom-1.9ud-kex-2024-08-06", "doom-1.9ud-kex-2024-10-01"]
+
+[compatibility]
+family = "limit-removing"
+complevel = "vanilla"
+
+[compatibility.engine]
+range = "=0.30.1"
+status = "inspected"
+
+[compatibility.runtime]
+# Four Ultimate Doom episodes plus an extra E5M1 map. The menu selects the episode, so no warp is prescribed.
+
+[verification]
+status = "inspected"
+tester = "DDL desk research"
+date = "2026-12-12"
+engine_version = "0.30.1"
+inspected = [
+  "docs/research/reference-120-b.md §1",
+  "Archive, member, WAD lump and embedded DEHACKED inspection; 2002ado.txt",
+  "https://dsdarchive.com/wads/2002ado demos, read 2026-12-12",
+  "DSDA-Doom v0.30.0 release note removing ZDoom MAPINFO support, as already quoted in docs/research/reference-087-a.md",
+]
+notes = "Confirmed archive and member identities on www.gamers.org, mirrors.lug.mtu.edu and ftp.fu-berlin.de. The wad has 37 map markers: E1M1–E4M9 and E5M1 (236 things). 2002ado.txt says 'Game: THE ULTIMATE DOOM', '4 all new challenging episodes', and 'Demos Replaced: ALL - All recorded with Doom v1.9'. It recommends a source port such as Boom because of visplane and savegame limits, and names Doom v1.9 as the minimum, so the family is limit-removing and the complevel is vanilla (3 on Ultimate Doom) by that convention. A 6,581-byte text DEHACKED lump is embedded; a second 80-byte DEHACKED lump is binary, not a patch. A 6,645-byte ZDoom MAPINFO names the maps and points E2M5's secret to E5M1. ZDoom MAPINFO support was removed in DSDA-Doom v0.30.0, so that link is inert. https://dsdarchive.com/wads/2002ado shows demos at complevel 3, including DSDA-Doom v0.30.1 (2 demos) and PRBoom. Tags: megawad = 37 map markers, above 30; challenging = the text's 'challenging episodes' and 'test you're skill'. Not tagged classics: no award or named feature page could be read this session (doomwiki.org returned 403). Not tagged cacowards: the Cacowards began in 2004."
+limitations = [
+  "Needs Deck Validation: Ultimate Doom IWAD selection, complevel, embedded DEHACKED application (including the 80-byte binary DEHACKED lump), load order, gameplay, audio and episode selection.",
+  "E5M1 is a real map in the 2004-dated wad, but the 2002 text does not list it and the ZDoom MAPINFO secret link is inert in DSDA-Doom v0.30.1. Confirm whether the menu still offers E5M1.",
+]
+
+[[packages]]
+id = "free"
+page = "https://www.doomworld.com/idgames/levels/doom/Ports/megawads/2002ado"
+urls = [
+  "https://www.gamers.org/pub/idgames/levels/doom/Ports/megawads/2002ado.zip",
+  "https://mirrors.lug.mtu.edu/idgames/levels/doom/Ports/megawads/2002ado.zip",
+  "https://ftp.fu-berlin.de/pc/games/idgames/levels/doom/Ports/megawads/2002ado.zip",
+]
+size = 4352277
+sha256 = "8a7bcb6f760ddfd9c9c56416ff014fa43bc4ad3fb2b549df14835e981c45e24f"
+kind = "zip"
+idgames_path = "levels/doom/Ports/megawads/2002ado.zip"
+
+[[packages.members]]
+id = "maps"
+path = "2002ado.wad"
+size = 13098973
+sha256 = "da930fbe431441a09c223dd823f412110aa44cf9e378fa2ccecd314631775216"
+keep = false
+
+[[packages.members]]
+id = "credits"
+path = "2002ado.txt"
+size = 7903
+sha256 = "d1f17d2c914dd1572cf7cb6223b05e2e9ece6ba9624bad725994e82730ad50e5"
+keep = true
+
+[[components]]
+id = "main"
+label = "2002: A Doom Odyssey"
+description = "All four episodes in one campaign, with the set's own soundtrack."
+optional = false
+default = true
+position = 1
+
+[[components.members]]
+package = "free"
+member = "maps"
+role = "maps"

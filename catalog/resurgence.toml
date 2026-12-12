@@ -1,0 +1,84 @@
+# Confirmed bytes and release metadata: docs/research/reference-120-b.md §2; gathered 2026-12-12.
+schema_version = 1
+id = "resurgence"
+title = "Resurgence"
+authors = ["Josh Sealy", "Darkwave0000"]
+release = "Final fix, 2015-02-03 (first release 2014-09-22)"
+# First public release (spec 090): Resurge.txt 'Release date: 22-09-2014' with the final fix 'updated on 3-02-2015'. The inspected ZIP members are timestamped 2015-02-02.
+original_release = { year = 2014, month = 9, day = 22 }
+page = "https://www.doomworld.com/idgames/levels/doom2/Ports/megawads/resurge"
+description = "A 32-map DOOM II campaign that runs from short, sharp fights to long grinds, with a few slaughter set-pieces along the way. The maps carry their own soundtrack, and the difficulty stays high even when a map is brief."
+permission = "Authors may not use the contents of this file as a base for modification or reuse. Permissions were obtained from the original authors of any resources modified or included. Redistribution is permitted provided Resurge.txt travels with the file, unmodified and intact. DDL downloads the unmodified archive and keeps the bundled credits file."
+tags = ["cacowards", "challenging", "classics", "megawad"]
+
+[base_game]
+game = "doom2"
+variants = []
+
+[compatibility]
+family = "boom"
+complevel = "boom"
+
+[compatibility.engine]
+range = "=0.30.1"
+status = "inspected"
+
+[compatibility.runtime]
+# Single continuous DOOM II mapset (MAP01–MAP32). The menu selects the map, so no warp is prescribed.
+
+[verification]
+status = "inspected"
+tester = "DDL desk research"
+date = "2026-12-12"
+engine_version = "0.30.1"
+inspected = [
+  "docs/research/reference-120-b.md §2",
+  "Archive, member, WAD lump, MAPINFO and embedded DEHACKED inspection; Resurge.txt",
+  "https://dsdarchive.com/wads/resurge demos, read 2026-12-12",
+  "docs/research/cacowards.md 2014 Top Ten, page 3",
+]
+notes = "Confirmed archive and member identities on three allowlisted mirrors. Resurge.wad has MAP01–MAP32, an 8,972-byte embedded DEHACKED lump, Boom SWITCHES and ANIMATED lumps, and a 6,684-byte ZDoom MAPINFO (inert under DSDA-Doom v0.30.1; support was removed in v0.30.0). Resurge.txt says 'Advanced engine needed: Boom Compatible Ports' and 'designed to be BOOM Compatible', and warns that original Boom and MBF crash on several maps while GlBoom or PrBoom-plus is recommended. No COMPLVL lump. Complevel boom (9) follows that statement. https://dsdarchive.com/wads/resurge shows demos at complevel 9, including DSDA-Doom v0.30.1 (3) and PRBoom. The text says the wad 'is meant to be hard and challenging' and 'tough as nails', and that jump-strafing (run plus sidestep) is required in several places. Tags: cacowards = 2014 Top Ten, https://www.doomworld.com/cacowards/2014/, role winner, read from docs/research/cacowards.md (Wayback of /21years/best3.php, captured for that research on 2026-10-19; a fresh Wayback fetch timed out this session); classics = first released 2014-09-22, over five years old, with that Cacoward; megawad = 32 maps; challenging = the author's 'hard and challenging' and 'tough as nails'."
+limitations = [
+  "Needs Deck Validation: Doom II IWAD selection, complevel, embedded DEHACKED application, load order, gameplay, audio and map selection.",
+  "The author warns that original Boom and MBF crash on several maps. The recipe targets DSDA-Doom, which the DSDA archive has demoed at complevel 9, not the 1998 Boom executable.",
+]
+
+[[packages]]
+id = "free"
+page = "https://www.doomworld.com/idgames/levels/doom2/Ports/megawads/resurge"
+urls = [
+  "https://www.gamers.org/pub/idgames/levels/doom2/Ports/megawads/resurge.zip",
+  "https://mirrors.lug.mtu.edu/idgames/levels/doom2/Ports/megawads/resurge.zip",
+  "https://ftp.fu-berlin.de/pc/games/idgames/levels/doom2/Ports/megawads/resurge.zip",
+]
+size = 13860290
+sha256 = "4d3e4bfed4a1b6c21a764379fbc394fd660cab602e276102f2feaceb35259aaa"
+kind = "zip"
+idgames_path = "levels/doom2/Ports/megawads/resurge.zip"
+
+[[packages.members]]
+id = "maps"
+path = "Resurge.wad"
+size = 41402553
+sha256 = "b27bf385627303bceebce519eb8063956a4f7278e4f296e09b4d3420150f7b5d"
+keep = false
+
+[[packages.members]]
+id = "credits"
+path = "Resurge.txt"
+size = 27709
+sha256 = "430924f8731235c349078dd467a48f9cbe96daf6e6aba232a2ae9a207276ce5d"
+keep = true
+
+[[components]]
+id = "main"
+label = "Resurgence"
+description = "All 32 maps in one campaign, with the set's own soundtrack."
+optional = false
+default = true
+position = 1
+
+[[components.members]]
+package = "free"
+member = "maps"
+role = "maps"

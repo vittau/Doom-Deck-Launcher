@@ -1,0 +1,91 @@
+# Confirmed bytes and release metadata: docs/research/reference-120-b.md §7; gathered 2026-12-12.
+schema_version = 1
+id = "sepia"
+title = "Sepia"
+authors = ["Petyan", "Master Medi", "Meowgi", "brendondle", "Ravendesk"]
+release = "2023-03-23 (archive members timestamped 2023-09-21 and 2023-09-22)"
+# First public release (spec 090): sepia.txt 'Release date: 23.03.23'. Month 23 is impossible, so this is day.month.year, 23 March 2023. The inspected ZIP members are timestamped 21–22 September 2023.
+original_release = { year = 2023, month = 3, day = 23 }
+page = "https://www.doomworld.com/idgames/levels/doom2/Ports/megawads/sepia"
+description = "Thirty-four DOOM II maps painted only in shades of brown, from muddy trenches to bare abstract rooms. The fights run from ordinary skirmishes to slaughter and platforming, with the set's own music and graphics."
+permission = "Authors may use the contents of this file as a base for modification or reuse. Permissions were obtained from the original authors of any resources modified or included. Redistribution is permitted provided sepia.txt travels with the file, unmodified and intact. DDL downloads the unmodified archive and keeps the bundled credits."
+tags = ["cacowards", "gimmick", "megawad"]
+
+[base_game]
+game = "doom2"
+variants = []
+
+[compatibility]
+family = "mbf21"
+complevel = "mbf21"
+
+[compatibility.engine]
+range = "=0.30.1"
+status = "inspected"
+
+[compatibility.runtime]
+# MAP01–MAP34 with UMAPINFO episodes. The menu selects the map, so no warp is prescribed.
+
+[verification]
+status = "inspected"
+tester = "DDL desk research"
+date = "2026-12-12"
+engine_version = "0.30.1"
+inspected = [
+  "docs/research/reference-120-b.md §7",
+  "Archive, member, WAD lump, COMPLVL, UMAPINFO and embedded DEHACKED inspection; sepia.txt and sepia_extended_credits.txt",
+  "https://dsdarchive.com/wads/sepia demos, read 2026-12-12",
+  "docs/research/cacowards.md 2023 Top Twelve, page 3",
+]
+notes = "Confirmed archive and member identities on three allowlisted mirrors. sepia.wad has MAP01–MAP34 (34 markers), a COMPLVL lump whose exact bytes are 'mbf21', a 4,037-byte UMAPINFO with episode titles, a 3,478-byte embedded DEHACKED lump (WhackEd4, Doom version 21), and a 14-byte MUSINFO lump for MAP13. sepia.txt says 'Advanced engine needed: MBF21, UMAPINFO', 'Game: DOOM2', 'Map #: MAP01-MAP34', and '34 brown colored maps'. It was tested with DSDA-Doom 0.24.3 and 0.25.6 and 'May Not Run With: DSDA-Doom versions prior to 0.24.x'. Complevel mbf21 (21) is the COMPLVL lump and the author's statement, which agree. https://dsdarchive.com/wads/sepia shows DSDA-Doom demos at complevel 21, including v0.29.4 and v0.27.5; no v0.30.1 row was on the page read this session. Tags: cacowards = 2023 Top Twelve, https://www.doomworld.com/cacowards/2023/, role winner, from docs/research/cacowards.md (Wayback of /cacowards/2023/best3/, 2023-12-10; a fresh fetch timed out); megawad = 34 maps; gimmick = the whole set is '34 brown colored maps that range from lighter shade of brown to darker shade of brown'. Not tagged classics: March 2023 is under five years. Not tagged community-projects: Petyan is the author, with four guest mappers, and the text does not call it a community project. Not tagged challenging: slaughter is one ingredient, not a statement that the set is aimed at experienced players."
+limitations = [
+  "Needs Deck Validation: Doom II IWAD selection, complevel 21, UMAPINFO episodes and intermission text, embedded DEHACKED application, the MUSINFO music change, load order, gameplay, audio and map selection.",
+  "The author says DSDA-Doom builds before 0.24.x will not run this set. The pinned engine is 0.30.1, which is newer than the 0.24.3 and 0.25.6 builds named in the text.",
+]
+
+[[packages]]
+id = "free"
+page = "https://www.doomworld.com/idgames/levels/doom2/Ports/megawads/sepia"
+urls = [
+  "https://www.gamers.org/pub/idgames/levels/doom2/Ports/megawads/sepia.zip",
+  "https://mirrors.lug.mtu.edu/idgames/levels/doom2/Ports/megawads/sepia.zip",
+  "https://ftp.fu-berlin.de/pc/games/idgames/levels/doom2/Ports/megawads/sepia.zip",
+]
+size = 17843395
+sha256 = "07c4d7b722104d70f40286d66c34a08c870f60848d02fcbe0bc85965206abb5d"
+kind = "zip"
+idgames_path = "levels/doom2/Ports/megawads/sepia.zip"
+
+[[packages.members]]
+id = "maps"
+path = "sepia.wad"
+size = 45831728
+sha256 = "a0ec30147fcb722ff8f26b9da35c1f3de869b05a719fcbfe4fea151cba3576de"
+keep = false
+
+[[packages.members]]
+id = "credits"
+path = "sepia.txt"
+size = 3084
+sha256 = "ef829989cbe7f38bf6b56499ea8a22e9a69455765ceeb013a1bbda4682f8c2e2"
+keep = true
+
+[[packages.members]]
+id = "guide"
+path = "sepia_extended_credits.txt"
+size = 30624
+sha256 = "5474eb0a99a5b4609c0b4709d888fd7cd7efba98a46cd6ed26b2af143b059b77"
+keep = true
+
+[[components]]
+id = "main"
+label = "Sepia"
+description = "All 34 maps in one brown campaign, with the set's own soundtrack."
+optional = false
+default = true
+position = 1
+
+[[components.members]]
+package = "free"
+member = "maps"
+role = "maps"

@@ -1,0 +1,84 @@
+# Confirmed bytes and release metadata: docs/research/reference-120-b.md §3; gathered 2026-12-12.
+schema_version = 1
+id = "swift-death"
+title = "Swift Death"
+authors = ["franckFRAG", "JCD", "Memfis"]
+release = "2015-11-11"
+# First public release (spec 090): swideath.txt 'Release date: 11/11/2015 (M/D/Y)'. ZIP member timestamps are the same day.
+original_release = { year = 2015, month = 11, day = 11 }
+page = "https://www.doomworld.com/idgames/levels/doom2/Ports/megawads/swideath"
+description = "Thirty-two compact DOOM II maps made for fast, punishing play, most of them small and crowded, with a new soundtrack. The layouts are also built so two players can duel."
+permission = "Authors may not use the contents of this file as a base for modification or reuse. Permissions were obtained from the original authors of any resources modified or included. Redistribution is permitted provided swideath.txt travels with the file, unmodified and intact. DDL downloads the unmodified archive and keeps the bundled credits file."
+tags = ["cacowards", "challenging", "classics", "megawad"]
+
+[base_game]
+game = "doom2"
+variants = []
+
+[compatibility]
+family = "boom"
+complevel = "boom"
+
+[compatibility.engine]
+range = "=0.30.1"
+status = "inspected"
+
+[compatibility.runtime]
+# Single continuous DOOM II mapset (MAP01–MAP32). The menu selects the map, so no warp is prescribed.
+
+[verification]
+status = "inspected"
+tester = "DDL desk research"
+date = "2026-12-12"
+engine_version = "0.30.1"
+inspected = [
+  "docs/research/reference-120-b.md §3",
+  "Archive, member, WAD lump, MAPINFO, GAMEINFO and embedded DEHACKED inspection; swideath.txt",
+  "https://dsdarchive.com/wads/swideath demos, read 2026-12-12",
+  "docs/research/cacowards.md 2015 Top Ten, page 2",
+]
+notes = "Confirmed archive and member identities on three allowlisted mirrors. swideath.wad has MAP01–MAP32, a 2,754-byte embedded DEHACKED lump of map names and story text, an 85-byte ZDoom GAMEINFO lump, and a 3,612-byte ZDoom MAPINFO. Both metadata lumps are inert under DSDA-Doom v0.30.1. swideath.txt says 'Advanced engine needed: Boom/PrBoom', 'Game: Doom II Hell on Earth', and 'Swift Death is an extremely hard megawad, calibrated for speedrunners', and recommends novices play on easy. No COMPLVL lump. Complevel boom (9) follows the author's Boom/PrBoom line. https://dsdarchive.com/wads/swideath shows demos at complevel 9, including DSDA-Doom v0.28.2 and PRBoom; no v0.30.1 row was in the page read this session. Tags: cacowards = 2015 Top Ten, https://www.doomworld.com/cacowards/2015/, role winner, from docs/research/cacowards.md (Wayback of /22years/best2.php; a fresh fetch timed out); classics = released 2015-11-11, over five years old, with that Cacoward; megawad = 32 maps; challenging = 'extremely hard' and 'calibrated for speedrunners'."
+limitations = [
+  "Needs Deck Validation: Doom II IWAD selection, complevel, embedded DEHACKED application, load order, gameplay, audio and map selection.",
+  "Map names and story text live in the embedded DEHACKED lump. The ZDoom MAPINFO and GAMEINFO lumps are not read by DSDA-Doom v0.30.1.",
+]
+
+[[packages]]
+id = "free"
+page = "https://www.doomworld.com/idgames/levels/doom2/Ports/megawads/swideath"
+urls = [
+  "https://www.gamers.org/pub/idgames/levels/doom2/Ports/megawads/swideath.zip",
+  "https://mirrors.lug.mtu.edu/idgames/levels/doom2/Ports/megawads/swideath.zip",
+  "https://ftp.fu-berlin.de/pc/games/idgames/levels/doom2/Ports/megawads/swideath.zip",
+]
+size = 1586524
+sha256 = "54f52b19891ed0541c3d26bf1148cf747ab38c24ae38bbe65686058f94429125"
+kind = "zip"
+idgames_path = "levels/doom2/Ports/megawads/swideath.zip"
+
+[[packages.members]]
+id = "maps"
+path = "swideath.wad"
+size = 5297832
+sha256 = "2740fab6a6ff2cd7447c6f372fa5d151ca5f187de9c2060aadf375a85b118db9"
+keep = false
+
+[[packages.members]]
+id = "credits"
+path = "swideath.txt"
+size = 3820
+sha256 = "06b4c4ebe2e8010090565219e4b250cc6851cca9b6282ab0a1e367c11c8511c5"
+keep = true
+
+[[components]]
+id = "main"
+label = "Swift Death"
+description = "All 32 maps in one campaign, with the set's own soundtrack."
+optional = false
+default = true
+position = 1
+
+[[components.members]]
+package = "free"
+member = "maps"
+role = "maps"
