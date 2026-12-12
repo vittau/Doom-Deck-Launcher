@@ -11,6 +11,10 @@ description = "A 32-map DOOM II campaign of large maps with a custom soundtrack,
 permission = "Authors may not use the contents as a base for modification or reuse. Redistribution is permitted provided epic2.txt travels with the file, unmodified and intact. The release states that permission was obtained from the original authors of any modified or included content. DDL downloads the unmodified archive and keeps the bundled credits file."
 tags = ["cacowards", "megawad", "classics"]
 
+[[screenshots]]
+asset = "epic-2/01.jpg"
+credit = "Alexander \"Eternal\" S."
+
 [base_game]
 game = "doom2"
 variants = []
