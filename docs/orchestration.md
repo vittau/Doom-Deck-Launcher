@@ -30,6 +30,12 @@ Read this before taking over as orchestrator. Workers only need `AGENTS.md` and 
 
 ## Worker routing
 
+**Current (owner, 2026-12-12): no OpenCode workers — route them to Grok 4.7 high**
+(`worker-start --agent grok --model grok-4.7 --effort high`). On its first start in a worktree,
+Grok Build asks whether to trust the main repository path; answer `y` in that terminal (it is
+this project's own repository) and Orca then types the brief. This overrides the OpenCode rows
+and the "Launching opencode" section below.
+
 Follow the owner's current agent-spawning instructions. Through 2026-11-01 inclusive, use
 GPT-6.1 Sol medium for medium-complexity work normally assigned to DeepSeek Flash high only
 when Codex short-window usage is below 50%; otherwise use the normal routing below. Existing
