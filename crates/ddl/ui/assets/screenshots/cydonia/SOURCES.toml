@@ -1,0 +1,15 @@
+# Bundled screenshot sources and credit (spec 103, D-024).
+# Screenshots are the mapset authors' material: each file records its source URL,
+# source page, credit, original size, retrieval date and any permission text found.
+# A screenshot is removed on the author's request (D-024). Never edit the images
+# by hand; regenerate them from the recorded source at card size (scripts/lean-image.sh).
+schema_version = 1
+
+[[screenshot]]
+file = "01.jpg"
+source_url = "https://blog.leebigh.cz/wp-content/uploads/2022/10/Cydonia-01A.png"
+source_page = "https://blog.leebigh.cz/?p=6396"
+credit = "Scotty and AD_79"
+original_size = "1920x1080"
+retrieved = "2026-12-12"
+permission = "In-game view of MAP 01 Quetzalcoatl published on the review page above (the page labels the shot 'MAP 01 – Quetzalcoatl (Autor: AD_79, music – Lippeth)'). No separate image licence text was found on that page. Bundled as a representative in-game view under decision D-024, credited to the mapset authors, and removed on their request."
