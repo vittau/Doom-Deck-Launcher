@@ -11,6 +11,13 @@ description = "Thirty-four DOOM II maps painted only in shades of brown, from mu
 permission = "Authors may use the contents of this file as a base for modification or reuse. Permissions were obtained from the original authors of any resources modified or included. Redistribution is permitted provided sepia.txt travels with the file, unmodified and intact. DDL downloads the unmodified archive and keeps the bundled credits."
 tags = ["cacowards", "gimmick", "megawad"]
 
+
+# Bundled screenshot (spec 023, D-024): the image lives under
+# crates/ddl/ui/assets/screenshots/sepia/ with provenance in SOURCES.toml.
+[[screenshots]]
+asset = "sepia/01.jpg"
+credit = "Petyan, Master Medi, Meowgi, brendondle, Ravendesk"
+
 [base_game]
 game = "doom2"
 variants = []

@@ -14,6 +14,13 @@ tags = ["cacowards", "megawad", "community-projects", "challenging"]
 [progress]
 exclude_maps = ["MAP30", "MAP41"]
 
+
+# Bundled screenshot (spec 023, D-024): the image lives under
+# crates/ddl/ui/assets/screenshots/hardfest-2/ with provenance in SOURCES.toml.
+[[screenshots]]
+asset = "hardfest-2/01.jpg"
+credit = "finnks13"
+
 [base_game]
 game = "doom2"
 variants = []

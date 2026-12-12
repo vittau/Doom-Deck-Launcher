@@ -12,6 +12,13 @@ description = "Eight orange DOOM II maps of chaotic, difficult fights. The first
 permission = "The release is licensed CC BY-NC-SA 4.0. Copying and redistribution are allowed with credit; commercial use is not, and adaptations stay under the same licence. DDL downloads the unmodified archive and keeps firefly.txt and firefly_credits.txt."
 tags = ["episode", "cacowards", "challenging"]
 
+
+# Bundled screenshot (spec 023, D-024): the image lives under
+# crates/ddl/ui/assets/screenshots/firefly/ with provenance in SOURCES.toml.
+[[screenshots]]
+asset = "firefly/01.jpg"
+credit = "eater29"
+
 [base_game]
 game = "doom2"
 variants = []
