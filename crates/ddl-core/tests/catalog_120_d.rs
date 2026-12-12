@@ -1,6 +1,7 @@
 //! Spec 120 worker D: offline identity tests for the curated 180 Minutes Pour
-//! Vivre, Hardfest 2, Community Chest 4, Reverie, Stardate 20X7 and Doom 404
-//! recipes. Deus Vult II was dropped (MAPINFO-only progression) and is absent.
+//! Vivre, Hardfest 2, Community Chest 4, Reverie, Stardate 20X7, Doom 404 and
+//! Interception recipes. Deus Vult II was dropped (ZDoom MAPINFO is not applied
+//! on a Doom II IWAD) and Interception is the assigned alternate.
 //!
 //! Every expected byte count and SHA-256 here came from the archives inspected
 //! in `docs/research/reference-120-d.md`. The tests only read the embedded
@@ -11,11 +12,12 @@ use ddl_core::catalog::{
     VerificationStatus,
 };
 
-const ASSIGNED: [&str; 6] = [
+const ASSIGNED: [&str; 7] = [
     "180-minutes-pour-vivre",
     "community-chest-4",
     "doom-404",
     "hardfest-2",
+    "interception",
     "reverie",
     "stardate-20x7",
 ];
@@ -237,6 +239,33 @@ fn assigned_packages_and_members_keep_their_inspected_bytes() {
             ],
         },
         Expected {
+            id: "interception",
+            package_size: 3_900_355,
+            package_sha256: "07b6a762bec739378fb56b12283e5e3f00d1e14d9aa4d6da1beddc603cb8a35d",
+            idgames_path: "levels/doom2/megawads/intercep.zip",
+            urls: [
+                "https://www.gamers.org/pub/idgames/levels/doom2/megawads/intercep.zip",
+                "https://mirrors.lug.mtu.edu/idgames/levels/doom2/megawads/intercep.zip",
+                "https://ftp.fu-berlin.de/pc/games/idgames/levels/doom2/megawads/intercep.zip",
+            ],
+            members: &[
+                (
+                    "maps",
+                    "intercep.wad",
+                    13_246_604,
+                    "72f4f8b9121efa32b149b4ce9de50856979de4010587b3daa740910dd72160b4",
+                    false,
+                ),
+                (
+                    "credits",
+                    "intercep.txt",
+                    29_508,
+                    "b2323173a47e03f26908f8872b9b735ede797b6c7a3fa85b6e7086afc479dc0b",
+                    true,
+                ),
+            ],
+        },
+        Expected {
             id: "doom-404",
             package_size: 1_097_423,
             package_sha256: "a06be54cb8c0885e85f793f3c91a63a37f842369414e3c2898b3ae8935e82ba6",
@@ -339,6 +368,12 @@ fn assigned_recipes_name_doom2_and_the_author_complevel() {
             9,
         ),
         ("reverie", PortFamily::Vanilla, ComplevelAlias::Vanilla, 2),
+        (
+            "interception",
+            PortFamily::Vanilla,
+            ComplevelAlias::Vanilla,
+            2,
+        ),
         ("stardate-20x7", PortFamily::Boom, ComplevelAlias::Boom, 9),
         ("doom-404", PortFamily::Vanilla, ComplevelAlias::Vanilla, 2),
     ];
@@ -427,7 +462,7 @@ fn assigned_recipes_load_the_wad_and_not_an_external_patch() {
 #[test]
 fn assigned_recipes_keep_their_reviewed_tags() {
     let catalog = Catalog::embedded();
-    let cases: [(&str, &[&str], &str); 6] = [
+    let cases: [(&str, &[&str], &str); 7] = [
         (
             "180-minutes-pour-vivre",
             &[
@@ -463,6 +498,11 @@ fn assigned_recipes_keep_their_reviewed_tags() {
             "doom-404",
             &["cacowards", "classics", "gimmick", "megawad"],
             "cacowards/2018",
+        ),
+        (
+            "interception",
+            &["cacowards", "classics", "community-projects", "megawad"],
+            "cacowards/2013",
         ),
     ];
 

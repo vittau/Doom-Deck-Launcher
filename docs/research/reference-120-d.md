@@ -45,8 +45,40 @@ re-read live in this session.
 
 ## Dropped: Deus Vult II (`deus-vult-ii`)
 
-**Dropped.** The campaign order is ZDoom MAPINFO-only, which DSDA-Doom does not apply (removed in
-v0.30.0). Asked the coordinator for an alternate (`msg_80fad32d07fc`). No recipe was written.
+**Dropped.** The campaign order is a ZDoom `MAPINFO` lump. DSDA-Doom v0.30.1 does not apply that
+lump for a Doom II IWAD. The coordinator accepted the drop and assigned `interception`
+(`msg_5b73e09140fd`). No Deus Vult II recipe was written.
+
+### Why the MAPINFO next chain is not applied (pinned v0.30.1)
+
+Read from tag `v0.30.1` on 2026-12-12. The tree
+[`prboom2/src/dsda/mapinfo/`](https://github.com/dsda-org/dsda-doom/tree/v0.30.1/prboom2/src/dsda/mapinfo)
+contains only `legacy.c`, `u.c` (UMAPINFO) and `hexen.c`. There is no ZDoom MAPINFO reader.
+
+[`dsda_LoadMapInfo`](https://github.com/dsda-org/dsda-doom/blob/v0.30.1/prboom2/src/dsda/mapinfo.c#L454-L459)
+calls three loaders, in order: `dsda_HexenLoadMapInfo`, `dsda_ULoadMapInfo`, `dsda_LegacyLoadMapInfo`.
+
+[`dsda_HexenLoadMapInfo`](https://github.com/dsda-org/dsda-doom/blob/v0.30.1/prboom2/src/dsda/mapinfo/hexen.c#L391-L420)
+returns immediately when `hexen` is false, before `SC_OpenLump("MAPINFO")`. `hexen` is initialized
+false ([`global.c:154`](https://github.com/dsda-org/dsda-doom/blob/v0.30.1/prboom2/src/dsda/global.c#L154))
+and set only by `-hexen` or a detected `hexen.wad`
+([`global.c:669-680`](https://github.com/dsda-org/dsda-doom/blob/v0.30.1/prboom2/src/dsda/global.c#L669-L680),
+[`AddIWAD`](https://github.com/dsda-org/dsda-doom/blob/v0.30.1/prboom2/src/d_main.c#L1105-L1108)).
+A Doom II IWAD takes the `gamemission = doom2` path
+([`d_main.c:1137-1138`](https://github.com/dsda-org/dsda-doom/blob/v0.30.1/prboom2/src/d_main.c#L1137-L1138))
+and does not set that flag. The Hexen parser that would run for Hexen expects `MAP` plus a number
+([`hexen.c:420-429`](https://github.com/dsda-org/dsda-doom/blob/v0.30.1/prboom2/src/dsda/mapinfo/hexen.c#L420-L429)),
+not a ZDoom `map MAP03 "…" { next = "MAP12" }` block.
+
+[`dsda_ULoadMapInfo`](https://github.com/dsda-org/dsda-doom/blob/v0.30.1/prboom2/src/dsda/mapinfo/u.c#L537-L547)
+opens lumps named `UMAPINFO` only. This wad has none.
+
+[`dsda_NextMap`](https://github.com/dsda-org/dsda-doom/blob/v0.30.1/prboom2/src/dsda/mapinfo.c#L74-L81)
+asks Hexen, then UMAPINFO, then the hardcoded Doom II table.
+[`dsda_HexenNextMap`](https://github.com/dsda-org/dsda-doom/blob/v0.30.1/prboom2/src/dsda/mapinfo/hexen.c#L176-L178)
+returns false when `hexen` is false. With no UMAPINFO entry, MAP03's exit follows
+`dsda_LegacyNextMap`, not the lump's `next = MAP12`. **Confirmed** as source reading. The drop
+stands.
 
 - Archive `levels/doom2/Ports/d-f/dvii-1i.zip`, 79,416,381 bytes, SHA-256
   `616863b4b9fac45cfa0992a1192ec4e17abab6c121c79de96825099738407209`. **Confirmed.**
@@ -242,6 +274,39 @@ Full SHA-256 values are pinned in `crates/ddl-core/tests/catalog_120_d.rs` and i
   v2.5.1.5cl2. **Confirmed.**
 - Tags: 2018 runner-up (`cacowards/2018/best3/`); megawad; classics; gimmick from the 404-line
   rule. Not challenging. **Proposed.**
+
+## 7. Interception (alternate for Deus Vult II)
+
+Assigned by the coordinator after the drop (`msg_5b73e09140fd`).
+
+- `intercep.txt`: Title *Interception*, Author *The Interceptors*, Release date *1/16/2013*
+  (16 January 2013), *vanilla-compatible megawad for DOOM II*, Game *Doom 2*, 32 maps. The story
+  is a distress call from an archaeology site, then military bases, an underground necropolis and
+  Hell. Licence CC BY-NC 4.0. **Confirmed.**
+- The same file's changelog leads with Version 1.7, which *Added a COMPLVL lump to specify vanilla
+  compatibility.* No separate date is given for 1.7, so `original_release` stays 2013-01-16 and the
+  `release` label names Version 1.7 without inventing a day. **Confirmed.**
+- Archive 3,900,355 bytes, SHA-256
+  `07b6a762bec739378fb56b12283e5e3f00d1e14d9aa4d6da1beddc603cb8a35d`. `intercep.wad` 13,246,604 /
+  `72f4f8b9121efa32b149b4ce9de50856979de4010587b3daa740910dd72160b4`. `intercep.txt` 29,508 /
+  `b2323173a47e03f26908f8872b9b735ede797b6c7a3fa85b6e7086afc479dc0b`. Byte-identical on
+  gamers.org, MTU, Berlin and Lethe. **Confirmed.**
+- COMPLVL is exactly `vanilla` (7 bytes, SHA-256
+  `5296c024e03e439ba3d72c8e432d4f890b3cd0d2c36d67d428aa1e401e675b69`). No UMAPINFO. 32 real
+  MAP01–MAP32 maps. ZDoom MAPINFO follows MAP01–MAP30, with MAP15's secret exit to MAP31 and
+  MAP31/MAP32 returning to MAP16. That is the built-in Doom II order, so the inert lump does not
+  strand the campaign. **Confirmed.**
+- Embedded DEHACKED equals `intercep.deh` (6,615 B, SHA-256
+  `be62b53f0d17fa85f29e6f10bd4f4f668797a8b65df5666606be958c8d1acd19`). The external file is not
+  loaded. **Confirmed.**
+- DSDA: <https://dsdarchive.com/wads/intercep> includes DSDA-Doom v0.21.3cl2 and PRBoom
+  v2.5.1.3cl2. A few rows use other complevels; the recipe follows the COMPLVL lump.
+  **Confirmed** (page read 2026-12-12).
+- Tags: 2013 runner-up. The recipe cites `https://www.doomworld.com/cacowards/2013/`; the
+  inventory's captured page is `https://www.doomworld.com/20years/best1.php`. Megawad, classics,
+  community project. Not challenging. **Proposed.**
+- Version 1.7 says visplane crashes were fixed, except rare arch-vile jumps on MAP16 and MAP19.
+  **Needs Deck Validation.**
 
 ## Screenshots
 
