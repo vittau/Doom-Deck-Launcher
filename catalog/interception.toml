@@ -11,6 +11,16 @@ description = "A 32-map DOOM II set about a distress call from an archaeology si
 permission = "Creative Commons Attribution-NonCommercial 4.0. Copying, redistribution and adaptation are allowed with credit and a link to the licence; commercial use is not. DDL downloads the unmodified archive and keeps the bundled credits file."
 tags = ["cacowards", "megawad", "classics", "community-projects"]
 
+[[screenshots]]
+asset = "interception/01.jpg"
+credit = "The Interceptors"
+[[screenshots]]
+asset = "interception/02.jpg"
+credit = "The Interceptors"
+[[screenshots]]
+asset = "interception/03.jpg"
+credit = "The Interceptors"
+
 [base_game]
 game = "doom2"
 variants = []
