@@ -11,6 +11,19 @@ description = "John Romero's single-map remake of Phobos Mission Control. The co
 permission = "Authors may not use the contents as a base for modification or reuse. Redistribution is permitted provided e1m4b.txt travels with the file, unmodified and intact. DDL downloads the unmodified archive and keeps the bundled credits file."
 tags = ["episode"]
 
+# Bundled screenshot(s) (spec 121, D-024): the images live under
+# crates/ddl/ui/assets/screenshots/phobos-mission-control/ with source, credit and permission
+# text in SOURCES.toml beside them; the build embeds them for card, detail and band.
+[[screenshots]]
+asset = "phobos-mission-control/01.jpg"
+credit = "John Romero"
+[[screenshots]]
+asset = "phobos-mission-control/02.jpg"
+credit = "John Romero"
+[[screenshots]]
+asset = "phobos-mission-control/03.jpg"
+credit = "John Romero"
+
 [base_game]
 game = "doom"
 # E1M4 runs on registered Doom and Ultimate Doom. The readme also names Doom1.wad; shareware stays unplayable in the IWAD table, not in this recipe.
