@@ -1,0 +1,80 @@
+# Confirmed bytes and release metadata: docs/research/reference-120-c.md §2; gathered 2026-12-12.
+schema_version = 1
+id = "1x1"
+title = "1x1"
+authors = ["brendondle", "raddicted", "SoulRunner", "msx2plus", "besus", "Ravendesk", "Rayziik", "MasterMedi", "Maribo", "RedBoule", "lunchlunch", "Meowgi", "akolai", "Phoenyx", "Spendoragon", "Knifeworld", "Nefelibeta", "Petyan", "dashiefrickintyan", "Kinetic", "El Inferno", "Xulgonoth", "Lovey01"]
+release = "final, 2023-09-24 (RC1 2023-08-12)"
+# First public release of this archive's final version: 1x1.txt "9/24/2023 (final)". Earlier RC dates are in the same file; the field uses the final public date the text names.
+original_release = { year = 2023, month = 9, day = 24 }
+page = "https://www.doomworld.com/idgames/levels/doom2/Ports/megawads/1x1"
+description = "A community set where each map is built from a single texture and a single flat. Twenty-four maps, plus a short thanks-for-playing finale, run from a hard opening to the extremely difficult end of the set. Pistol starts are the intended way through."
+permission = "Creative Commons Attribution-NonCommercial 4.0 International. Copying and redistribution are allowed in any medium, with appropriate credit, a link to the license, and an indication if changes were made. Commercial use is not allowed. See http://creativecommons.org/licenses/by-nc/4.0/ and the kept 1x1.txt. DDL downloads the unmodified archive and keeps the bundled text."
+tags = ["cacowards", "community-projects", "gimmick", "challenging"]
+
+[base_game]
+game = "doom2"
+variants = []
+
+[compatibility]
+family = "mbf21"
+complevel = "mbf21"
+
+[compatibility.engine]
+range = "=0.30.1"
+status = "inspected"
+
+[compatibility.runtime]
+# UMAPINFO names the maps and secret exits. The menu selects the map, so no warp is prescribed.
+pistol_start = true
+
+[verification]
+status = "inspected"
+tester = "DDL desk research"
+date = "2026-12-12"
+engine_version = "0.30.1"
+inspected = ["docs/research/reference-120-c.md §2", "Archive, member, COMPLVL and UMAPINFO inspection; 1x1.txt and 1x1_extra_info.txt; DSDA archive page https://dsdarchive.com/wads/1x1"]
+notes = "Confirmed archive and member identities. 1x1.txt says Game: Doom 2 and Advanced engine needed: MBF21 Compatible Port, with DSDA-Doom or PrBoom+UMAPINFO recommended, and May Not Run With anything that is not MBF21 or UMAPINFO compatible. The COMPLVL lump is the five bytes mbf21. Complevel mbf21 follows that lump. The WAD has MAP01–MAP22 and MAP31–MAP33 (25 markers), an embedded DEHACKED lump of 16,470 bytes, and a UMAPINFO lump of 4,852 bytes with level names, intermission text and secret exits, and no episode blocks. The author counts 24 maps (01–21 and 31–33) plus one credits map; UMAPINFO names MAP22 Thanks for Playing and sets its next map to itself. The DSDA page lists 241 demos, nearly all on DSDA-Doom at complevel 21, including DSDA-Doom v0.29.4cl21. Tags: cacowards = 2023 Cacowards runner-up, https://www.doomworld.com/cacowards/2023/ (page not read live this session; archived inventory docs/research/cacowards.md §2023); community-projects = the text calls it a community project and lists the mappers; gimmick = the author writes that the maps only use 1 texture and 1 flat, with the exception of a single switch texture and F_SKY; challenging = the author writes that difficulty ranges from around early Sunlust difficulty to absolutely batshit crazy. Not classics: the final release 2023-09-24 is under five years before this review. Not megawad: 25 map slots."
+limitations = ["Needs Deck Validation: Doom II IWAD selection, complevel 21, UMAPINFO names and secret exits, embedded DEHACKED, load order, gameplay and audio.", "Pistol starts are intended but not required; the profile suggestion is on.", "MAP22 is the credits map and its UMAPINFO next target is itself. Confirm whether it should count as a finished map."]
+
+[[packages]]
+id = "free"
+page = "https://www.doomworld.com/idgames/levels/doom2/Ports/megawads/1x1"
+urls = ["https://www.gamers.org/pub/idgames/levels/doom2/Ports/megawads/1x1.zip", "https://mirrors.lug.mtu.edu/idgames/levels/doom2/Ports/megawads/1x1.zip", "https://ftp.fu-berlin.de/pc/games/idgames/levels/doom2/Ports/megawads/1x1.zip"]
+size = 45414309
+sha256 = "2c26583c8de1d0e699dbc2764f381456c2abd0d74a1bc138ad67c38d3616ff0f"
+kind = "zip"
+idgames_path = "levels/doom2/Ports/megawads/1x1.zip"
+
+[[packages.members]]
+id = "maps"
+path = "1x1.wad"
+size = 108047266
+sha256 = "7b8c4b72f9815971ed35a7a6c6c9f7784a718d2e654b59d7c8639f1a329a1305"
+keep = false
+
+[[packages.members]]
+id = "credits"
+path = "1x1.txt"
+size = 4069
+sha256 = "6dbf001576a63e4fa4bcdc727b6425ff7e4f0b5efe7a5d6a504ea7bca43d0530"
+keep = true
+
+[[packages.members]]
+id = "guide"
+path = "1x1_extra_info.txt"
+size = 42635
+sha256 = "13f4a9228c60bb7a381b7a9abbd261c311df8b732ecc9ff0ea0a0e92303f2505"
+keep = true
+
+[[components]]
+id = "main"
+label = "1x1"
+description = "All 24 maps and the thanks-for-playing finale, each built from one texture and one flat."
+optional = false
+default = true
+position = 1
+
+[[components.members]]
+package = "free"
+member = "maps"
+role = "maps"
