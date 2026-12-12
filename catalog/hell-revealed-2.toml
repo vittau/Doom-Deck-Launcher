@@ -26,6 +26,13 @@ description = "A 32-map sequel to Hell Revealed: a long, deliberately hard DOOM 
 permission = "Authors may not use the contents as a base for modification or reuse. Permissions have been obtained from the original authors for any of their resources included here. Redistribution is permitted provided hr2final.txt travels with the file, unmodified and intact. DDL downloads the unmodified archive and keeps the bundled text."
 tags = ["cacowards", "megawad", "classics", "challenging", "community-projects"]
 
+
+# Bundled screenshot (spec 023, D-024): the image lives under
+# crates/ddl/ui/assets/screenshots/hell-revealed-2/ with provenance in SOURCES.toml.
+[[screenshots]]
+asset = "hell-revealed-2/01.jpg"
+credit = "Hell Revealed II team"
+
 [base_game]
 game = "doom2"
 variants = []

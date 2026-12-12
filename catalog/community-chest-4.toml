@@ -11,6 +11,13 @@ description = "Thirty-two DOOM II maps by twenty authors, gathered over four yea
 permission = "Authors may not use the contents as a base for modification or reuse without permission. Redistribution is permitted provided cchest4.txt travels with the file, unmodified and intact. DDL downloads the unmodified archive and keeps the bundled credits and changelog."
 tags = ["cacowards", "megawad", "classics", "community-projects"]
 
+
+# Bundled screenshot (spec 023, D-024): the image lives under
+# crates/ddl/ui/assets/screenshots/community-chest-4/ with provenance in SOURCES.toml.
+[[screenshots]]
+asset = "community-chest-4/01.jpg"
+credit = "The Green Herring"
+
 [base_game]
 game = "doom2"
 variants = []
