@@ -1,0 +1,15 @@
+# Bundled screenshot sources and credit (spec 121, D-024).
+# Screenshots are the mapset authors' material: each file records its source URL,
+# source page, credit, original size, retrieval date and any permission text found.
+# A screenshot is removed on the author's request (D-024). Never edit the images
+# by hand; regenerate them from the recorded source at card size (scripts/lean-image.sh).
+schema_version = 1
+
+[[screenshot]]
+file = "01.jpg"
+source_url = "https://i.imgur.com/Z3xcP14.png"
+source_page = "https://www.doomworld.com/forum/topic/152555-neon-overdrive-mbf21umapinfo-idgames/?page=2"
+credit = "LVENdead"
+original_size = "2560x1440"
+retrieved = "2026-12-12"
+permission = "In-game screenshot posted by LVENdead in the Neon Overdrive release thread (see source_page), in the album https://imgur.com/a/ALuwUA2, described there as Map 12 near the end after the six-key pit. A thin vertical strip at the top is the missing sky transfer the post reports; the rest of the frame is an in-game view of that map. No separate image licence text was found in the post. Bundled as a representative in-game view under decision D-024, credited to the poster, and removed on request. doomworld.com returns HTTP 403 and the topic fetch timed out, so the post text was read from the indexed thread; the image bytes were downloaded from i.imgur.com on 2026-12-12."

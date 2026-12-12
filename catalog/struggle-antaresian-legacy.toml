@@ -11,6 +11,13 @@ description = "A 32-map Doom II campaign about surviving a sudden invasion, with
 permission = "Creative Commons Attribution-NonCommercial 4.0 International. Copying, redistribution and adaptation are allowed with appropriate credit. Commercial use is not allowed. DDL downloads the unmodified archive and keeps the bundled readme."
 tags = ["cacowards", "megawad", "classics"]
 
+[[screenshots]]
+asset = "struggle-antaresian-legacy/01.jpg"
+credit = "antares031"
+[[screenshots]]
+asset = "struggle-antaresian-legacy/02.jpg"
+credit = "antares031"
+
 [base_game]
 game = "doom2"
 variants = []

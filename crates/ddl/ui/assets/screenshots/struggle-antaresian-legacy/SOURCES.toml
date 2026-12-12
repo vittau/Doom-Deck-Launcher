@@ -1,0 +1,24 @@
+# Bundled screenshot sources and credit (spec 121, D-024).
+# Screenshots are the mapset authors' material: each file records its source URL,
+# source page, credit, original size, retrieval date and any permission text found.
+# A screenshot is removed on the author's request (D-024). Never edit the images
+# by hand; regenerate them from the recorded source at card size (scripts/lean-image.sh).
+schema_version = 1
+
+[[screenshot]]
+file = "01.jpg"
+source_url = "https://media.moddb.com/images/mods/1/38/37165/d06.png"
+source_page = "https://www.moddb.com/mods/struggle-antaresian-legacy/images"
+credit = "antares031"
+original_size = "1280x960"
+retrieved = "2026-12-12"
+permission = "In-game screenshot posted by antares031 on the Struggle: Antaresian Legacy ModDB gallery (see source_page). The gallery page names no separate image licence. STRG.txt, cited in this recipe's verification, licenses the work under Creative Commons Attribution-NonCommercial 4.0 International (http://creativecommons.org/licenses/by-nc/4.0/). Bundled as a representative in-game view under decision D-024, credited to the author, and removed on request."
+
+[[screenshot]]
+file = "02.jpg"
+source_url = "https://media.moddb.com/images/mods/1/38/37165/d08.png"
+source_page = "https://www.moddb.com/mods/struggle-antaresian-legacy/images/image-3"
+credit = "antares031"
+original_size = "1280x960"
+retrieved = "2026-12-12"
+permission = "In-game screenshot posted by antares031 on the ModDB page titled MAP26 image (see source_page). That page names no separate image licence. STRG.txt, cited in this recipe's verification, licenses the work under Creative Commons Attribution-NonCommercial 4.0 International (http://creativecommons.org/licenses/by-nc/4.0/). Bundled as a representative in-game view under decision D-024, credited to the author, and removed on request. Saved at JPEG quality 55 so the file stays within 192 KiB."

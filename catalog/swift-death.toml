@@ -11,6 +11,16 @@ description = "Thirty-two compact DOOM II maps made for fast, punishing play, mo
 permission = "Authors may not use the contents of this file as a base for modification or reuse. Permissions were obtained from the original authors of any resources modified or included. Redistribution is permitted provided swideath.txt travels with the file, unmodified and intact. DDL downloads the unmodified archive and keeps the bundled credits file."
 tags = ["cacowards", "challenging", "classics", "megawad"]
 
+[[screenshots]]
+asset = "swift-death/01.jpg"
+credit = "franckFRAG"
+[[screenshots]]
+asset = "swift-death/02.jpg"
+credit = "franckFRAG"
+[[screenshots]]
+asset = "swift-death/03.jpg"
+credit = "franckFRAG"
+
 [base_game]
 game = "doom2"
 variants = []
