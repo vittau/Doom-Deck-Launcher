@@ -13,6 +13,16 @@ description = "A 32-map DOOM II campaign from a Russian community of speedmappin
 permission = "Authors may not use the levels as a base for modification or reuse. Redistribution is permitted provided white2.txt travels with the file, unmodified and intact, and the author states permission was obtained for included resources. DDL downloads the unmodified archive and keeps the bundled credits file."
 tags = ["cacowards", "megawad", "classics", "community-projects"]
 
+[[screenshots]]
+asset = "whitemare-2/01.jpg"
+credit = "Russian Doom Community (iddqd.ru)"
+[[screenshots]]
+asset = "whitemare-2/02.jpg"
+credit = "Russian Doom Community (iddqd.ru)"
+[[screenshots]]
+asset = "whitemare-2/03.jpg"
+credit = "Russian Doom Community (iddqd.ru)"
+
 [base_game]
 game = "doom2"
 variants = []
