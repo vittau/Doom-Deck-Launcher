@@ -11,6 +11,16 @@ description = "A 32-map DOOM II set in the style of 1990s community releases, wi
 permission = "Authors may not use these levels as a base for additional levels. Redistribution is permitted provided REVERIE.txt travels with the file, unmodified and intact. DDL downloads the unmodified archive and keeps the bundled credits file."
 tags = ["cacowards", "megawad", "classics"]
 
+[[screenshots]]
+asset = "reverie/01.jpg"
+credit = "Michael Jan Krizik"
+[[screenshots]]
+asset = "reverie/02.jpg"
+credit = "Michael Jan Krizik"
+[[screenshots]]
+asset = "reverie/03.jpg"
+credit = "Michael Jan Krizik"
+
 [base_game]
 game = "doom2"
 variants = []
