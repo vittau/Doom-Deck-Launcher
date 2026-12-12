@@ -1,0 +1,97 @@
+# Confirmed bytes and release metadata: docs/research/reference-120-a.md; gathered 2026-12-12.
+schema_version = 1
+id = "hell-revealed"
+title = "Hell Revealed"
+authors = ["Yonatan Donner", "Haggay Niv"]
+release = "1997-05-03 (archive member timestamps; the text has no calendar date)"
+# First public release (spec 090): HR.TXT states no calendar date. HR.WAD and HR.TXT inside the archive are both stamped 1997-05-03, and HRMUS.WAD 1997-05-02. Day precision from those stamps only.
+original_release = { year = 1997, month = 5, day = 3 }
+page = "https://www.doomworld.com/idgames/themes/hr/hr"
+description = "A 32-map DOOM II campaign built as an extreme challenge. It starts in an invaded lab and sends you through a jumpgate into harder fights. Cooperative play adds extra weapons and enemies, and a separate soundtrack comes with the maps."
+permission = "Hell Revealed is freeware and not public domain. It may be distributed freely, only in its entirety. Do not modify the WAD or any part of hr.zip. DDL downloads the unmodified archive and keeps HR.TXT."
+tags = ["megawad", "challenging"]
+
+[base_game]
+game = "doom2"
+variants = []
+
+[compatibility]
+family = "vanilla"
+complevel = "vanilla"
+
+[compatibility.engine]
+range = "=0.30.1"
+status = "inspected"
+
+[compatibility.runtime]
+# Single continuous DOOM II mapset (MAP01–MAP32, no UMAPINFO). The menu selects the map, so no warp is prescribed.
+# HR.BAT is `doom2 -file hr.wad hrmus.wad`: maps, then the soundtrack.
+
+[verification]
+status = "inspected"
+tester = "DDL desk research"
+date = "2026-12-12"
+engine_version = "0.30.1"
+inspected = [
+  "docs/research/reference-120-a.md",
+  "Archive, member and WAD lump inspection of themes/hr/hr.zip; HR.TXT and HR.BAT",
+  "https://dsdarchive.com/wads/hr demo engine cells, read 2026-12-12",
+  "docs/research/dsda-engine.md (DSDA-Doom v0.30.1 complevel aliases)",
+]
+notes = "Confirmed archive and member identities from www.gamers.org, mirrors.lug.mtu.edu and ftp.fu-berlin.de (byte-identical). The assigned combos/hr.zip is a different 2024 sprite pack; this recipe is the coordinator's replacement, themes/hr/hr.zip. HR.WAD has MAP01–MAP32, TEXTURE1 and PNAMES, no music lumps, and no DEHACKED, COMPLVL, UMAPINFO or MAPINFO lump. No linedef special is above 141. HRMUS.WAD is 26 D_ music lumps and no maps. HR.BAT is 'doom2 -file hr.wad hrmus.wad', so the soundtrack loads after the maps. HR.TXT has no calendar date; HR.WAD and HR.TXT are stamped 1997-05-03, which is the day used for original_release. No complevel lump exists, so complevel vanilla (2 on Doom II) is that Doom II command line. Supporting evidence: of 91 demo rows on https://dsdarchive.com/wads/hr, 51 are DooM2 v1.9 and 34 are tagged cl2, including DSDA-Doom v0.28.3cl2; one is cl9. No gameplay test was performed. Tags: megawad = 32 maps in the text and the WAD; challenging = the text says 'extreme challenge'. Not tagged community-projects: the file credits two authors. Not tagged cacowards: the feature began in 2004. Not tagged classics in this pass: the release is old enough, but DoomWiki and Doomworld could not be read from this host, so no lasting-recognition citation was confirmed here. The Rise of the Triad music is already inside HRMUS.WAD."
+limitations = [
+  "Needs Deck Validation: Doom II IWAD selection, complevel, maps-then-music load order, gameplay, audio and map selection.",
+  "HR.TXT allows redistribution only of the unmodified archive. The recipe downloads that archive and keeps the text.",
+]
+
+[[packages]]
+id = "free"
+page = "https://www.doomworld.com/idgames/themes/hr/hr"
+urls = [
+  "https://www.gamers.org/pub/idgames/themes/hr/hr.zip",
+  "https://mirrors.lug.mtu.edu/idgames/themes/hr/hr.zip",
+  "https://ftp.fu-berlin.de/pc/games/idgames/themes/hr/hr.zip",
+]
+size = 2322399
+sha256 = "0b353a4ba6f5fb5bb06d1484e737fbf7422bbc5894d8a648921844c4042583b3"
+kind = "zip"
+idgames_path = "themes/hr/hr.zip"
+
+[[packages.members]]
+id = "maps"
+path = "HR.WAD"
+size = 7027154
+sha256 = "cab1b83c53c053077a30af8855f55c15621e95910c3e8fa6f02c178c3553661f"
+keep = false
+
+[[packages.members]]
+id = "music"
+path = "HRMUS.WAD"
+size = 519357
+sha256 = "7e325aac8b3de0e2b333ba9966fb670b2139a6d48fa9b6df91eca2bf59d3d420"
+keep = false
+
+[[packages.members]]
+id = "credits"
+path = "HR.TXT"
+size = 2551
+sha256 = "2d7c36d0b5a6a74bb3b6f31e18c9e3940b3eb31ef35b83b876bfa3559f3b7d7c"
+keep = true
+
+[[components]]
+id = "main"
+label = "Hell Revealed"
+description = "All 32 maps in one campaign, with the separate soundtrack playing alongside them."
+optional = false
+default = true
+position = 1
+
+[[components.members]]
+package = "free"
+member = "maps"
+role = "maps"
+
+[[components.members]]
+package = "free"
+member = "music"
+role = "music"

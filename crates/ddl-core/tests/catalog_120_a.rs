@@ -1,8 +1,9 @@
-//! Spec 120 worker A: offline identity tests for the curated Hell Revealed II,
-//! Kama Sutra, Icarus: Alien Vanguard, Eternal Doom and Requiem recipes.
+//! Spec 120 worker A: offline identity tests for the curated mapset recipes.
 //!
-//! Hell Revealed (`combos/hr.zip`) and Revolution! (`tvr.zip`) are not embedded:
-//! the assigned archives are not playable DSDA-Doom mapsets. See
+//! The assigned `combos/hr.zip` is not Hell Revealed. The recipe `hell-revealed`
+//! is `themes/hr/hr.zip`, the megawad the coordinator assigned after that
+//! collision. Revolution! (`tvr.zip`) is not embedded: the archive uses implode
+//! and the WAD is unfinished. `32in24-14` is the alternate. See
 //! `docs/research/reference-120-a.md`.
 //!
 //! Every expected byte count and SHA-256 here came from the archives inspected
@@ -14,8 +15,10 @@ use ddl_core::catalog::{
     VerificationStatus,
 };
 
-const ASSIGNED: [&str; 5] = [
+const ASSIGNED: [&str; 7] = [
+    "32in24-14",
     "eternal-doom",
+    "hell-revealed",
     "hell-revealed-2",
     "icarus-alien-vanguard",
     "kama-sutra",
@@ -219,6 +222,67 @@ fn assigned_packages_and_members_keep_their_inspected_bytes() {
                 ),
             ],
         },
+        Expected {
+            id: "hell-revealed",
+            package_size: 2_322_399,
+            package_sha256: "0b353a4ba6f5fb5bb06d1484e737fbf7422bbc5894d8a648921844c4042583b3",
+            idgames_path: "themes/hr/hr.zip",
+            urls: [
+                "https://www.gamers.org/pub/idgames/themes/hr/hr.zip",
+                "https://mirrors.lug.mtu.edu/idgames/themes/hr/hr.zip",
+                "https://ftp.fu-berlin.de/pc/games/idgames/themes/hr/hr.zip",
+            ],
+            members: &[
+                (
+                    "maps",
+                    "HR.WAD",
+                    7_027_154,
+                    "cab1b83c53c053077a30af8855f55c15621e95910c3e8fa6f02c178c3553661f",
+                    false,
+                ),
+                (
+                    "music",
+                    "HRMUS.WAD",
+                    519_357,
+                    "7e325aac8b3de0e2b333ba9966fb670b2139a6d48fa9b6df91eca2bf59d3d420",
+                    false,
+                ),
+                (
+                    "credits",
+                    "HR.TXT",
+                    2_551,
+                    "2d7c36d0b5a6a74bb3b6f31e18c9e3940b3eb31ef35b83b876bfa3559f3b7d7c",
+                    true,
+                ),
+            ],
+        },
+        Expected {
+            id: "32in24-14",
+            package_size: 14_169_778,
+            package_sha256: "5be5d47e87048a751c976a55be1ce68400ff8a9de9e4a9ad071e3d361cf8c962",
+            idgames_path: "levels/doom2/Ports/megawads/32in2414.zip",
+            urls: [
+                "https://www.gamers.org/pub/idgames/levels/doom2/Ports/megawads/32in2414.zip",
+                "https://mirrors.lug.mtu.edu/idgames/levels/doom2/Ports/megawads/32in2414.zip",
+                "https://ftp.fu-berlin.de/pc/games/idgames/levels/doom2/Ports/megawads/32in2414.zip",
+            ],
+            members: &[
+                (
+                    "maps",
+                    "32in24-14.wad",
+                    51_086_393,
+                    "c1b02cbba17ae268f921fc4823318818c79c24cf226202d2403db684aa098ea8",
+                    false,
+                ),
+                (
+                    "credits",
+                    "32in24-14.txt",
+                    15_550,
+                    "ec778eeba8690643aae0e2ab2fd1d2a364cac40a0c1bce5a5c7935a8223f5add",
+                    true,
+                ),
+            ],
+        },
     ];
 
     let catalog = Catalog::embedded();
@@ -255,16 +319,27 @@ fn assigned_packages_and_members_keep_their_inspected_bytes() {
 }
 
 /// R2: base game is Doom II from the release text. Complevel is the vanilla
-/// alias (2 on Doom II). Hell Revealed II and Kama Sutra are limit-removing
-/// because the authors say a port is required to save; the other three target
-/// Doom II 1.9 with no such limit.
+/// alias (2 on Doom II), except 32in24-14, whose text says Boom-compatible
+/// and whose demos are complevel 9. Hell Revealed II and Kama Sutra are
+/// limit-removing because the authors say a port is required to save.
 #[test]
 fn assigned_recipes_pin_base_game_and_complevel() {
     let catalog = Catalog::embedded();
     let cases = [
         (
+            "hell-revealed",
+            PortFamily::Vanilla,
+            ComplevelAlias::Vanilla,
+            ReleaseDate {
+                year: 1997,
+                month: Some(5),
+                day: Some(3),
+            },
+        ),
+        (
             "hell-revealed-2",
             PortFamily::LimitRemoving,
+            ComplevelAlias::Vanilla,
             ReleaseDate {
                 year: 2003,
                 month: Some(12),
@@ -274,6 +349,7 @@ fn assigned_recipes_pin_base_game_and_complevel() {
         (
             "kama-sutra",
             PortFamily::LimitRemoving,
+            ComplevelAlias::Vanilla,
             ReleaseDate {
                 year: 2005,
                 month: Some(3),
@@ -283,6 +359,7 @@ fn assigned_recipes_pin_base_game_and_complevel() {
         (
             "icarus-alien-vanguard",
             PortFamily::Vanilla,
+            ComplevelAlias::Vanilla,
             ReleaseDate {
                 year: 1996,
                 month: Some(3),
@@ -292,6 +369,7 @@ fn assigned_recipes_pin_base_game_and_complevel() {
         (
             "eternal-doom",
             PortFamily::Vanilla,
+            ComplevelAlias::Vanilla,
             ReleaseDate {
                 year: 1996,
                 month: Some(8),
@@ -301,25 +379,41 @@ fn assigned_recipes_pin_base_game_and_complevel() {
         (
             "requiem",
             PortFamily::Vanilla,
+            ComplevelAlias::Vanilla,
             ReleaseDate {
                 year: 1997,
                 month: Some(7),
                 day: Some(5),
             },
         ),
+        (
+            "32in24-14",
+            PortFamily::Boom,
+            ComplevelAlias::Boom,
+            ReleaseDate {
+                year: 2015,
+                month: Some(1),
+                day: Some(18),
+            },
+        ),
     ];
 
-    for (id, family, released) in cases {
+    for (id, family, alias, released) in cases {
         let recipe = recipe(&catalog, id);
         assert_eq!(recipe.base_game.game, Game::Doom2, "{id} base game");
         assert!(recipe.base_game.variants.is_empty(), "{id}");
         assert_eq!(recipe.compatibility.family, family, "{id} port family");
         assert_eq!(
             recipe.compatibility.complevel,
-            Complevel::Alias(ComplevelAlias::Vanilla),
+            Complevel::Alias(alias),
             "{id}"
         );
-        assert_eq!(resolved(ComplevelAlias::Vanilla, Game::Doom2), 2, "{id}");
+        let number = match alias {
+            ComplevelAlias::Vanilla => 2,
+            ComplevelAlias::Boom => 9,
+            other => panic!("{id} unexpected alias {other:?}"),
+        };
+        assert_eq!(resolved(alias, Game::Doom2), number, "{id}");
         assert_eq!(recipe.compatibility.engine.range, "=0.30.1", "{id}");
         assert_eq!(
             recipe.compatibility.engine.status,
@@ -334,8 +428,10 @@ fn assigned_recipes_pin_base_game_and_complevel() {
     }
 }
 
-/// R2: one required main component. Requiem loads the soundtrack after the maps,
-/// matching REQUIEM.BAT. The others load a single map WAD. No external DEHACKED.
+/// R2: one required main component. Requiem and Hell Revealed load the
+/// soundtrack after the maps, matching their batch files. The others load a
+/// single map WAD. No external DEHACKED file, including 32in24-14, whose patch
+/// is embedded in the WAD.
 #[test]
 fn assigned_recipes_load_author_order() {
     let catalog = Catalog::embedded();
@@ -351,7 +447,7 @@ fn assigned_recipes_load_author_order() {
             .unwrap_or_else(|error| panic!("{id} default order: {error}"));
         assert!(order.deh.is_empty(), "{id}");
 
-        if id == "requiem" {
+        if id == "requiem" || id == "hell-revealed" {
             assert_eq!(main.members.len(), 2, "{id}");
             assert_eq!(main.members[0].role, Role::Maps);
             assert_eq!(main.members[0].member.as_deref(), Some("maps"));
@@ -375,7 +471,8 @@ fn assigned_recipes_load_author_order() {
 #[test]
 fn assigned_recipes_keep_their_reviewed_tags() {
     let catalog = Catalog::embedded();
-    let cases: [(&str, &[&str], Option<&str>); 5] = [
+    let cases: [(&str, &[&str], Option<&str>); 7] = [
+        ("hell-revealed", &["challenging", "megawad"], None),
         (
             "hell-revealed-2",
             &[
@@ -399,6 +496,17 @@ fn assigned_recipes_keep_their_reviewed_tags() {
         ),
         ("eternal-doom", &["community-projects", "megawad"], None),
         ("requiem", &["community-projects", "megawad"], None),
+        (
+            "32in24-14",
+            &[
+                "cacowards",
+                "classics",
+                "community-projects",
+                "gimmick",
+                "megawad",
+            ],
+            Some("cacowards/2015"),
+        ),
     ];
 
     for (id, expected, year) in cases {
@@ -449,6 +557,8 @@ fn product_copy_stays_plain_english() {
         ("icarus-alien-vanguard", "vanilla"),
         ("eternal-doom", "vanilla"),
         ("requiem", "vanilla"),
+        ("hell-revealed", "vanilla"),
+        ("32in24-14", "boom"),
     ];
 
     for id in ASSIGNED {

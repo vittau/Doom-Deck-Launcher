@@ -1,0 +1,122 @@
+# Confirmed bytes and release metadata: docs/research/reference-120-a.md; gathered 2026-12-12.
+schema_version = 1
+id = "32in24-14"
+title = "32in24-14: How the Hamburglar Stole Christmas"
+authors = [
+  "The 32in24 Team",
+  "Wartorn",
+  "MTrop",
+  "Tib",
+  "NoneeLlama",
+  "Obsidian",
+  "Walter Confalonieri",
+  "Jimmy",
+  "Breezeep",
+  "Marcaek",
+  "Tango",
+  "The Mionic Donut",
+  "Gothic",
+  "TMD",
+  "jmickle",
+  "JC",
+  "Skillsaw",
+  "Esselfortium",
+  "Stewboy",
+  "franckFRAG",
+  "Shadow Hog",
+  "AlexMax",
+  "RottKing",
+  "Zakurum",
+  "Xaser",
+  "lupinx-Kassman",
+  "Mechadon",
+  "Nub Hat",
+  "Dusk",
+  "Baratus",
+  "Cacowad",
+  "BlackFish",
+  "Philnemba",
+  "Getsu Fune",
+  "joe-ilya",
+]
+release = "v1.1 (text file stamped 2024-03-13; the text's release date is 18 January 2015 and the WAD is stamped 2015-01-31)"
+# First public release (spec 090): 32in24-14.txt says "Release date: 1/18/2015". The WAD inside this archive is stamped 2015-01-31. The text file is stamped 2024-03-13 and the header calls this the final v1.1 edition. Day precision for the first date is the printed US date; 18 cannot be a month.
+original_release = { year = 2015, month = 1, day = 18 }
+page = "https://www.doomworld.com/idgames/levels/doom2/Ports/megawads/32in2414"
+description = "A Christmas parody from the 32in24 team: forty-two holiday maps about a stolen burger feast, laid out in a one-day session and then cleaned up. The set brings its own music and graphics."
+permission = "Authors may not use the contents as a base for modification or reuse. Redistribution is permitted provided 32in24-14.txt travels with the file, unmodified and intact. GothicDM and Gothic2 textures included here stay credited to the Gothic Crew. DDL downloads the unmodified archive and keeps the bundled text."
+tags = ["cacowards", "megawad", "classics", "community-projects", "gimmick"]
+
+[base_game]
+game = "doom2"
+variants = []
+
+[compatibility]
+family = "boom"
+complevel = "boom"
+
+[compatibility.engine]
+range = "=0.30.1"
+status = "inspected"
+
+[compatibility.runtime]
+# MAP01–MAP42 in one WAD. No UMAPINFO, so no warp is prescribed; the menu selects the map.
+# The ZDoom MAPINFO lump is not a Boom next-map table. DSDA-Doom v0.30.1 does not read it.
+
+[verification]
+status = "inspected"
+tester = "DDL desk research"
+date = "2026-12-12"
+engine_version = "0.30.1"
+inspected = [
+  "docs/research/reference-120-a.md",
+  "Archive, member and WAD lump inspection of levels/doom2/Ports/megawads/32in2414.zip; authors' 32in24-14.txt, embedded DEHACKED and MAPINFO",
+  "https://dsdarchive.com/wads/32in2414 demo engine cells, read 2026-12-12",
+  "docs/research/dsda-engine.md (DSDA-Doom v0.30.1 complevel aliases)",
+  "docs/research/cacowards.md 2015 runner-up (Wayback of https://www.doomworld.com/22years/best3.php)",
+]
+notes = "Confirmed archive and member identities from www.gamers.org, mirrors.lug.mtu.edu and ftp.fu-berlin.de (byte-identical). 32in24-14.wad has MAP01–MAP42, TEXTURE1, PNAMES, 45 music lumps and DEMO1–DEMO3. The embedded DEHACKED lump is a BEX [STRINGS] patch of level names (WhackEd4; no separate patch member). The MAPINFO lump is ZDoom syntax: two episode blocks, a next pointer on every map, MAP02 secretnext MAP33, and MAP33–MAP42 chained to an end screen. There is no COMPLVL lump and no UMAPINFO lump. Linedef specials above 141 are present, including special 271. The text says 'Advanced engine needed: Boom compatible', 'Dehacked/BEX Patch: Yes' and 'Other: MAPINFO recommended'. Family boom and complevel boom (9) follow that sentence and those specials. Supporting evidence: all 77 demo rows on https://dsdarchive.com/wads/32in2414 are tagged cl9, including DSDA-Doom v0.24.2cl9. The page is titled 32in24-14: How the Hamburglar Stole Christmas. https://dsdarchive.com/wads/32in24-14 returned HTTP 404. No gameplay test was performed. DSDA-Doom v0.30.1 does not read ZDoom MAPINFO, so the episode screens, the MAP02 secret exit to MAP33, the MAP33–MAP42 exit chain and the per-map music names in that lump do not apply. The menu still selects each map, and MAP01–MAP32 follow the hardcoded Doom II next-map table. Standard music lumps in the WAD still replace the IWAD tracks of the same name. The line 'Other files required: lunchables.wad (available at your local supermarket)' is a joke, not a download. Tags: cacowards = 2015 runner-up, https://www.doomworld.com/cacowards/2015/ (this session could not re-fetch Doomworld; the year and runner-up role are from docs/research/cacowards.md, which quotes https://www.doomworld.com/22years/best3.php); megawad = 42 maps in the text ('New levels: 42', MAP01–MAP42) and the WAD; classics = first released 2015-01-18, with the Cacoward as lasting recognition; community-projects = the text's author line is The 32in24 Team and each map names its mapper; gimmick = 'One day for layouts, a week for refining, followed by a couple lazy weeks of bugfixes.' Not tagged challenging: 'Difficulty Settings: Halfheartedly Implemented, Sometimes' is not a statement that the set is aimed at experienced players."
+limitations = [
+  "Needs Deck Validation: Doom II IWAD selection, complevel 9, embedded level-name patch, gameplay, audio and map selection.",
+  "The ZDoom MAPINFO lump is inert in DSDA-Doom v0.30.1. The MAP02 secret exit does not enter MAP33, and exiting MAP33–MAP42 does not follow the authors' chain. Choose those maps from the menu, and confirm which music plays on MAP33–MAP42.",
+]
+
+[[packages]]
+id = "free"
+page = "https://www.doomworld.com/idgames/levels/doom2/Ports/megawads/32in2414"
+urls = [
+  "https://www.gamers.org/pub/idgames/levels/doom2/Ports/megawads/32in2414.zip",
+  "https://mirrors.lug.mtu.edu/idgames/levels/doom2/Ports/megawads/32in2414.zip",
+  "https://ftp.fu-berlin.de/pc/games/idgames/levels/doom2/Ports/megawads/32in2414.zip",
+]
+size = 14169778
+sha256 = "5be5d47e87048a751c976a55be1ce68400ff8a9de9e4a9ad071e3d361cf8c962"
+kind = "zip"
+idgames_path = "levels/doom2/Ports/megawads/32in2414.zip"
+
+[[packages.members]]
+id = "maps"
+path = "32in24-14.wad"
+size = 51086393
+sha256 = "c1b02cbba17ae268f921fc4823318818c79c24cf226202d2403db684aa098ea8"
+keep = false
+
+[[packages.members]]
+id = "credits"
+path = "32in24-14.txt"
+size = 15550
+sha256 = "ec778eeba8690643aae0e2ab2fd1d2a364cac40a0c1bce5a5c7935a8223f5add"
+keep = true
+
+[[components]]
+id = "main"
+label = "32in24-14"
+description = "All 42 holiday maps in one set, with the music and graphics packed into the same file."
+optional = false
+default = true
+position = 1
+
+[[components.members]]
+package = "free"
+member = "maps"
+role = "maps"
