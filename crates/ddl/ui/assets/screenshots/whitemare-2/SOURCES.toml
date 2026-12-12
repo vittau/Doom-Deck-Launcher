@@ -1,0 +1,33 @@
+# Bundled screenshot sources and credit (spec 121, D-024).
+# Screenshots are the mapset authors' material: each file records its source URL,
+# source page, credit, original size, retrieval date and any permission text found.
+# A screenshot is removed on the author's request (D-024). Never edit the images
+# by hand; regenerate them from the recorded source at card size (scripts/lean-image.sh).
+schema_version = 1
+
+[[screenshot]]
+file = "01.jpg"
+source_url = "https://iddqd.ru/scr/wads/whitemare2/1.jpg"
+source_page = "https://iddqd.ru/levels?find=Whitemare+2"
+credit = "Russian Doom Community (iddqd.ru)"
+original_size = "640x480"
+retrieved = "2026-12-12"
+permission = "In-game screenshot in the Whitemare 2 entry of iddqd.ru, the Russian Doom Community site whose 2013 speedmapping contests produced the maps (white2.txt). The entry names the WAD author as RDC; the page does not name who took the screenshot. No image licence text was found on that page. Bundled as a representative in-game view under decision D-024, credited to the source, and removed on request."
+
+[[screenshot]]
+file = "02.jpg"
+source_url = "https://iddqd.ru/scr/wads/whitemare2/4.jpg"
+source_page = "https://iddqd.ru/levels?find=Whitemare+2"
+credit = "Russian Doom Community (iddqd.ru)"
+original_size = "640x480"
+retrieved = "2026-12-12"
+permission = "In-game screenshot in the Whitemare 2 entry of iddqd.ru, the Russian Doom Community site whose 2013 speedmapping contests produced the maps (white2.txt). The entry names the WAD author as RDC; the page does not name who took the screenshot. No image licence text was found on that page. Bundled as a representative in-game view under decision D-024, credited to the source, and removed on request."
+
+[[screenshot]]
+file = "03.jpg"
+source_url = "https://iddqd.ru/scr/wads/whitemare2/5.jpg"
+source_page = "https://iddqd.ru/levels?find=Whitemare+2"
+credit = "Russian Doom Community (iddqd.ru)"
+original_size = "640x480"
+retrieved = "2026-12-12"
+permission = "In-game screenshot in the Whitemare 2 entry of iddqd.ru, the Russian Doom Community site whose 2013 speedmapping contests produced the maps (white2.txt). The entry names the WAD author as RDC; the page does not name who took the screenshot. No image licence text was found on that page. Bundled as a representative in-game view under decision D-024, credited to the source, and removed on request."

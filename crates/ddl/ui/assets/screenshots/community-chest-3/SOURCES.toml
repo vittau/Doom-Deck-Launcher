@@ -1,0 +1,33 @@
+# Bundled screenshot sources and credit (spec 121, D-024).
+# Screenshots are the mapset authors' material: each file records its source URL,
+# source page, credit, original size, retrieval date and any permission text found.
+# A screenshot is removed on the author's request (D-024). Never edit the images
+# by hand; regenerate them from the recorded source at card size (scripts/lean-image.sh).
+schema_version = 1
+
+[[screenshot]]
+file = "01.jpg"
+source_url = "https://www.realm667.com/images/nicepage-images/Screenshot_Doom_20240607_121954.jpg"
+source_page = "https://www.realm667.com/projects/community-projects/community-chest-3"
+credit = "Tormentor667 (Realm667)"
+original_size = "1600x900"
+retrieved = "2026-12-12"
+permission = "In-game screenshot on the Community Chest 3 project page of Realm667, the site of Tormentor667, who is credited in cchest3.txt for MAP06 and the TITLEPIC, INTERPIC, BOSSBACK and CREDIT graphics. No image licence text was found on that page. Bundled as a representative in-game view under decision D-024, credited to the source, and removed on request."
+
+[[screenshot]]
+file = "02.jpg"
+source_url = "https://www.realm667.com/images/nicepage-images/Screenshot_Doom_20240607_122035.jpg"
+source_page = "https://www.realm667.com/projects/community-projects/community-chest-3"
+credit = "Tormentor667 (Realm667)"
+original_size = "1600x900"
+retrieved = "2026-12-12"
+permission = "In-game screenshot on the Community Chest 3 project page of Realm667, the site of Tormentor667, who is credited in cchest3.txt for MAP06 and the TITLEPIC, INTERPIC, BOSSBACK and CREDIT graphics. No image licence text was found on that page. Bundled as a representative in-game view under decision D-024, credited to the source, and removed on request."
+
+[[screenshot]]
+file = "03.jpg"
+source_url = "https://www.realm667.com/images/nicepage-images/Screenshot_Doom_20240607_122021.jpg"
+source_page = "https://www.realm667.com/projects/community-projects/community-chest-3"
+credit = "Tormentor667 (Realm667)"
+original_size = "1600x900"
+retrieved = "2026-12-12"
+permission = "In-game screenshot on the Community Chest 3 project page of Realm667, the site of Tormentor667, who is credited in cchest3.txt for MAP06 and the TITLEPIC, INTERPIC, BOSSBACK and CREDIT graphics. No image licence text was found on that page. Bundled as a representative in-game view under decision D-024, credited to the source, and removed on request."

@@ -11,6 +11,10 @@ description = "Twenty DOOM II maps named after club tracks, including Slice Me N
 permission = "Authors may use the contents as a base for modification or reuse. Redistribution is permitted provided italo.txt travels with the file, unmodified and intact. DDL downloads the unmodified archive and keeps the bundled credits file."
 tags = ["challenging", "classics"]
 
+[[screenshots]]
+asset = "italo-doom/01.jpg"
+credit = "Zachary \"Ribbiks\" Stephens"
+
 [base_game]
 game = "doom2"
 variants = []

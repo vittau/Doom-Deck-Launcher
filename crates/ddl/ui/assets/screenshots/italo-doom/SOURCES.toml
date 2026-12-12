@@ -1,0 +1,15 @@
+# Bundled screenshot sources and credit (spec 121, D-024).
+# Screenshots are the mapset authors' material: each file records its source URL,
+# source page, credit, original size, retrieval date and any permission text found.
+# A screenshot is removed on the author's request (D-024). Never edit the images
+# by hand; regenerate them from the recorded source at card size (scripts/lean-image.sh).
+schema_version = 1
+
+[[screenshot]]
+file = "01.jpg"
+source_url = "https://rbkz.net/doom/pic/italo.png"
+source_page = "https://rbkz.net/doom/"
+credit = "Zachary \"Ribbiks\" Stephens"
+original_size = "1440x900"
+retrieved = "2026-12-12"
+permission = "In-game screenshot shown beside the Italo-Doom entry (2015, \"Nonsense slaughter/puzzle maps with Dannebubinga\") on rbkz.net/doom, the personal Doom page of co-author Ribbiks, linked as his website from his DoomWiki article. No image licence text was found on that page. Converted at JPEG quality 55 to stay under 192 KiB. Bundled as a representative in-game view under decision D-024, credited to the author, and removed on request."
