@@ -263,8 +263,8 @@ below are the ones most easily lost between sessions.
 
 ## Open follow-ups (keep this list current)
 
-- Published app: `v0.0.24-official` (pre-release): Official Expansions category and Legacy of
-  Rust (122); Deck checks OE1–OE3 pending. Before it, `v0.0.23-update-flow` (`6231974`, full release, Latest): engine update flow (119);
+- Published app: `v0.0.24-official` (`04cb0d9`, full release, Latest at the owner's request before Deck testing): Official Expansions category and Legacy of
+  Rust (122); Deck checks OE1–OE3 pending. Before it, `v0.0.23-update-flow` (`6231974`, full release): engine update flow (119);
   the owner validated UF1–UF3 on the Deck (2026-12-02). Before it, `v0.0.22-engine-series` (`9fe8e3f`, also full): any DSDA-Doom v0.30.x is accepted
   (118, D-046); Deck checks ES1–ES3 pending. The site stays DNS-only on Cloudflare and the
   purge step is deleted from the workflows (D-047); never enable the proxy without the owner. Before it, `v0.0.21-polish` (`927275f`): progress polish (117) on top of 0.0.20's

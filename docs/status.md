@@ -2,7 +2,7 @@
 
 ## Release checkpoint — 2026-12-12
 
-- **Official Expansions (122, v0.0.24-official, pre-release):** Discover gains an Official
+- **Official Expansions (122, [v0.0.24-official](https://github.com/vittau/Doom-Deck-Launcher/releases/tag/v0.0.24-official), full release, Latest):** Discover gains an Official
   Expansions chip right after Cacowards (still first and default) for releases by id Software,
   a partner studio or one of Doom's original designers: No Rest for the Living, Tech Gone Bad,
   Phobos Mission Control, SIGIL, SIGIL II and the restored Legacy of Rust (player-imported
@@ -10,7 +10,10 @@
   (175 kept, 0 dropped; no Official chip, so only Legacy of Rust is unreachable there). The
   compact chip test now requires both chips only for tag pairs a recipe carries: "Official
   Expansions" does not fit beside "Community Projects" or "Beginner Friendly" on one card.
-  Deck checks OE1–OE3. Report: [122](reports/122-official-expansions-category.md).
+  Release 49042283579, signed Flatpak 49042283520 (site serves 0.0.24), packaging metadata
+  49042281799 and CI 49042281667 succeeded; the tarball matches its SHA-256. The owner asked for
+  a full release before testing on the Deck, so OE1–OE3 are still pending.
+  Report: [122](reports/122-official-expansions-category.md).
 
 ## Catalog checkpoint — 2026-12-12
 

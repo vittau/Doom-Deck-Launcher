@@ -1531,3 +1531,9 @@
     v0.0.24-official published as a pre-release (GitHub and signed Flatpak) with the Official
     Expansions category; Deck checks OE1–OE3.
   refs: [docs/releases/v0.0.24-official.md, docs/deck-testing.md]
+- date: 2026-12-12
+  type: release
+  summary: >-
+    At the owner's request, before Deck testing, v0.0.24-official was changed from pre-release to
+    a full release and marked Latest on GitHub; OE1–OE3 remain pending.
+  refs: [docs/status.md, docs/deck-testing.md]
