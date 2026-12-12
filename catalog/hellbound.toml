@@ -1,0 +1,72 @@
+# Confirmed bytes and release metadata: docs/research/reference-120-e.md §5; gathered 2026-12-12.
+schema_version = 1
+id = "hellbound"
+title = "Hellbound"
+authors = ["Zoltán Sófalvi (Z86)"]
+release = "2013-06-29"
+# First public release: Hellbnd.txt "Release date: 06.29.2013". ZIP timestamps for the WAD, text and optional MAP29 match that day.
+original_release = { year = 2013, month = 6, day = 29 }
+page = "https://www.doomworld.com/idgames/levels/doom2/Ports/megawads/hellbnd"
+description = "A 32-map Doom II campaign that chains city streets, canals, facilities and hellish ground from one map into the next. The difficulty sits around medium, with some harder maps, and the set has its own skies, graphics and a mix of familiar and new music."
+permission = "Authors may use the contents as a base for modification or reuse; the text says permissions were obtained from the original authors of included resources. Hellbnd.txt has no separate redistribution sentence and does not forbid redistribution. DDL downloads the unmodified archive and keeps that text."
+tags = ["cacowards", "megawad", "classics"]
+
+[base_game]
+game = "doom2"
+variants = []
+
+[compatibility]
+family = "limit-removing"
+complevel = "vanilla"
+
+[compatibility.engine]
+range = "=0.30.1"
+status = "inspected"
+
+[compatibility.runtime]
+# MAP01–MAP32. The menu selects the map, so no warp is prescribed. Freelook is advised by the author and is not a launch flag.
+
+[verification]
+status = "inspected"
+tester = "DDL desk research"
+date = "2026-12-12"
+engine_version = "0.30.1"
+inspected = ["docs/research/reference-120-e.md §5", "Archive, member and WAD lump inspection including the embedded DEHACKED lump; authors' Hellbnd.txt; DSDA-Doom v0.30.1 complevel aliases"]
+notes = "Confirmed archive/member identities on three byte-identical mirrors. Hellbnd.txt says Game: DOOM2, Map # MAP01-32, 'Advanced engine needed: Limit Remover', 'May Not Run With: Vanilla Doom, or engines which keep limitations', and 'Tested With: GZDoom, PRBoom+'. The main WAD has 32 map markers (MAP01–MAP32), 35 music lumps and an embedded DEHACKED lump (9,088 B, WhackEd2 boom.cfg) that the text says is only needed for map names. No COMPLVL, UMAPINFO or MAPINFO lump. Complevel vanilla follows the author's limit-removing statement and the limit-removing convention; the vanilla alias resolves to 2 on Doom II. The text does not name a complevel number. Supporting demos on https://dsdarchive.com/wads/hellbnd include both cl2 and cl9 recordings; the cl2 set includes DSDA-Doom v0.29.4cl2 (page read 2026-12-12). The recipe follows the author's limit-removing statement rather than the cl9 recordings. DEHACKED.txt in the zip is byte-identical to the embedded lump and is not loaded again. HBFM29.wad is the author's optional heavier MAP29, which the text says has barely any gameplay difference; it is not loaded. Tags: cacowards = 2013 Cacowards runner-up, https://www.doomworld.com/cacowards/2013/ (page not read live; doomworld.com returned 403 and the Wayback Machine timed out; role from docs/research/cacowards.md §2013); megawad = 32 maps in the WAD and Hellbnd.txt; classics = released 2013-06-29, more than five years before this review, with the Cacoward as lasting recognition. Not tagged challenging: the author writes that difficulty is medium, sometimes hard, but not insane."
+limitations = ["Needs Deck Validation: Doom II IWAD selection, complevel, embedded DEHACKED map names, load order, gameplay, audio and map selection.", "HBFM29.wad is not loaded. It is only the author's heavier MAP29 for machines that can spare the detail.", "DEHACKED.txt is not loaded. It matches the embedded DEHACKED lump byte for byte."]
+
+[[packages]]
+id = "free"
+page = "https://www.doomworld.com/idgames/levels/doom2/Ports/megawads/hellbnd"
+urls = ["https://www.gamers.org/pub/idgames/levels/doom2/Ports/megawads/hellbnd.zip", "https://mirrors.lug.mtu.edu/idgames/levels/doom2/Ports/megawads/hellbnd.zip", "https://ftp.fu-berlin.de/pc/games/idgames/levels/doom2/Ports/megawads/hellbnd.zip"]
+size = 17469632
+sha256 = "04484acefb12ee496f662b085660c9f3fad92b519a29bc4a6814de3433d695fd"
+kind = "zip"
+idgames_path = "levels/doom2/Ports/megawads/hellbnd.zip"
+
+[[packages.members]]
+id = "maps"
+path = "Hellbnd.wad"
+size = 59606366
+sha256 = "c4732076a797e4b918d062013ea9e5970f1d26a818c88f85eba3e755ed56cfe6"
+keep = false
+
+[[packages.members]]
+id = "credits"
+path = "Hellbnd.txt"
+size = 23888
+sha256 = "7dcd113f76141b76a76b3808fe8673077e01546ecdaffcce89dc97ff71b31c2c"
+keep = true
+
+[[components]]
+id = "main"
+label = "Hellbound"
+description = "All 32 maps in one campaign, with the set's own skies, graphics and music."
+optional = false
+default = true
+position = 1
+
+[[components.members]]
+package = "free"
+member = "maps"
+role = "maps"

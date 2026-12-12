@@ -1,0 +1,72 @@
+# Confirmed bytes and release metadata: docs/research/reference-120-e.md §7; gathered 2026-12-12.
+schema_version = 1
+id = "base-ganymede-complete"
+title = "Base Ganymede: Complete"
+authors = ["Adam \"Khorus\" Woodmansey"]
+release = "2012-01-18 (inspected archive members dated 2012-01-19)"
+# First public release: BGComp.txt "Release date: 18/1/2012". ZIP timestamps are the next day.
+original_release = { year = 2012, month = 1, day = 18 }
+page = "https://www.doomworld.com/idgames/levels/doom/megawads/bgcomp"
+description = "A three-episode Doom campaign of 27 maps, set on Jupiter's moon Ganymede. Each episode has its own progression, the difficulty spans newer players and veteran speedrunners, and the set has its own music and graphics."
+permission = "Authors may use the contents as a base for modification or reuse. Redistribution is permitted provided BGComp.txt travels with the file, unmodified and intact. DDL downloads the unmodified archive and keeps the bundled text."
+tags = ["cacowards", "classics"]
+
+[base_game]
+game = "doom"
+variants = []
+
+[compatibility]
+family = "vanilla"
+complevel = "vanilla"
+
+[compatibility.engine]
+range = "=0.30.1"
+status = "inspected"
+
+[compatibility.runtime]
+# E1M1–E3M9. The menu selects the map, so no warp is prescribed.
+
+[verification]
+status = "inspected"
+tester = "DDL desk research"
+date = "2026-12-12"
+engine_version = "0.30.1"
+inspected = ["docs/research/reference-120-e.md §7", "Archive, member and WAD lump inspection; authors' BGComp.txt; DSDA-Doom v0.30.1 complevel aliases"]
+notes = "Confirmed archive/member identities on three byte-identical mirrors. BGComp.txt says Game: Doom, Map # E1M1-E3M9, 27 new levels, 'A 3 episode vanilla megawad for Doom 1', and no Dehacked patch. The WAD has 27 map markers (E1M1–E1M9, E2M1–E2M9, E3M1–E3M9) and 27 music lumps. No DEHACKED, COMPLVL, UMAPINFO or MAPINFO lump. Complevel vanilla follows the author's vanilla statement; the vanilla alias resolves to 3 on Doom. Supporting demos on https://dsdarchive.com/wads/bgcomp include DSDA-Doom v0.29.4cl3, Chocolate Doom and Doom v1.9 (80 demos on the page read 2026-12-12; a following request to /wads/BGComp returned 404 on the case-insensitive disk and was discarded). Tags: cacowards = 2012 Cacowards Top Ten winner, https://www.doomworld.com/cacowards/2012/ (page not read live; doomworld.com returned 403 and the Wayback Machine timed out; role from docs/research/cacowards.md §2012). The 2010 runner-up was the earlier episode Base Ganymede E2, a different file. classics = stated release 2012-01-18, more than five years before this review, with the Cacoward as lasting recognition. Not tagged megawad: the author calls it a megawad, but the WAD has 27 maps, under thirty. Not tagged challenging: the text offers a challenge 'ranging from the humble newbie to veteran speedrunner', which is a wide band rather than a set aimed at experienced players. Not tagged episode: 27 maps across three episodes, more than nine."
+limitations = ["Needs Deck Validation: Doom IWAD selection, complevel, load order, gameplay, audio and map selection."]
+
+[[packages]]
+id = "free"
+page = "https://www.doomworld.com/idgames/levels/doom/megawads/bgcomp"
+urls = ["https://www.gamers.org/pub/idgames/levels/doom/megawads/bgcomp.zip", "https://mirrors.lug.mtu.edu/idgames/levels/doom/megawads/bgcomp.zip", "https://ftp.fu-berlin.de/pc/games/idgames/levels/doom/megawads/bgcomp.zip"]
+size = 2157227
+sha256 = "d1c6259cfadb2f26016f14dec868f5a8391a4adcdf300bf218c2ce6c515fbbbc"
+kind = "zip"
+idgames_path = "levels/doom/megawads/bgcomp.zip"
+
+[[packages.members]]
+id = "maps"
+path = "BGComp.wad"
+size = 6281097
+sha256 = "2f46a4be96983fe97d2399dd1524fb8d3451379431a58714e119c7d5ec964962"
+keep = false
+
+[[packages.members]]
+id = "credits"
+path = "BGComp.txt"
+size = 3419
+sha256 = "efcb151f7d5235359bf3155c6c48c5370024646553424a020b9176063f42b906"
+keep = true
+
+[[components]]
+id = "main"
+label = "Base Ganymede: Complete"
+description = "All 27 maps across three episodes, with the set's own music and graphics."
+optional = false
+default = true
+position = 1
+
+[[components.members]]
+package = "free"
+member = "maps"
+role = "maps"

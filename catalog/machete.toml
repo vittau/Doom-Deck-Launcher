@@ -1,0 +1,73 @@
+# Confirmed bytes and release metadata: docs/research/reference-120-e.md §6; gathered 2026-12-12.
+schema_version = 1
+id = "machete"
+title = "Machete"
+authors = ["A2Rob"]
+release = "2022-12-29 (inspected archive members dated 2023-01-30)"
+# First public release: macheteFinal.txt "Release date: 12/29/2022". The pinned zip's WAD, text and Dehacked file are dated 2023-01-30.
+original_release = { year = 2022, month = 12, day = 29 }
+page = "https://www.doomworld.com/idgames/levels/doom2/Ports/megawads/machetefinal"
+description = "A 32-map Doom II set inspired by Scythe and the original Doom II, built as a short mapping project. Each map is meant to be started with a pistol, and the set has its own soundtrack and graphics."
+permission = "Creative Commons Attribution-NonCommercial-NoDerivatives 4.0 International. Copying and redistribution of the unmodified work are allowed with appropriate credit. Commercial use, and distribution of modified versions, are not allowed. DDL downloads the unmodified archive and keeps the bundled readme."
+tags = ["cacowards", "megawad"]
+
+[base_game]
+game = "doom2"
+variants = []
+
+[compatibility]
+family = "boom"
+complevel = "boom"
+
+[compatibility.engine]
+range = "=0.30.1"
+status = "inspected"
+
+[compatibility.runtime]
+# MAP01–MAP32. The menu selects the map, so no warp is prescribed.
+pistol_start = true
+
+[verification]
+status = "inspected"
+tester = "DDL desk research"
+date = "2026-12-12"
+engine_version = "0.30.1"
+inspected = ["docs/research/reference-120-e.md §6", "Archive, member and WAD lump inspection including the embedded DEHACKED lump and the two ANIMDEFS lumps; authors' macheteFinal.txt; DSDA-Doom v0.30.1 complevel aliases"]
+notes = "Confirmed archive/member identities on three byte-identical mirrors. macheteFinal.txt says Game: Doom 2, Map # Map01-Map32, 'Requires Boom compatible source port', 'Complevel - 9', 'All levels were designed for pistol starts', 'Tested mainly in Nugget Doom and DSDA Doom', and 'Won't Run With: Limit removing source ports such as Crispy or Vanilla Doom'. The WAD has 32 map markers (MAP01–MAP32), 35 music lumps and an embedded DEHACKED lump (10,674 B). There is no COMPLVL, UMAPINFO or MAPINFO lump. Two ANIMDEFS lumps are present; they are a ZDoom feature and the author already tested DSDA-Doom, which does not use them. Complevel boom is the author's stated complevel 9. Supporting demos on https://dsdarchive.com/wads/machetefinal (https://dsdarchive.com/wads/machete returned 404) are mostly DSDA-Doom at cl9, including DSDA-Doom v0.27.4cl9 (83 demos on the page read 2026-12-12). DEHACKED.deh in the zip is byte-identical to the embedded lump and is not loaded again. machete_wide.wad is the author's separate widescreen status bar, which the text says breaks in certain ports; it is not loaded. Tags: cacowards = 2023 Cacowards runner-up, https://www.doomworld.com/cacowards/2023/ (page not read live; doomworld.com returned 403 and the Wayback Machine timed out; role from docs/research/cacowards.md §2023); megawad = 32 maps in the WAD and macheteFinal.txt. Not tagged classics: the stated release date is 2022-12-29, under five years before this review. Not tagged challenging: the text does not aim the set at experienced players."
+limitations = ["Needs Deck Validation: Doom II IWAD selection, complevel, embedded DEHACKED enemies, pistol-start profile, load order, gameplay, audio and map selection.", "machete_wide.wad is not loaded. The author ships it separately because the widescreen status bar breaks in some ports.", "DEHACKED.deh is not loaded. It matches the embedded DEHACKED lump byte for byte.", "The ANIMDEFS lumps are ignored by DSDA-Doom. Confirm animated switches and flats still read correctly from the map data."]
+
+[[packages]]
+id = "free"
+page = "https://www.doomworld.com/idgames/levels/doom2/Ports/megawads/machetefinal"
+urls = ["https://www.gamers.org/pub/idgames/levels/doom2/Ports/megawads/machetefinal.zip", "https://mirrors.lug.mtu.edu/idgames/levels/doom2/Ports/megawads/machetefinal.zip", "https://ftp.fu-berlin.de/pc/games/idgames/levels/doom2/Ports/megawads/machetefinal.zip"]
+size = 7143009
+sha256 = "d7dba584a9f773e0759e6ca815ea5c1fe41548cab85c58c221d8d3cd6dc2147f"
+kind = "zip"
+idgames_path = "levels/doom2/Ports/megawads/machetefinal.zip"
+
+[[packages.members]]
+id = "maps"
+path = "macheteFinal.wad"
+size = 26072735
+sha256 = "b063f75a6bc3a3a8a59f015b684b8554ebd829e4ba10f5fa08aeed847f492b3e"
+keep = false
+
+[[packages.members]]
+id = "credits"
+path = "macheteFinal.txt"
+size = 8298
+sha256 = "10aab2a9a7907e1bbc3646b5998bb2972a07bbc199093625709c511a9fde08f3"
+keep = true
+
+[[components]]
+id = "main"
+label = "Machete"
+description = "All 32 maps in one set, each meant to start with a pistol, with the set's own soundtrack and graphics."
+optional = false
+default = true
+position = 1
+
+[[components.members]]
+package = "free"
+member = "maps"
+role = "maps"

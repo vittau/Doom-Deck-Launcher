@@ -1,0 +1,72 @@
+# Confirmed bytes and release metadata: docs/research/reference-120-e.md §2; gathered 2026-12-12.
+schema_version = 1
+id = "simulacrum"
+title = "Simulacrum"
+authors = ["muumi", "myolden"]
+release = "2024-06-06 (inspected archive members dated 2024-07-03)"
+# First public release: Simulacrum.txt "Release date: 6/6/24". ZIP member timestamps are 2024-07-03.
+original_release = { year = 2024, month = 6, day = 6 }
+page = "https://www.doomworld.com/idgames/levels/doom2/Ports/megawads/simulacrum"
+description = "A 32-map Doom II campaign that starts modestly and climbs into slaughter-scale fights in the later maps. It has its own soundtrack and graphics."
+permission = "Creative Commons Attribution 4.0 International. Copying and redistribution are allowed, including commercially, with appropriate credit and an indication of changes. DDL downloads the unmodified archive and keeps the bundled readme."
+tags = ["cacowards", "megawad", "challenging"]
+
+[base_game]
+game = "doom2"
+variants = []
+
+[compatibility]
+family = "mbf21"
+complevel = "mbf21"
+
+[compatibility.engine]
+range = "=0.30.1"
+status = "inspected"
+
+[compatibility.runtime]
+# UMAPINFO names the maps and their music. The menu selects the map, so no warp is prescribed.
+
+[verification]
+status = "inspected"
+tester = "DDL desk research"
+date = "2026-12-12"
+engine_version = "0.30.1"
+inspected = ["docs/research/reference-120-e.md §2", "Archive, member and WAD lump inspection including the COMPLVL and UMAPINFO lumps; authors' Simulacrum.txt; DSDA-Doom v0.30.1 complevel aliases"]
+notes = "Confirmed archive/member identities on three byte-identical mirrors. Simulacrum.txt says Game: Doom 2, 32 new levels, 'a set of 32 maps in MBF21 format', 'Target source port is DSDA-Doom' and 'May Not Run With: Anything that does not support MBF21'. The WAD's COMPLVL lump is the five bytes mbf21. UMAPINFO (4,561 B) names MAP01–MAP32 and points each map at a music lump (01MUS–32MUS). There is no DEHACKED, MAPINFO or DECORATE lump, despite the text template saying a Dehacked patch is included. Complevel mbf21 is the COMPLVL lump, which outranks the family convention. Supporting demos on https://dsdarchive.com/wads/simulacrum are recorded with DSDA-Doom at cl21, including DSDA-Doom v0.29.4cl21 (142 demos on the page read 2026-12-12). Tags: cacowards = 2024 Cacowards Top Twelve winner, https://www.doomworld.com/cacowards/2024/ (page not read live; doomworld.com returned 403 and the Wayback Machine timed out; role from docs/research/cacowards.md §2024); megawad = 32 map markers; challenging = the author writes that the set 'steadily climbs into challenge and slaughter territory in the later maps'. Not tagged classics: the stated release date is 2024-06-06, under five years before this review."
+limitations = ["Needs Deck Validation: Doom II IWAD selection, complevel, UMAPINFO map names and music, load order, gameplay and audio.", "The readme says a Dehacked patch is included, but the WAD directory has no DEHACKED lump. Confirm on the Deck that the intended gameplay is the map data alone."]
+
+[[packages]]
+id = "free"
+page = "https://www.doomworld.com/idgames/levels/doom2/Ports/megawads/simulacrum"
+urls = ["https://www.gamers.org/pub/idgames/levels/doom2/Ports/megawads/simulacrum.zip", "https://mirrors.lug.mtu.edu/idgames/levels/doom2/Ports/megawads/simulacrum.zip", "https://ftp.fu-berlin.de/pc/games/idgames/levels/doom2/Ports/megawads/simulacrum.zip"]
+size = 40979073
+sha256 = "f08373e4e18330985c78048e76d112bae8ac1cbab7e20dda34beefb6f36aafe0"
+kind = "zip"
+idgames_path = "levels/doom2/Ports/megawads/simulacrum.zip"
+
+[[packages.members]]
+id = "maps"
+path = "Simulacrum.wad"
+size = 148177980
+sha256 = "406b58723a870d8622e9334f24a225b09e89bd43f8f47d8fe702d7e0ee00fa81"
+keep = false
+
+[[packages.members]]
+id = "credits"
+path = "Simulacrum.txt"
+size = 3824
+sha256 = "7f063d326b3caf613fceb225709fe29517d6643151bfb2b55f4bab0d89ae98e4"
+keep = true
+
+[[components]]
+id = "main"
+label = "Simulacrum"
+description = "All 32 maps in one campaign, with the set's own soundtrack and graphics."
+optional = false
+default = true
+position = 1
+
+[[components.members]]
+package = "free"
+member = "maps"
+role = "maps"
