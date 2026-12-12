@@ -1,0 +1,93 @@
+# Confirmed bytes and release metadata: docs/research/reference-120-b.md §5; gathered 2026-12-12.
+schema_version = 1
+id = "capybara"
+title = "Capybara"
+authors = ["Nefelibeta and the Capybara contributors"]
+release = "2022-09-11"
+# First public release (spec 090): capybara.txt 'Release date: 2022/9/11'. ZIP member timestamps are the same day.
+original_release = { year = 2022, month = 9, day = 11 }
+page = "https://www.doomworld.com/idgames/levels/doom2/Ports/megawads/capybara"
+description = "A community batch of strange, brightly colored slaughter maps, each made in a short burst, with a capybara hidden in every level. The fights get much meaner as the difficulty goes up."
+permission = "Licensed under the Creative Commons Attribution 4.0 International License (https://creativecommons.org/licenses/by/4.0/). Copying, redistribution, and adaptation are permitted, including commercially, provided appropriate credit is given, with a link to the license and an indication of changes. DDL downloads the unmodified archive and keeps the bundled credits and guide."
+tags = ["cacowards", "challenging", "community-projects"]
+
+[base_game]
+game = "doom2"
+variants = []
+
+[compatibility]
+family = "boom"
+complevel = "boom"
+
+[compatibility.engine]
+range = "=0.30.1"
+status = "inspected"
+
+[compatibility.runtime]
+# MAP01–MAP21 plus MAP31 and MAP32, with UMAPINFO. The menu selects the map, so no warp is prescribed.
+# capybara_info.txt: 'This wad is balanced around pistol-starting'.
+pistol_start = true
+
+[verification]
+status = "inspected"
+tester = "DDL desk research"
+date = "2026-12-12"
+engine_version = "0.30.1"
+inspected = [
+  "docs/research/reference-120-b.md §5",
+  "Archive, member, WAD lump, UMAPINFO and embedded DEHACKED inspection; capybara.txt and capybara_info.txt",
+  "https://dsdarchive.com/wads/capybara demos, read 2026-12-12",
+  "docs/research/cacowards.md 2022 runner-up",
+]
+notes = "Confirmed archive and member identities on three allowlisted mirrors. capybara.wad has MAP01–MAP21, MAP31 and MAP32 (23 markers). MAP21 is labelled the credit map in capybara_info.txt and still has 130 things, so it is a reachable map and is not excluded from progress. A 213-byte UMAPINFO sets skies, one music change, and MAP32's next map. One embedded DEHACKED lump is 6,767 bytes (WhackEd4); three further DEHACKED lumps are empty. Boom SWITCHES and ANIMATED lumps are present. No COMPLVL lump. capybara.txt says 'Advanced engine needed: Boom-compatible (+UMAPINFO support)' and 'Boom-compatible (cl9)'. Complevel boom (9) follows that statement. https://dsdarchive.com/wads/capybara shows DSDA-Doom demos at complevel 9, including v0.30.1 (6). The guide says the set is a 'speed slaughtermap' community project, that maps were made within 24 hours, that 'Nefarious' is 'Served for experienced players only', and that playtesters faced 'unfair maps'. Tags: cacowards = 2022 runner-up, https://www.doomworld.com/cacowards/2022/, from docs/research/cacowards.md (Wayback of /cacowards/2022/best2/, 2022-12-10; a fresh fetch timed out); community-projects = the text calls it a community project and names the mappers in capybara_info.txt; challenging = 'challenging slaughtery gameplay' and 'experienced players only'. Not tagged megawad: 23 maps, under 30. Not tagged classics: 2022-09-11 is under five years before this review. Not tagged gimmick: the capybara hunt and the 24-hour making rule are extras, and the guide says the time limit is not strict."
+limitations = [
+  "Needs Deck Validation: Doom II IWAD selection, complevel, UMAPINFO skies and music, embedded DEHACKED application, pistol-start suggestion, load order, gameplay, audio and map selection.",
+  "The guide warns against mods that replace the embedded DEHACKED content, and that some slaughter maps can stutter. DDL does not load gameplay mods.",
+]
+
+[[packages]]
+id = "free"
+page = "https://www.doomworld.com/idgames/levels/doom2/Ports/megawads/capybara"
+urls = [
+  "https://www.gamers.org/pub/idgames/levels/doom2/Ports/megawads/capybara.zip",
+  "https://mirrors.lug.mtu.edu/idgames/levels/doom2/Ports/megawads/capybara.zip",
+  "https://ftp.fu-berlin.de/pc/games/idgames/levels/doom2/Ports/megawads/capybara.zip",
+]
+size = 12550478
+sha256 = "cf0afbaef16408fff42f28bd4f7aa0ac531cc31619cde01307c88a22e11889ba"
+kind = "zip"
+idgames_path = "levels/doom2/Ports/megawads/capybara.zip"
+
+[[packages.members]]
+id = "maps"
+path = "capybara.wad"
+size = 36836195
+sha256 = "95000daf90595f540c4f7266c788cd5a00374197c7181c7215d9f5a402e2c6bc"
+keep = false
+
+[[packages.members]]
+id = "credits"
+path = "capybara.txt"
+size = 4132
+sha256 = "e171cbcc3a0d1e6155b66774141e4f8b470a48abef6998b1f3c74dda3eb12da9"
+keep = true
+
+[[packages.members]]
+id = "guide"
+path = "capybara_info.txt"
+size = 8375
+sha256 = "8bf0e49fa1efaa331a1ac610b77482fa6b606d1246d97eb5cbe52a488e69d8c5"
+keep = true
+
+[[components]]
+id = "main"
+label = "Capybara"
+description = "The community maps in one set, with their own graphics and music."
+optional = false
+default = true
+position = 1
+
+[[components.members]]
+package = "free"
+member = "maps"
+role = "maps"

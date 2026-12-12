@@ -1,0 +1,84 @@
+# Confirmed bytes and release metadata: docs/research/reference-120-b.md §4; gathered 2026-12-12.
+schema_version = 1
+id = "community-chest-2"
+title = "Community Chest 2"
+authors = ["Cadman (team leader) and the Community Chest 2 authors"]
+release = "December 2004"
+# First public release (spec 090): cchest2.txt says 'Release date: December 2004' and does not name a day. Both ZIP members are timestamped 2004-12-06, which supplies the day.
+original_release = { year = 2004, month = 12, day = 6 }
+page = "https://www.doomworld.com/idgames/levels/doom2/Ports/megawads/cchest2"
+description = "A 32-map DOOM II set from twenty-six authors, so each map changes hands: furnaces, city streets, marble halls and hell. The project brings its own graphics and music."
+permission = "Authors may not use the contents of this file as a base for modification or reuse. Permissions were obtained from the original authors of any resources modified or included. Redistribution is permitted provided cchest2.txt travels with the file, unmodified and intact. DDL downloads the unmodified archive and keeps the bundled credits file."
+tags = ["cacowards", "classics", "community-projects", "megawad"]
+
+[base_game]
+game = "doom2"
+variants = []
+
+[compatibility]
+family = "boom"
+complevel = "boom"
+
+[compatibility.engine]
+range = "=0.30.1"
+status = "inspected"
+
+[compatibility.runtime]
+# Single continuous DOOM II mapset (MAP01–MAP32). The menu selects the map, so no warp is prescribed.
+
+[verification]
+status = "inspected"
+tester = "DDL desk research"
+date = "2026-12-12"
+engine_version = "0.30.1"
+inspected = [
+  "docs/research/reference-120-b.md §4",
+  "Archive, member, WAD lump and embedded DEHACKED inspection; cchest2.txt",
+  "https://dsdarchive.com/wads/cchest2 demos, read 2026-12-12",
+  "docs/research/cacowards.md 2004 Top Ten, page 3",
+]
+notes = "Confirmed archive and member identities on three allowlisted mirrors. Cchest2.wad has MAP01–MAP32, a 1,363-byte embedded DEHACKED lump (WhackEd2, Engine config = boom.cfg, map-name strings), and a Boom ANIMATED lump. There is no COMPLVL, UMAPINFO or MAPINFO lump. cchest2.txt says 'Advanced engine needed: Boom compatible', 'Game: DOOM2', '32 map megawad', and 'May Not Run With... Non-Boom compatible source ports' (voodoo dolls, and a seg limit on map 32). The same text says 'Dehacked/BEX Patch: No', but the wad bytes contain the embedded string table above; it is not a separate file and is not loaded twice. Complevel boom (9) follows the author's Boom line. https://dsdarchive.com/wads/cchest2 is mostly complevel 9 (PRBoom, and DSDA-Doom v0.27.5), with a minority of demos at complevel 2 and -1. Tags: cacowards = 2004 Top Ten, https://www.doomworld.com/cacowards/2004/, role winner, from docs/research/cacowards.md (Wayback of /11years/best3.php; a fresh fetch timed out); classics = December 2004, over five years old, with that Cacoward; community-projects = Cadman's team and 26 named mappers in cchest2.txt; megawad = 32 maps. Not tagged challenging: the text does not aim the set at experienced players."
+limitations = [
+  "Needs Deck Validation: Doom II IWAD selection, complevel, embedded DEHACKED map names, load order, gameplay, audio and map selection.",
+  "The text warns that map 32 hits a seg limit in ports that have not raised it, and that map 23 has visual errors in some ports. Confirm both on DSDA-Doom.",
+]
+
+[[packages]]
+id = "free"
+page = "https://www.doomworld.com/idgames/levels/doom2/Ports/megawads/cchest2"
+urls = [
+  "https://www.gamers.org/pub/idgames/levels/doom2/Ports/megawads/cchest2.zip",
+  "https://mirrors.lug.mtu.edu/idgames/levels/doom2/Ports/megawads/cchest2.zip",
+  "https://ftp.fu-berlin.de/pc/games/idgames/levels/doom2/Ports/megawads/cchest2.zip",
+]
+size = 8915095
+sha256 = "db6bbb7f25ae6cc9ea420c60745dc11c6d408029f11ed84d06182f17ce434b54"
+kind = "zip"
+idgames_path = "levels/doom2/Ports/megawads/cchest2.zip"
+
+[[packages.members]]
+id = "maps"
+path = "Cchest2.wad"
+size = 27884804
+sha256 = "e6374138a727c538871f7eb8410a142c75b4f91b0874689f423b2eb50a4ca47a"
+keep = false
+
+[[packages.members]]
+id = "credits"
+path = "cchest2.txt"
+size = 3652
+sha256 = "de0b908b7cfdb58a52a7b10d82d79da3c5d1643c4e53ccace2c49f9f6a52ede7"
+keep = true
+
+[[components]]
+id = "main"
+label = "Community Chest 2"
+description = "All 32 community maps in one campaign, with the set's own graphics and music."
+optional = false
+default = true
+position = 1
+
+[[components.members]]
+package = "free"
+member = "maps"
+role = "maps"
