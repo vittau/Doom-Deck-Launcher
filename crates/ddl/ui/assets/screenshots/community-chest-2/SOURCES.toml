@@ -1,0 +1,33 @@
+# Bundled screenshot sources and credit (spec 023, D-024).
+# Screenshots are the mapset authors' material: each file records its source URL,
+# source page, credit, original size, retrieval date and any permission text found.
+# A screenshot is removed on the author's request (D-024). Never edit the images
+# by hand; regenerate them from the recorded source at card size (scripts/lean-image.sh).
+schema_version = 1
+
+[[screenshot]]
+file = "01.jpg"
+source_url = "https://archive.org/download/wiki-doomwiki.org-20231010/images.zip/images%2FCommunityChest2-map06-bridge.png"
+source_page = "https://doomwiki.org/wiki/File:CommunityChest2-map06-bridge.png"
+credit = "Lutrov71"
+original_size = "1024x768"
+retrieved = "2026-12-12"
+permission = "DoomWiki file page for CommunityChest2-map06-bridge.png (https://doomwiki.org/w/images/3/31/CommunityChest2-map06-bridge.png), uploaded by Ducon; the image is in the gallery of the article \"MAP06: The View (Community Chest 2)\" with the caption \"The bridge\". The map is MAP06 \"The View\", credited to Lutrov71 in cchest2.txt. The file page text in the WikiTeam DoomWiki dump of 2025-04-23 reads: \"== Licensing == {{Screenshot-pwad}}\". Template:Screenshot-pwad is a wiki fair-use display notice for third-party level screenshots, not a redistribution licence. doomwiki.org returned HTTP 403 to automated requests and web.archive.org was unreachable, so the bytes were taken from the image archive of the WikiTeam DoomWiki dump of 2023-10-10 (item wiki-doomwiki.org-20231010, source_url) and the file page text from the 2025-04-23 dump (item wiki-doomwiki.org_w-20250423, history XML). Bundled as a representative in-game view under decision D-024, credited to the map author, and removed on request."
+
+[[screenshot]]
+file = "02.jpg"
+source_url = "https://archive.org/download/wiki-doomwiki.org-20231010/images.zip/images%2FCommunityChest2-map07-windows.png"
+source_page = "https://doomwiki.org/wiki/File:CommunityChest2-map07-windows.png"
+credit = "The Flange Peddler"
+original_size = "1024x768"
+retrieved = "2026-12-12"
+permission = "DoomWiki file page for CommunityChest2-map07-windows.png (https://doomwiki.org/w/images/d/d0/CommunityChest2-map07-windows.png), uploaded by Ducon; the image is in the gallery of the article \"MAP07: To Hell and Back (Community Chest 2)\" with the caption \"The road to hell\". The map is MAP07 \"To Hell and Back\", credited to The Flange Peddler in cchest2.txt. The file page text in the WikiTeam DoomWiki dump of 2025-04-23 reads: \"== Licensing == {{Screenshot-pwad}}\". Template:Screenshot-pwad is a wiki fair-use display notice for third-party level screenshots, not a redistribution licence. doomwiki.org returned HTTP 403 to automated requests and web.archive.org was unreachable, so the bytes were taken from the image archive of the WikiTeam DoomWiki dump of 2023-10-10 (item wiki-doomwiki.org-20231010, source_url) and the file page text from the 2025-04-23 dump (item wiki-doomwiki.org_w-20250423, history XML). Bundled as a representative in-game view under decision D-024, credited to the map author, and removed on request."
+
+[[screenshot]]
+file = "03.jpg"
+source_url = "https://archive.org/download/wiki-doomwiki.org-20231010/images.zip/images%2FCommunityChest2-map09-outside.png"
+source_page = "https://doomwiki.org/wiki/File:CommunityChest2-map09-outside.png"
+credit = "Graf Zahl"
+original_size = "1024x768"
+retrieved = "2026-12-12"
+permission = "DoomWiki file page for CommunityChest2-map09-outside.png (https://doomwiki.org/w/images/8/87/CommunityChest2-map09-outside.png), uploaded by Ducon; the image is in the gallery of the article \"MAP09: The Transformer (Community Chest 2)\" with the caption \"The secret knoll\". The map is MAP09 \"The Transformer\", credited to Graf Zahl in cchest2.txt. The file page text in the WikiTeam DoomWiki dump of 2025-04-23 reads: \"== Licensing == {{Screenshot-pwad}}\". Template:Screenshot-pwad is a wiki fair-use display notice for third-party level screenshots, not a redistribution licence. doomwiki.org returned HTTP 403 to automated requests and web.archive.org was unreachable, so the bytes were taken from the image archive of the WikiTeam DoomWiki dump of 2023-10-10 (item wiki-doomwiki.org-20231010, source_url) and the file page text from the 2025-04-23 dump (item wiki-doomwiki.org_w-20250423, history XML). Bundled as a representative in-game view under decision D-024, credited to the map author, and removed on request."

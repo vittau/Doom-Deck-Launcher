@@ -1,0 +1,33 @@
+# Bundled screenshot sources and credit (spec 023, D-024).
+# Screenshots are the mapset authors' material: each file records its source URL,
+# source page, credit, original size, retrieval date and any permission text found.
+# A screenshot is removed on the author's request (D-024). Never edit the images
+# by hand; regenerate them from the recorded source at card size (scripts/lean-image.sh).
+schema_version = 1
+
+[[screenshot]]
+file = "01.jpg"
+source_url = "https://i.imgur.com/SNa50nE.png"
+source_page = "https://imgur.com/a/XvEMw"
+credit = "Josh Sealy"
+original_size = "1360x768"
+retrieved = "2026-12-12"
+permission = "In-game screenshot from Josh Sealy's Imgur album titled Resurgence (https://imgur.com/a/XvEMw). His Doomworld release post (forum topic 66084) says \"Full-sized screenies here\" and the same post text, read on the ModDB copy of that announcement, links this album. The album description is empty. No separate image licence text was found. Bundled as a representative in-game view under decision D-024, credited to Josh Sealy, and removed on his request."
+
+[[screenshot]]
+file = "02.jpg"
+source_url = "https://i.imgur.com/CDN9fnE.png"
+source_page = "https://imgur.com/a/XvEMw"
+credit = "Josh Sealy"
+original_size = "1360x768"
+retrieved = "2026-12-12"
+permission = "In-game screenshot from Josh Sealy's Imgur album titled Resurgence (https://imgur.com/a/XvEMw). His Doomworld release post (forum topic 66084) says \"Full-sized screenies here\" and the same post text, read on the ModDB copy of that announcement, links this album. The album description is empty. No separate image licence text was found. Bundled as a representative in-game view under decision D-024, credited to Josh Sealy, and removed on his request."
+
+[[screenshot]]
+file = "03.jpg"
+source_url = "https://i.imgur.com/vewXLKe.jpeg"
+source_page = "https://imgur.com/a/XvEMw"
+credit = "Josh Sealy"
+original_size = "1024x576"
+retrieved = "2026-12-12"
+permission = "In-game screenshot from Josh Sealy's Imgur album titled Resurgence (https://imgur.com/a/XvEMw). His Doomworld release post (forum topic 66084) says \"Full-sized screenies here\" and the same post text, read on the ModDB copy of that announcement, links this album. The album description is empty. No separate image licence text was found. Bundled as a representative in-game view under decision D-024, credited to Josh Sealy, and removed on his request."

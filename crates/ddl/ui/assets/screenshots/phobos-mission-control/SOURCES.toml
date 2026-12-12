@@ -1,0 +1,33 @@
+# Bundled screenshot sources and credit (spec 023, D-024).
+# Screenshots are the mapset authors' material: each file records its source URL,
+# source page, credit, original size, retrieval date and any permission text found.
+# A screenshot is removed on the author's request (D-024). Never edit the images
+# by hand; regenerate them from the recorded source at card size (scripts/lean-image.sh).
+schema_version = 1
+
+[[screenshot]]
+file = "01.jpg"
+source_url = "https://archive.org/download/wiki-doomwiki.org-20231010/images.zip/images%2FE1m4b-start-arena.png"
+source_page = "https://doomwiki.org/wiki/File:E1m4b-start-arena.png"
+credit = "John Romero"
+original_size = "640x480"
+retrieved = "2026-12-12"
+permission = "DoomWiki file page for E1m4b-start-arena.png (https://doomwiki.org/w/images/1/15/E1m4b-start-arena.png), uploaded by MtErebus. Its text in the WikiTeam DoomWiki dump of 2025-04-23 reads: \"A screenshot of a 2016 level [[Phobos Mission Control]] by [[John Romero]]. An initial massacre has just started.\" with licensing {{Screenshot-pwad}}. Template:Screenshot-pwad is a wiki fair-use display notice for third-party level screenshots, not a redistribution licence. doomwiki.org returned HTTP 403 to automated requests and web.archive.org was unreachable, so the bytes were taken from the image archive of the WikiTeam DoomWiki dump of 2023-10-10 (item wiki-doomwiki.org-20231010, source_url) and the file page text from the 2025-04-23 dump (item wiki-doomwiki.org_w-20250423, history XML). Bundled as a representative in-game view under decision D-024, credited to the map author, and removed on request."
+
+[[screenshot]]
+file = "02.jpg"
+source_url = "https://archive.org/download/wiki-doomwiki.org-20231010/images.zip/images%2FE1m4b-balconies.png"
+source_page = "https://doomwiki.org/wiki/File:E1m4b-balconies.png"
+credit = "John Romero"
+original_size = "640x480"
+retrieved = "2026-12-12"
+permission = "DoomWiki file page for E1m4b-balconies.png (https://doomwiki.org/w/images/a/a8/E1m4b-balconies.png), uploaded by MtErebus. Its text in the WikiTeam DoomWiki dump of 2025-04-23 reads: \"A screenshot of a 2016 level [[Phobos Mission Control]] by [[John Romero]]. Two balconies in the far north.\" with licensing {{Screenshot-pwad}}. Template:Screenshot-pwad is a wiki fair-use display notice for third-party level screenshots, not a redistribution licence. doomwiki.org returned HTTP 403 to automated requests and web.archive.org was unreachable, so the bytes were taken from the image archive of the WikiTeam DoomWiki dump of 2023-10-10 (item wiki-doomwiki.org-20231010, source_url) and the file page text from the 2025-04-23 dump (item wiki-doomwiki.org_w-20250423, history XML). Bundled as a representative in-game view under decision D-024, credited to the map author, and removed on request."
+
+[[screenshot]]
+file = "03.jpg"
+source_url = "https://archive.org/download/wiki-doomwiki.org-20231010/images.zip/images%2FE1m4b-staircase.png"
+source_page = "https://doomwiki.org/wiki/File:E1m4b-staircase.png"
+credit = "John Romero"
+original_size = "640x480"
+retrieved = "2026-12-12"
+permission = "DoomWiki file page for E1m4b-staircase.png (https://doomwiki.org/w/images/8/85/E1m4b-staircase.png), uploaded by MtErebus. Its text in the WikiTeam DoomWiki dump of 2025-04-23 reads: \"A screenshot of a 2016 level [[Phobos Mission Control]] by [[John Romero]]. Some of the impressing visual design.\" with licensing {{Screenshot-pwad}}. Template:Screenshot-pwad is a wiki fair-use display notice for third-party level screenshots, not a redistribution licence. doomwiki.org returned HTTP 403 to automated requests and web.archive.org was unreachable, so the bytes were taken from the image archive of the WikiTeam DoomWiki dump of 2023-10-10 (item wiki-doomwiki.org-20231010, source_url) and the file page text from the 2025-04-23 dump (item wiki-doomwiki.org_w-20250423, history XML). Bundled as a representative in-game view under decision D-024, credited to the map author, and removed on request."

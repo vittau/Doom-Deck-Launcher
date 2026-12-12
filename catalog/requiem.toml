@@ -31,6 +31,19 @@ description = "A 32-map DOOM II campaign by a large crew. It opens in a wrecked 
 permission = "REQUIEM.TXT, kept with the download, credits the mappers, artists and musicians. It does not state a separate redistribution licence and it does not forbid redistribution. DDL downloads the unmodified archive from the authors' /idgames upload and keeps that text intact."
 tags = ["megawad", "classics", "community-projects"]
 
+# Bundled screenshot(s) (spec 121, D-024): the images live under
+# crates/ddl/ui/assets/screenshots/requiem/ with source, credit and permission
+# text in SOURCES.toml beside them; the build embeds them for card, detail and band.
+[[screenshots]]
+asset = "requiem/01.jpg"
+credit = "Adelusion / Florian Helmberger"
+[[screenshots]]
+asset = "requiem/02.jpg"
+credit = "Iikka Keranen"
+[[screenshots]]
+asset = "requiem/03.jpg"
+credit = "Matthias Worch"
+
 [base_game]
 game = "doom2"
 variants = []

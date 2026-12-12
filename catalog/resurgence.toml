@@ -11,6 +11,19 @@ description = "A 32-map DOOM II campaign that runs from short, sharp fights to l
 permission = "Authors may not use the contents of this file as a base for modification or reuse. Permissions were obtained from the original authors of any resources modified or included. Redistribution is permitted provided Resurge.txt travels with the file, unmodified and intact. DDL downloads the unmodified archive and keeps the bundled credits file."
 tags = ["cacowards", "challenging", "classics", "megawad"]
 
+# Bundled screenshot(s) (spec 121, D-024): the images live under
+# crates/ddl/ui/assets/screenshots/resurgence/ with source, credit and permission
+# text in SOURCES.toml beside them; the build embeds them for card, detail and band.
+[[screenshots]]
+asset = "resurgence/01.jpg"
+credit = "Josh Sealy"
+[[screenshots]]
+asset = "resurgence/02.jpg"
+credit = "Josh Sealy"
+[[screenshots]]
+asset = "resurgence/03.jpg"
+credit = "Josh Sealy"
+
 [base_game]
 game = "doom2"
 variants = []

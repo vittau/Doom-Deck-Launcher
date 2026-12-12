@@ -1,0 +1,33 @@
+# Bundled screenshot sources and credit (spec 023, D-024).
+# Screenshots are the mapset authors' material: each file records its source URL,
+# source page, credit, original size, retrieval date and any permission text found.
+# A screenshot is removed on the author's request (D-024). Never edit the images
+# by hand; regenerate them from the recorded source at card size (scripts/lean-image.sh).
+schema_version = 1
+
+[[screenshot]]
+file = "01.jpg"
+source_url = "https://www.jamespaddockmusic.com/wp-content/uploads/2021/01/jenesis-1.png"
+source_page = "https://www.jamespaddockmusic.com/doom/jenesis/"
+credit = "James \"Jimmy\" Paddock"
+original_size = "800x600"
+retrieved = "2026-12-12"
+permission = "In-game screenshot published on the author's Jenesis page. No separate image licence text was found on the page; the footer reads \"© James Paddock\". Bundled as a representative in-game view under decision D-024, credited to James Paddock, and removed on his request."
+
+[[screenshot]]
+file = "02.jpg"
+source_url = "https://www.jamespaddockmusic.com/wp-content/uploads/2021/01/jenesis-2.png"
+source_page = "https://www.jamespaddockmusic.com/doom/jenesis/"
+credit = "James \"Jimmy\" Paddock"
+original_size = "800x600"
+retrieved = "2026-12-12"
+permission = "In-game screenshot published on the author's Jenesis page. No separate image licence text was found on the page; the footer reads \"© James Paddock\". Bundled as a representative in-game view under decision D-024, credited to James Paddock, and removed on his request."
+
+[[screenshot]]
+file = "03.jpg"
+source_url = "https://www.jamespaddockmusic.com/wp-content/uploads/2021/01/jenesis-3.png"
+source_page = "https://www.jamespaddockmusic.com/doom/jenesis/"
+credit = "James \"Jimmy\" Paddock"
+original_size = "800x600"
+retrieved = "2026-12-12"
+permission = "In-game screenshot published on the author's Jenesis page. No separate image licence text was found on the page; the footer reads \"© James Paddock\". Bundled as a representative in-game view under decision D-024, credited to James Paddock, and removed on his request."
