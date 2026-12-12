@@ -2441,6 +2441,16 @@ fn selected_chip(ui: &AppWindow) -> String {
         .unwrap()
 }
 
+/// Spec 122 A1: the Official Expansions recipes by first public release.
+const OFFICIAL_CHRONOLOGY: [&str; 6] = [
+    "no-rest-for-the-living",
+    "tech-gone-bad",
+    "phobos-mission-control",
+    "sigil",
+    "sigil-ii",
+    "legacy-of-rust",
+];
+
 /// Spec 015 (R4–R6): category strip, favorites, tag chips; embedded catalog, no network.
 pub(super) fn categories_journey(window: &MinimalSoftwareWindow, ui: &AppWindow) {
     let temp = tempfile::tempdir().unwrap();
@@ -2478,6 +2488,7 @@ pub(super) fn categories_journey(window: &MinimalSoftwareWindow, ui: &AppWindow)
     // stay in catalog metadata but are not navigation chips.
     let used: Vec<_> = [
         "cacowards",
+        "official",
         "megawad",
         "community-projects",
         "doomer-boards",
@@ -2835,6 +2846,17 @@ pub(super) fn categories_journey(window: &MinimalSoftwareWindow, ui: &AppWindow)
         assert!(!cards.is_empty());
         if tag.id == "cacowards" {
             capture(window, "015-discover-category.png");
+        }
+        if tag.id == "official" {
+            // Spec 122 A1: the six official releases, oldest first, in the
+            // drawn order (`expected`; `cards` is sorted by id above).
+            let ids: Vec<&str> = expected
+                .iter()
+                .map(|card| items[(*card - 10) as usize].recipe.id.as_str())
+                .collect();
+            assert_eq!(ids, OFFICIAL_CHRONOLOGY, "Official Expansions order");
+            // Spec 122 R6: the strip with the new chip, its category open.
+            capture(window, "122-discover-official.png");
         }
     }
     // Triggers (L2/R2) step and wrap the same list, from the grid too.

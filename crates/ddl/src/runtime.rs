@@ -88,8 +88,9 @@ pub enum Category {
 }
 /// The owner's Discover order (spec 072 R1). Vocabulary entries outside this
 /// list keep their catalog metadata but are not navigation categories.
-const CATEGORY_ORDER: [&str; 8] = [
+const CATEGORY_ORDER: [&str; 9] = [
     "cacowards",
+    "official",
     "megawad",
     "community-projects",
     "doomer-boards",
@@ -5595,6 +5596,37 @@ mod category_tests {
             .map(|n| n.id - CHIP)
             .collect()
     }
+    /// Spec 122 A1: Official Expansions holds the six official releases, and
+    /// with nothing installed or favorited Discover lists them oldest first.
+    #[test]
+    fn official_expansions_list_the_six_releases_chronologically() {
+        let catalog = Catalog::embedded();
+        let mut official: Vec<_> = catalog
+            .recipes
+            .iter()
+            .map(|r| &r.recipe)
+            .filter(|r| ddl_core::catalog::shows_in_category(r, "official"))
+            .collect();
+        official.sort_by(|a, b| {
+            ddl_core::catalog::compare_discover_order(a, false, false, b, false, false)
+        });
+        let ids: Vec<&str> = official.iter().map(|r| r.id.as_str()).collect();
+        assert_eq!(
+            ids,
+            [
+                "no-rest-for-the-living",
+                "tech-gone-bad",
+                "phobos-mission-control",
+                "sigil",
+                "sigil-ii",
+                "legacy-of-rust",
+            ]
+        );
+        assert_eq!(
+            catalog.tags.get("official").map(|t| t.label.as_str()),
+            Some("Official Expansions")
+        );
+    }
     #[test]
     fn requested_categories_keep_the_owner_order_and_omit_other_navigation() {
         let catalog = Catalog::embedded();
@@ -5617,7 +5649,8 @@ mod category_tests {
             .collect();
         // `ids` follows the same constant, so also pin the owner's relative order.
         let position = |id: &str| ids.iter().position(|candidate| *candidate == id).unwrap();
-        assert!(position("cacowards") < position("megawad"));
+        assert_eq!(ids[..2], ["cacowards", "official"], "spec 122 R2");
+        assert!(position("official") < position("megawad"));
         assert!(position("megawad") < position("community-projects"));
         assert!(position("community-projects") < position("classics"));
         assert!(position("classics") < position("episode"));
@@ -5706,7 +5739,16 @@ mod category_tests {
         let (_window, ui) = crate::headless::setup();
         let catalog = Catalog::embedded();
         // All ordered vocabulary pairs include every pair any embedded recipe
-        // can expose, with either category lead, plus the longest pair.
+        // can expose, with either category lead, plus the longest pair. Every
+        // pair an embedded recipe carries fits whole. Spec 122: Official
+        // Expansions next to Community Projects or Beginner Friendly is wider
+        // than a card; no recipe carries such a pair, and one that did would
+        // keep its category lead and drop the second chip.
+        let carried = |a: &str, b: &str| {
+            catalog.recipes.iter().any(|r| {
+                r.recipe.tags.iter().any(|t| t == a) && r.recipe.tags.iter().any(|t| t == b)
+            })
+        };
         for first in &catalog.tags.tags {
             for second in &catalog.tags.tags {
                 if first.id == second.id {
@@ -5715,9 +5757,15 @@ mod category_tests {
                 let labels = [first.label.clone(), second.label.clone()];
                 let mut b = Nodes { nodes: vec![] };
                 b.discover_chips(&labels, 40., 282., 328.);
-                assert_eq!(b.nodes.len(), 2, "both labels fit: {labels:?}");
+                if carried(&first.id, &second.id) {
+                    assert_eq!(b.nodes.len(), 2, "both labels fit: {labels:?}");
+                } else {
+                    assert!(!b.nodes.is_empty(), "the lead always fits: {labels:?}");
+                }
                 assert_eq!(b.nodes[0].label.as_str(), first.label);
-                assert_eq!(b.nodes[1].x, b.nodes[0].x + b.nodes[0].w + 6.);
+                if let Some(second) = b.nodes.get(1) {
+                    assert_eq!(second.x, b.nodes[0].x + b.nodes[0].w + 6.);
+                }
                 for n in &b.nodes {
                     assert_eq!((n.y, n.h, n.size), (282., 26., 14.));
                     assert!(n.x >= 40. && n.x + n.w <= 368.);
