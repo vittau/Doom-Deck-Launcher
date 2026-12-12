@@ -1,0 +1,75 @@
+# Confirmed bytes and release metadata: docs/research/reference-120-h.md §1; gathered 2026-12-12.
+schema_version = 1
+id = "ultimate-doom-in-name-only"
+title = "Ultimate Doom in Name Only"
+authors = ["Matt \"Cannonball\" Powell", "Darryl \"dobu gabu maru\" Steffen", "UDINO team"]
+release = "Final text dated 2023-11-30 (first public release 2023-07-07; idgames upload 2023-12-06)"
+# First public release (spec 090): DoomWiki Ultimate Doom In Name Only, read 2026-12-12: first version 7 July 2023. The inspected UDINO.txt says 30/11/2023; DoomWiki dates the final idgames upload 6 December 2023.
+original_release = { year = 2023, month = 7, day = 7 }
+page = "https://www.doomworld.com/idgames/levels/doom/Ports/megawads/udino"
+description = "Thirty-six maps that rebuild Ultimate Doom from its original episode titles. The first two episodes are a warm-up and the last two are a raging inferno, and every map is meant to be started with a pistol."
+permission = "Authors may use the contents as a base for modification or reuse. Redistribution is permitted provided UDINO.txt travels with the file, unmodified and intact. DDL downloads the unmodified archive and keeps the bundled credits file."
+tags = ["cacowards", "megawad", "community-projects", "challenging"]
+
+[base_game]
+game = "doom"
+# E4 needs Ultimate Doom; the KEX re-release carries the same episode data.
+variants = ["doom-1.9ud", "doom-1.9ud-kex-2024-08-06", "doom-1.9ud-kex-2024-10-01"]
+
+[compatibility]
+family = "limit-removing"
+complevel = "vanilla"
+
+[compatibility.engine]
+range = "=0.30.1"
+status = "inspected"
+
+[compatibility.runtime]
+# Four Ultimate Doom episodes. The menu selects the episode, so no warp is prescribed.
+# The release text says every map is designed for a pistol start.
+pistol_start = true
+
+[verification]
+status = "inspected"
+tester = "DDL desk research"
+date = "2026-12-12"
+engine_version = "0.30.1"
+inspected = ["docs/research/reference-120-h.md §1", "Archive, member and WAD lump inspection; UDINO.txt; DoomWiki Ultimate Doom In Name Only (read 2026-12-12); DSDA archive demos at complevel 3"]
+notes = "Confirmed 36 map markers E1M1–E4M9, no DEHACKED or COMPLVL lump, a ZDoom MAPINFO lump (3,865 B) and GAMEINFO lump (99 B) that DSDA-Doom does not apply, and a UMAPINFO lump (915 B) that sets episode 4 music and the E4M2 secret exit to E4M9. Complevel vanilla (3 on Ultimate Doom) follows the author's 'Limit removing' line, the 'May Not Run With: Vanilla' line, the DSDA Doom and Crispy Doom test note, and DSDA demos recorded on DSDA-Doom at cl3 (https://dsdarchive.com/wads/udino). The bundled text's 30/11/2023 date is the final build; DoomWiki records the first public release as 2023-07-07. Tags: cacowards = 2023 Cacowards winner, https://www.doomworld.com/cacowards/2023/ (DoomWiki and docs/research/cacowards.md §2023 Top Twelve; the live year page was not re-read in this session); megawad = 36 maps in UDINO.txt and the WAD; community-projects = the UDINO team credited in UDINO.txt; challenging = the text says the set is 'D*I*F*F*I*C*U*L*T' and that players who have endured Resurgence and Scythe 2 are equipped for it."
+limitations = ["Needs Deck Validation: Ultimate Doom IWAD selection, vanilla/3 behavior, UMAPINFO episode-4 music, load order, gameplay, audio and episode menu.", "UDINO.txt tells ports without MAPINFO to load a separate E4_MUS file, but the archive contains only UDINO.wad and UDINO.txt; DSDA-Doom uses the UMAPINFO music entries instead.", "The skill-picture lumps rename the usual skill labels. That is cosmetic and was not gameplay-tested."]
+
+[[packages]]
+id = "free"
+page = "https://www.doomworld.com/idgames/levels/doom/Ports/megawads/udino"
+urls = ["https://www.gamers.org/pub/idgames/levels/doom/Ports/megawads/udino.zip", "https://mirrors.lug.mtu.edu/idgames/levels/doom/Ports/megawads/udino.zip", "https://ftp.fu-berlin.de/pc/games/idgames/levels/doom/Ports/megawads/udino.zip"]
+size = 14864518
+sha256 = "8f234c836e332d9ca6114cdef5b99267097d5750f7f59eb2d0cd8e5759d387fb"
+kind = "zip"
+idgames_path = "levels/doom/Ports/megawads/udino.zip"
+
+[[packages.members]]
+id = "maps"
+path = "UDINO.wad"
+size = 49613314
+sha256 = "d108d4616ce7616b63263fb10853ca2d1067eaadd5427763317d0419d24bc54b"
+keep = false
+
+[[packages.members]]
+id = "credits"
+path = "UDINO.txt"
+size = 12358
+sha256 = "7ed6669936f05472e68c61cb10e6b844d315506d3a19c8e8025d0bcdcd83a58d"
+keep = true
+
+[[components]]
+id = "main"
+label = "Ultimate Doom in Name Only"
+description = "All 36 maps, one episode at a time, with the set's replacement music."
+optional = false
+default = true
+position = 1
+
+[[components.members]]
+package = "free"
+member = "maps"
+role = "maps"

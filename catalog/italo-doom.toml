@@ -1,0 +1,72 @@
+# Confirmed bytes and release metadata: docs/research/reference-120-h.md §2; gathered 2026-12-12.
+schema_version = 1
+id = "italo-doom"
+title = "Italo-Doom"
+authors = ["Daniel \"dannebubinga\" Jakobsson", "Zachary \"Ribbiks\" Stephens"]
+release = "January 2016 (author text says 1 January 2016; archive timestamps 2016-01-12)"
+# First public release (spec 090): italo.txt says 01/01/2016, DoomWiki Italo-Doom says January 2016 with no day, and the ZIP timestamps are 2016-01-12. Day is not pinned.
+original_release = { year = 2016, month = 1 }
+page = "https://www.doomworld.com/idgames/levels/doom2/Ports/megawads/italo"
+description = "Twenty DOOM II maps named after club tracks, including Slice Me Nice and Thunderdome. They are a brutal fight on the hardest skill; on anything easier the opening map is packed with cyberdemons."
+permission = "Authors may use the contents as a base for modification or reuse. Redistribution is permitted provided italo.txt travels with the file, unmodified and intact. DDL downloads the unmodified archive and keeps the bundled credits file."
+tags = ["challenging", "classics"]
+
+[base_game]
+game = "doom2"
+variants = []
+
+[compatibility]
+family = "boom"
+complevel = "boom"
+
+[compatibility.engine]
+range = "=0.30.1"
+status = "inspected"
+
+[compatibility.runtime]
+# MAP01–MAP20 with ordinary Doom II exits. The menu selects the map, so no warp is prescribed.
+
+[verification]
+status = "inspected"
+tester = "DDL desk research"
+date = "2026-12-12"
+engine_version = "0.30.1"
+inspected = ["docs/research/reference-120-h.md §2", "Archive, member and WAD lump inspection; italo/italo.txt; DoomWiki Italo-Doom (read 2026-12-12); DSDA archive demos at complevel 9"]
+notes = "Confirmed 20 map markers MAP01–MAP20, an embedded DEHACKED lump that is only BEX [STRINGS] map titles (719 B), a ZDoom MAPINFO lump (2,448 B) that DSDA-Doom does not apply, and no COMPLVL or UMAPINFO lump. Complevel boom follows the author's 'Boom-compatible' line, the prboom+ 2.5.1.4 test note, and DSDA demos on DSDA-Doom v0.30.1 at cl9 (https://dsdarchive.com/wads/italo). The embedded title strings are applied with the WAD; there is no external DEH file to load. Tags: challenging = DoomWiki quotes a 2019 skill guide, 'each map is brutally crushing and will take a lot of grinding to beat', and states that only Ultra-Violence is usable because MAP01 is filled with cyberdemons on other skills; classics = January 2016, more than five years before this review, with that cited DoomWiki difficulty reputation and a long DSDA demo history."
+limitations = ["Needs Deck Validation: Doom II IWAD selection, boom/9 behavior, embedded title strings, load order, gameplay and audio.", "italo.txt says difficulty settings are not implemented. DoomWiki reports that MAP01 on any skill below Ultra-Violence is filled with cyberdemons."]
+
+[[packages]]
+id = "free"
+page = "https://www.doomworld.com/idgames/levels/doom2/Ports/megawads/italo"
+urls = ["https://www.gamers.org/pub/idgames/levels/doom2/Ports/megawads/italo.zip", "https://mirrors.lug.mtu.edu/idgames/levels/doom2/Ports/megawads/italo.zip", "https://ftp.fu-berlin.de/pc/games/idgames/levels/doom2/Ports/megawads/italo.zip"]
+size = 1706048
+sha256 = "c805451797e4991a373a2ddaf13c87b24a6991577b5069248036ddc979e1288a"
+kind = "zip"
+idgames_path = "levels/doom2/Ports/megawads/italo.zip"
+
+[[packages.members]]
+id = "maps"
+path = "italo/italo.wad"
+size = 5732961
+sha256 = "381d12c6192e4744f2fe4eea077bb5621735ca3900cb699499265010e4bd9755"
+keep = false
+
+[[packages.members]]
+id = "credits"
+path = "italo/italo.txt"
+size = 2384
+sha256 = "7b7bd92067d538860148052430ff69aef53280ab72fd1d6a94a622507fc9fc56"
+keep = true
+
+[[components]]
+id = "main"
+label = "Italo-Doom"
+description = "All twenty maps, named after club tracks and meant for the hardest skill."
+optional = false
+default = true
+position = 1
+
+[[components.members]]
+package = "free"
+member = "maps"
+role = "maps"

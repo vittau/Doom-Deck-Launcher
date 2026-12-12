@@ -1,0 +1,73 @@
+# Confirmed bytes and release metadata: docs/research/reference-120-h.md §4; gathered 2026-12-12.
+schema_version = 1
+id = "tech-gone-bad"
+title = "Tech Gone Bad"
+authors = ["John Romero"]
+release = "2016-01-15"
+# First public release (spec 090): e1m8b.txt "Release date: Jan 15, 2016"; DoomWiki Tech Gone Bad agrees, and the ZIP timestamps are 2016-01-15. DoomWiki SHA-1 of e1m8b.zip matches this archive.
+original_release = { year = 2016, month = 1, day = 15 }
+page = "https://www.doomworld.com/idgames/levels/doom/Ports/d-f/e1m8b"
+description = "John Romero's single-map return to the Phobos Anomaly. The door shuts, cracks from hell seep through the installation, and the portal is somewhere in the lab ahead."
+permission = "Authors may not use the contents as a base for modification or reuse. Redistribution is permitted provided e1m8b.txt travels with the file, unmodified and intact. DDL downloads the unmodified archive and keeps the bundled credits file."
+tags = ["episode", "cacowards", "classics"]
+
+[base_game]
+game = "doom"
+# E1M8 runs on registered Doom and Ultimate Doom. The readme also names Doom1.wad; shareware stays unplayable in the IWAD table, not in this recipe.
+variants = []
+
+[compatibility]
+family = "limit-removing"
+complevel = "vanilla"
+
+[compatibility.engine]
+range = "=0.30.1"
+status = "inspected"
+
+[compatibility.runtime]
+# One E1M8 replacement. The menu selects the map, so no warp is prescribed.
+
+[verification]
+status = "inspected"
+tester = "DDL desk research"
+date = "2026-12-12"
+engine_version = "0.30.1"
+inspected = ["docs/research/reference-120-h.md §4", "Archive, member and WAD lump inspection; e1m8b.txt; DoomWiki Tech Gone Bad (read 2026-12-12), whose published SHA-1 matches this zip; DSDA archive demos at complevel 3"]
+notes = "Confirmed one map marker E1M8 (11 lumps, a standard map), no DEHACKED, COMPLVL, UMAPINFO or MAPINFO lump, and no music lumps. Complevel vanilla (3 on Doom) follows the author's 'Limit-removing source ports' line, the Crispy Doom and PrBoom test notes, and DSDA demos recorded on PRBoom+ at cl3 (https://dsdarchive.com/wads/e1m8b). The readme's suggestion to drag the file onto ZDoom is a convenience, not the port requirement. Tags: episode = one map; cacowards = 2016 Cacowards Top Ten winner, https://www.doomworld.com/cacowards/2016/ (the 2016 awards used /23years/; docs/research/cacowards.md §2016 and DoomWiki, the live year page was not re-read in this session); classics = released 2016-01-15, more than five years before this review, with that Cacoward as lasting recognition."
+limitations = ["Needs Deck Validation: Doom IWAD selection, vanilla/3 behavior, load order, gameplay and audio.", "The readme says the map may not run with Doom2.exe."]
+
+[[packages]]
+id = "free"
+page = "https://www.doomworld.com/idgames/levels/doom/Ports/d-f/e1m8b"
+urls = ["https://www.gamers.org/pub/idgames/levels/doom/Ports/d-f/e1m8b.zip", "https://mirrors.lug.mtu.edu/idgames/levels/doom/Ports/d-f/e1m8b.zip", "https://ftp.fu-berlin.de/pc/games/idgames/levels/doom/Ports/d-f/e1m8b.zip"]
+size = 220162
+sha256 = "ac2f59b0f7218bad8a3958b87f829191f74f0a1dc327a1c5a9e9ae6fc47bba70"
+kind = "zip"
+idgames_path = "levels/doom/Ports/d-f/e1m8b.zip"
+
+[[packages.members]]
+id = "maps"
+path = "e1m8b.wad"
+size = 566157
+sha256 = "1771ee485a65e1b143032dbbf816ae0aa5c3fdfe56143adfb15ade05432aac5d"
+keep = false
+
+[[packages.members]]
+id = "credits"
+path = "e1m8b.txt"
+size = 2967
+sha256 = "6ac2f31058837de368a47d5f64426b64ff95f78a864ade0896c1607a885cdca1"
+keep = true
+
+[[components]]
+id = "main"
+label = "Tech Gone Bad"
+description = "The single Phobos Anomaly map, with hell cracking through the lab."
+optional = false
+default = true
+position = 1
+
+[[components.members]]
+package = "free"
+member = "maps"
+role = "maps"

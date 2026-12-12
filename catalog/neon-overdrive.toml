@@ -1,0 +1,74 @@
+# Confirmed bytes and release metadata: docs/research/reference-120-h.md §6; gathered 2026-12-12.
+schema_version = 1
+id = "neon-overdrive"
+title = "Neon Overdrive"
+authors = ["AshtralFiend", "Wo0p", "Daniel M. Hill", "Colton Murchison", "Treehouseminis", "stochastic", "Djoga", "mancubian_candidate"]
+release = "Final archive, WAD timestamp 2025-12-16 (first public release 2025-04-18; bundled text says April 20, 2025)"
+# First public release (spec 090): DoomWiki Neon Overdrive, read 2026-12-12, says 18 April 2025. NEONOVER.txt says April 20, 2025. The inspected WAD timestamp is 2025-12-16; DoomWiki dates the final idgames upload 22 December 2025.
+original_release = { year = 2025, month = 4, day = 18 }
+page = "https://www.doomworld.com/idgames/levels/doom2/Ports/megawads/neonover"
+description = "Sixteen DOOM II maps in a purple, vaporwave Neon City, from a reservoir of old memories to a hidden encore called Deja Vu. The fights run from classic scrapes to slaughter, and the set is meant to be pistol-started."
+permission = "Creative Commons Attribution-NonCommercial 4.0 International. Copying and redistribution are permitted with credit, including commercially only if the use stays non-commercial. DDL downloads the unmodified archive and keeps the bundled credits file."
+tags = ["cacowards", "community-projects"]
+
+[base_game]
+game = "doom2"
+variants = []
+
+[compatibility]
+family = "mbf21"
+complevel = "mbf21"
+
+[compatibility.engine]
+range = "=0.30.1"
+status = "inspected"
+
+[compatibility.runtime]
+# MAP01–MAP16. UMAPINFO sends MAP15 on to MAP16 and MAP16 back to MAP15. The menu selects the map, so no warp is prescribed.
+# The release text says the set is designed for pistol starts.
+pistol_start = true
+
+[verification]
+status = "inspected"
+tester = "DDL desk research"
+date = "2026-12-12"
+engine_version = "0.30.1"
+inspected = ["docs/research/reference-120-h.md §6", "Archive, member and WAD lump inspection; NEONOVER.txt; DoomWiki Neon Overdrive (read 2026-12-12); DSDA archive demos at complevel 21"]
+notes = "Confirmed 16 map markers MAP01–MAP16, an embedded DEHACKED lump (14,947 B, Doom version 21), a UMAPINFO lump (3,126 B), and ZDoom DECORATE (454 B) and SNDINFO (134 B) lumps. No COMPLVL lump. Complevel mbf21 follows the author's 'MBF21 + UMAPINFO Compatible Source port' line, the DEHACKED Doom version, and DSDA demos recorded on DSDA-Doom at cl21 (https://dsdarchive.com/wads/neonover). DECORATE and SNDINFO are GZDoom extras; the monster changes are in the embedded DEHACKED lump, which DSDA-Doom applies from the loaded WAD, so no external patch is loaded. Tags: cacowards = 2025 Cacowards winner, https://www.doomworld.com/cacowards/2025/ (DoomWiki and docs/research/cacowards.md §2025 Top Twelve; the live year page was not re-read in this session); community-projects = the eight mappers named in NEONOVER.txt and on DoomWiki. Not a megawad: 16 maps is below the 30-map rule."
+limitations = ["Needs Deck Validation: Doom II IWAD selection, mbf21 behavior, embedded DEHACKED, UMAPINFO progression, the custom palette, load order, gameplay and audio.", "GZDoom-only DECORATE and SNDINFO lumps are present and do not drive DSDA-Doom. The text also asks GZDoom players to use the software renderer for the custom palette."]
+
+[[packages]]
+id = "free"
+page = "https://www.doomworld.com/idgames/levels/doom2/Ports/megawads/neonover"
+urls = ["https://www.gamers.org/pub/idgames/levels/doom2/Ports/megawads/neonover.zip", "https://mirrors.lug.mtu.edu/idgames/levels/doom2/Ports/megawads/neonover.zip", "https://ftp.fu-berlin.de/pc/games/idgames/levels/doom2/Ports/megawads/neonover.zip"]
+size = 31198554
+sha256 = "aacb54e095a84a467a83cdffd642182add72565893b40e6afe7cf8ca8182a2f1"
+kind = "zip"
+idgames_path = "levels/doom2/Ports/megawads/neonover.zip"
+
+[[packages.members]]
+id = "maps"
+path = "NEONOVER.wad"
+size = 85099703
+sha256 = "5fb587de7bc6896b587e7893fc662f339b66a7ee85491d2e12c03689bb9bd3a8"
+keep = false
+
+[[packages.members]]
+id = "credits"
+path = "NEONOVER.txt"
+size = 10545
+sha256 = "2de8b2b8c0ed512b5bd11cc54786680b641350537a1f72969470c1098ddf2229"
+keep = true
+
+[[components]]
+id = "main"
+label = "Neon Overdrive"
+description = "All sixteen maps in Neon City, pistol-started, ending on the hidden Deja Vu encore."
+optional = false
+default = true
+position = 1
+
+[[components.members]]
+package = "free"
+member = "maps"
+role = "maps"
