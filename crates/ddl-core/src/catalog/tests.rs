@@ -1378,6 +1378,7 @@ fn embedded_catalog_loads_the_reference_recipes_without_skips() {
             "jenesis",
             "jolly-junkyard",
             "kama-sutra",
+            "legacy-of-rust",
             "legend-of-the-hidden-tech",
             "lilywhite-lilith",
             "luminous-gloom",
@@ -1640,6 +1641,7 @@ fn shipped_vocabulary_is_valid_and_has_the_spec_015_tags() {
         ids,
         [
             "cacowards",
+            "official",
             "megawad",
             "community-projects",
             "doomer-boards",
@@ -1654,16 +1656,17 @@ fn shipped_vocabulary_is_valid_and_has_the_spec_015_tags() {
     assert_eq!(Catalog::embedded().tags, vocabulary);
 }
 
-/// Specs 073/091: the owner's Discover sequence is the vocabulary's prefix, and
+/// Specs 073/091/122: the owner's Discover sequence is the vocabulary's prefix, and
 /// Featured/Beginner Friendly keep their vocabulary outside it.
 #[test]
 fn requested_discover_sequence_leads_the_vocabulary() {
     let vocabulary = vocabulary();
     let ordered: Vec<_> = vocabulary.ordered().iter().map(|t| t.id.as_str()).collect();
     assert_eq!(
-        &ordered[..8],
+        &ordered[..9],
         [
             "cacowards",
+            "official",
             "megawad",
             "community-projects",
             "doomer-boards",
@@ -1674,10 +1677,15 @@ fn requested_discover_sequence_leads_the_vocabulary() {
         ],
         "the requested category sequence, in order"
     );
-    let outside = &ordered[8..];
+    let outside = &ordered[9..];
     assert!(
         outside.contains(&"featured") && outside.contains(&"beginner-friendly"),
         "metadata tags stay in the vocabulary but out of the sequence: {outside:?}"
+    );
+    let official = vocabulary.get("official").expect("spec 122 tag");
+    assert_eq!(
+        (official.label.as_str(), official.order),
+        ("Official Expansions", 15)
     );
     let doomer_boards = vocabulary.get("doomer-boards").expect("new tag");
     assert_eq!(doomer_boards.label, "Doomer Boards");

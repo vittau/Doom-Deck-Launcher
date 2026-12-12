@@ -4,8 +4,8 @@
 # position of the tag's category in Discover. To propose a tag, edit this file
 # in the same pull request that first uses it (see CONTRIBUTING.md).
 # Spec 073, R5: orders 10–75 are the owner's requested Discover sequence
-# (Cacowards, Megawads, Community Projects, Doomer Boards, Classics, Episodes,
-# Challenging, Gimmick). Featured and Beginner Friendly keep their vocabulary but
+# (Cacowards, Official Expansions, Megawads, Community Projects, Doomer Boards,
+# Classics, Episodes, Challenging, Gimmick); spec 122 added Official Expansions. Featured and Beginner Friendly keep their vocabulary but
 # sit outside that sequence (80, 90); spec 072 hides them from the category strip.
 schema_version = 1
 
@@ -14,6 +14,12 @@ id = "cacowards"
 label = "Cacowards"
 description = "Honoured in a Doomworld Cacowards feature (winner or runner-up); the recipe cites the year page and the role."
 order = 10
+
+[[tags]]
+id = "official"
+label = "Official Expansions"
+description = "Released by id Software, a studio working with it, or one of Doom's original designers (for example John Romero's SIGIL); the recipe cites the release."
+order = 15
 
 [[tags]]
 id = "megawad"
