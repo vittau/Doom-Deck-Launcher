@@ -1,0 +1,79 @@
+# Confirmed bytes and release metadata: docs/research/reference-120-d.md; gathered 2026-12-12.
+schema_version = 1
+id = "community-chest-4"
+title = "Community Chest 4"
+authors = ["The Green Herring"]
+release = "Second release +, 2012-10-19 (first release 2012-08-17)"
+# First public release: cchest4.txt "August 17, 2012 (first release)". The pinned text is the 2012-10-19 hotfix.
+original_release = { year = 2012, month = 8, day = 17 }
+page = "https://www.doomworld.com/idgames/levels/doom2/Ports/megawads/cchest4"
+description = "Thirty-two DOOM II maps by twenty authors, gathered over four years, from tech bases and temples to large hellish showpieces, plus one hidden extra map."
+permission = "Authors may not use the contents as a base for modification or reuse without permission. Redistribution is permitted provided cchest4.txt travels with the file, unmodified and intact. DDL downloads the unmodified archive and keeps the bundled credits and changelog."
+tags = ["cacowards", "megawad", "classics", "community-projects"]
+
+[base_game]
+game = "doom2"
+variants = []
+
+[compatibility]
+family = "boom"
+complevel = "boom"
+
+[compatibility.engine]
+range = "=0.30.1"
+status = "inspected"
+
+[compatibility.runtime]
+# Continuous DOOM II run. ZDoom MAPINFO and Eternity EMAPINFO are inert. The menu selects the map, so no warp is prescribed.
+
+[verification]
+status = "inspected"
+tester = "DDL desk research"
+date = "2026-12-12"
+engine_version = "0.30.1"
+inspected = ["docs/research/reference-120-d.md", "Archive, member and WAD inspection; authors' cchest4.txt and changes.txt; DSDA-Doom v0.30.1 MAPINFO notes"]
+notes = "Confirmed archive/member identities on www.gamers.org, mirrors.lug.mtu.edu and ftp.fu-berlin.de (lethe.chinstrap.org also matched and is not listed). No COMPLVL lump. cchest4.txt asks for 'Boom-compatible source ports with an increased SEGS limit (PrBoom+ 2.5.1.3 -complevel 9 or Eternity Engine v3.40.25 Midgard recommended)' and says it may not run with Doom2.exe or original Boom.exe. Complevel boom follows that statement. Embedded DEHACKED is 'included inside the WAD' for level names and is not paired with an external patch. MAPINFO, ZMAPINFO and EMAPINFO are present and inert on DSDA-Doom since v0.30.0; there is no UMAPINFO. MAP01–MAP32 and MAP35 all have real THINGS (MAP32's marker lump is 413 bytes of prose, then a normal map). MAP35 is a hidden extra, not a credits stub, so it is not excluded. The nested cc4-tex.zip (3,775,461 B, sha256 135ea7d912ce037291191e36cdf41f8a274ec0ca7f0843427a3134463e23f972) is a texture starter with no maps; the text says other files required are none, so it is not loaded. https://dsdarchive.com/wads/cchest4 read 2026-12-12 is mostly complevel 9 (DSDA-Doom v0.24.2cl9, PRBoom v2.5.1.3cl9) with a minority of cl17 demos. Tags: cacowards = 2012 Cacowards Top Ten, listed as Community Chest IV, https://www.doomworld.com/cacowards/2012/ (the inventory's captured page is https://www.doomworld.com/19years/best2.php; neither page was re-read live this session; archived inventory docs/research/cacowards.md); megawad = 32 maps in cchest4.txt; classics = first release 2012-08-17, more than five years before this review, with the Cacoward as lasting recognition; community-projects = 20 authors, project leader The Green Herring. No set-wide difficulty claim, so it is not tagged challenging."
+limitations = ["Needs Deck Validation: Doom II IWAD selection, complevel 9, the increased segs limit, embedded DEHACKED, load order, gameplay, audio and map selection.", "One level requires the player to die to exit, and the bundled OPTIONS lump only forces that in Eternity. ZDoom MAPINFO and EMAPINFO do not apply, so map titles and that death-exit setting need a Deck check. MAP14's Mordeth bridge can mis-render on hardware ports."]
+
+[[packages]]
+id = "free"
+page = "https://www.doomworld.com/idgames/levels/doom2/Ports/megawads/cchest4"
+urls = ["https://www.gamers.org/pub/idgames/levels/doom2/Ports/megawads/cchest4.zip", "https://mirrors.lug.mtu.edu/idgames/levels/doom2/Ports/megawads/cchest4.zip", "https://ftp.fu-berlin.de/pc/games/idgames/levels/doom2/Ports/megawads/cchest4.zip"]
+size = 23538160
+sha256 = "a696d7ce189ea612dfc50c29c499f3924c0bc22b2f5c7510f4db64105ad09f13"
+kind = "zip"
+idgames_path = "levels/doom2/Ports/megawads/cchest4.zip"
+
+[[packages.members]]
+id = "maps"
+path = "cchest4.wad"
+size = 72442794
+sha256 = "0cbe32b1a8604fd18264f0db6dc047c989fbba1e1e581c0ae199cc701c92a5a1"
+keep = false
+
+[[packages.members]]
+id = "credits"
+path = "cchest4.txt"
+size = 21417
+sha256 = "cca6c46b64effa0be90af4d5bca3c6753a8b737f27fd32b6c87fdf33f82a246b"
+keep = true
+
+[[packages.members]]
+id = "changelog"
+path = "changes.txt"
+size = 3986
+sha256 = "21d1087125fd39916168bf7815df3e58dfa79e03f703bcd013e1d3a6402c1732"
+keep = true
+
+[[components]]
+id = "main"
+label = "Community Chest 4"
+description = "Thirty-two community maps, plus one hidden extra, with the set's own music and graphics."
+optional = false
+default = true
+position = 1
+
+[[components.members]]
+package = "free"
+member = "maps"
+role = "maps"

@@ -1,0 +1,106 @@
+# Confirmed bytes and release metadata: docs/research/reference-120-d.md; gathered 2026-12-12.
+schema_version = 1
+id = "180-minutes-pour-vivre"
+title = "180 Minutes Pour Vivre"
+authors = ["The French Doom Community"]
+release = "19 August 2020 (bonus map 24 October 2020)"
+# First public release: 180mpv.txt "19th of August, 2020". The pinned archive also contains the 24 October 2020 bonus map.
+original_release = { year = 2020, month = 8, day = 19 }
+page = "https://www.doomworld.com/idgames/levels/doom2/Ports/megawads/180mpv"
+description = "A 32-map DOOM II campaign from the French community. The opening maps are short, the later episodes are a serious step up from a typical DOOM II set, and an optional replacement for the last map is harder still."
+permission = "Authors may not use the contents as a base for modification or reuse. Redistribution is permitted provided 180mpv.txt travels with the file, unmodified and intact, and no commercial use is made. DDL downloads the unmodified archive and keeps the bundled credits files."
+tags = ["cacowards", "megawad", "classics", "community-projects", "challenging"]
+
+[base_game]
+game = "doom2"
+variants = []
+
+[compatibility]
+family = "limit-removing"
+complevel = "vanilla"
+
+[compatibility.engine]
+range = "=0.30.1"
+status = "inspected"
+
+[compatibility.runtime]
+# Continuous DOOM II run (MAP01–MAP32). ZMAPINFO is inert. The menu selects the map, so no warp is prescribed.
+
+[verification]
+status = "inspected"
+tester = "DDL desk research"
+date = "2026-12-12"
+engine_version = "0.30.1"
+inspected = ["docs/research/reference-120-d.md", "Archive, member and WAD inspection; authors' 180mpv.txt and 180mpv_info.txt; DSDA-Doom v0.30.1 DEHACKED behaviour"]
+notes = "Confirmed archive/member identities on www.gamers.org, mirrors.lug.mtu.edu and ftp.fu-berlin.de (lethe.chinstrap.org also matched and is not listed). 180mpv.wad has 32 real MAP01–MAP32 maps; GAMEINFO names DOOM2.WAD. No COMPLVL or UMAPINFO. ZMAPINFO (5,708 B) sends MAP01–MAP30 onward in order, MAP15's secret exit to MAP31, and MAP31/MAP32 back to MAP16. DSDA-Doom dropped ZDoom MAPINFO in v0.30.0; those secret slots match Doom II's built-in exits. Embedded DEHACKED is byte-identical to unpacked 180mpv_deh.deh (12,308 B, sha256 5a0b1ba82e00f2805ee523abe156e8c2b721bd56630afe60e59614200cf7ace9) and is not loaded again. Complevel vanilla (2 on Doom II) follows 180mpv_info.txt: 'should work with any Limit Removing port' and 'PrBoom is the recommended port (with compatibility level set to 2)'. https://dsdarchive.com/wads/180mpv read 2026-12-12 includes DSDA-Doom v0.27.4cl2 and PRBoom v2.5.1.3cl2. The optional bonus replaces MAP30 and is off by default. Tags: cacowards = 2020 Cacowards runner-up, https://www.doomworld.com/cacowards/2020/best3/ (page not read live this session; archived inventory docs/research/cacowards.md); megawad = 32 maps in 180mpv.txt; classics = first release 2020-08-19, more than five years before this review, with the Cacoward as lasting recognition; community-projects = author line 'The French Doom Community & friends'; challenging = 180mpv_info.txt says 'on average, this outing is harder than your typical Doom II levelset' and that the second episode is close to The Plutonia Experiment. The three-hour mapping rule is called guidance, not a restriction, so it is not tagged gimmick."
+limitations = ["Needs Deck Validation: Doom II IWAD selection, complevel, embedded DEHACKED (the Heresiarch replaces the Spider Mastermind), load order, gameplay, audio and map selection.", "ZMAPINFO, and the bonus wad's small DECORATE actor, are inert on DSDA-Doom. Confirm the MAP15 secret exit still reaches MAP31, and that the optional map replaces MAP30 only when that component is enabled."]
+
+[[packages]]
+id = "free"
+page = "https://www.doomworld.com/idgames/levels/doom2/Ports/megawads/180mpv"
+urls = ["https://www.gamers.org/pub/idgames/levels/doom2/Ports/megawads/180mpv.zip", "https://mirrors.lug.mtu.edu/idgames/levels/doom2/Ports/megawads/180mpv.zip", "https://ftp.fu-berlin.de/pc/games/idgames/levels/doom2/Ports/megawads/180mpv.zip"]
+size = 10032263
+sha256 = "6dab268edd19bb78bea3634ceba57616a7993178ac37d876f43dbd947b67c263"
+kind = "zip"
+idgames_path = "levels/doom2/Ports/megawads/180mpv.zip"
+
+[[packages.members]]
+id = "maps"
+path = "180mpv.wad"
+size = 27109683
+sha256 = "3f6d15a75abc68e7fe156872f61f36cf7f0272b975750457f079cca355da40f9"
+keep = false
+
+[[packages.members]]
+id = "bonus-maps"
+path = "180mpv_b.wad"
+size = 3692084
+sha256 = "da9ace996bd399b6b2adb2eb392eb4ec1f2f6c3fe30d086fbc8d81c65f065b49"
+keep = false
+
+[[packages.members]]
+id = "credits"
+path = "180mpv.txt"
+size = 3297
+sha256 = "b0021a17cd65bcf98a4907b5c10ba3a1a24094235b57c55bb2569d8102b5d73d"
+keep = true
+
+[[packages.members]]
+id = "guide"
+path = "180mpv_info.txt"
+size = 43069
+sha256 = "9133901544cba89d3eaa45b31388779eb71159f83e8e10d31bd0babef0964f38"
+keep = true
+
+[[packages.members]]
+id = "bonus-credits"
+path = "180mpv_b.txt"
+size = 13286
+sha256 = "3bf69378c203b8fb5d345fc778b72624bf8c231b80c86865a85b0151fb771a64"
+keep = true
+
+[[components]]
+id = "main"
+label = "180 Minutes Pour Vivre"
+description = "The 32-map campaign, from short opening maps to a large finale."
+optional = false
+default = true
+position = 1
+
+[[components.members]]
+package = "free"
+member = "maps"
+role = "maps"
+
+[[components]]
+id = "bonus"
+label = "Coeur de Haine"
+description = "An optional, harder replacement for the last map, with story text for the whole set."
+optional = true
+default = false
+position = 2
+
+[[components.members]]
+package = "free"
+member = "bonus-maps"
+role = "maps"

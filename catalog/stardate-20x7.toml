@@ -1,0 +1,72 @@
+# Confirmed bytes and release metadata: docs/research/reference-120-d.md; gathered 2026-12-12.
+schema_version = 1
+id = "stardate-20x7"
+title = "Stardate 20X7"
+authors = ["Ribbiks"]
+release = "24 May 2017"
+# First public release: sd20x7.txt "05/24/2017" (month 24 is impossible, so 24 May 2017).
+original_release = { year = 2017, month = 5, day = 24 }
+page = "https://www.doomworld.com/idgames/levels/doom2/Ports/s-u/sd20x7"
+description = "Hard DOOM II maps in a mostly purple world of villages, space bases and temples, with two secret maps after the main run. The author balanced the middle skill as the intended challenge."
+permission = "Creative Commons Attribution-NonCommercial-NoDerivatives 4.0. Copying and redistribution are allowed with credit and a link to the licence; commercial use and modified redistribution are not. DDL downloads the unmodified archive and keeps the bundled credits file."
+tags = ["cacowards", "classics", "challenging"]
+
+[base_game]
+game = "doom2"
+variants = []
+
+[compatibility]
+family = "boom"
+complevel = "boom"
+
+[compatibility.engine]
+range = "=0.30.1"
+status = "inspected"
+
+[compatibility.runtime]
+# Doom II map order. ZDoom MAPINFO is inert. The menu selects the map, so no warp is prescribed.
+
+[verification]
+status = "inspected"
+tester = "DDL desk research"
+date = "2026-12-12"
+engine_version = "0.30.1"
+inspected = ["docs/research/reference-120-d.md", "Archive, member, WAD and MAPINFO inspection; authors' sd20x7.txt"]
+notes = "Confirmed archive/member identities on www.gamers.org, mirrors.lug.mtu.edu and ftp.fu-berlin.de (lethe.chinstrap.org also matched and is not listed). Members live under the sd20x7/ directory, plus a zero-length directory entry that is not declared. No COMPLVL or UMAPINFO. sd20x7.txt says 'pr-boom+ / zdoom / equivalent' and '9 Boom-compatible maps (i.e. prb+ cl9)', Map # '01-09 + 31-32', and 'New levels: 11'. The WAD also contains MAP10 (THINGS 160 bytes, 16 things). ZDoom MAPINFO sends MAP09 and MAP32 to MAP10 and is inert on DSDA-Doom since v0.30.0, so ordinary Doom II order is MAP01–MAP10 with MAP31 and MAP32 as the usual secret slots. MUSINFO only retargets MAP32's music and does not gate progression. Embedded DEHACKED (6,603 B) is applied by the port; there is no external patch. Complevel boom follows the author's cl9 statement. https://dsdarchive.com/wads/sd20x7 read 2026-12-12 includes DSDA-Doom v0.18.0cl9 and PRBoom v2.5.1.4cl9. Tags: cacowards = 2017 Cacowards Top Ten, https://www.doomworld.com/cacowards/2017/ (the inventory's captured page is https://www.doomworld.com/24years/best3.php; neither page was re-read live this session; archived inventory docs/research/cacowards.md); classics = release 2017-05-24, more than five years before this review, with the Cacoward as lasting recognition; challenging = the author writes 'These maps are really god damn hard' and that UV is for 'hardcore sadomasochists'. Not a megawad (11 listed maps, 12 markers) and not an episode (more than nine). One author, so it is not tagged community-projects."
+limitations = ["Needs Deck Validation: Doom II IWAD selection, complevel 9, embedded DEHACKED, load order, gameplay, audio and map selection.", "ZDoom MAPINFO and MUSINFO do not apply. Confirm MAP09's exit, the two secret maps, and the small MAP10 (absent from the author's map-number line) still play in the intended order. The author says to play on Hurt Me Plenty or Hey, Not Too Rough rather than Ultra-Violence."]
+
+[[packages]]
+id = "free"
+page = "https://www.doomworld.com/idgames/levels/doom2/Ports/s-u/sd20x7"
+urls = ["https://www.gamers.org/pub/idgames/levels/doom2/Ports/s-u/sd20x7.zip", "https://mirrors.lug.mtu.edu/idgames/levels/doom2/Ports/s-u/sd20x7.zip", "https://ftp.fu-berlin.de/pc/games/idgames/levels/doom2/Ports/s-u/sd20x7.zip"]
+size = 7900619
+sha256 = "d3c4e31327348feace4d3acda2dc44310ec93421816aeca80a71f8b641858cf5"
+kind = "zip"
+idgames_path = "levels/doom2/Ports/s-u/sd20x7.zip"
+
+[[packages.members]]
+id = "maps"
+path = "sd20x7/sd20x7.wad"
+size = 31255679
+sha256 = "846d195bfaf36ba72d47288f29f47a69834def921c742f859aaacb1dcad90ea8"
+keep = false
+
+[[packages.members]]
+id = "credits"
+path = "sd20x7/sd20x7.txt"
+size = 10233
+sha256 = "c5a2fde1077415a7e9ab3da04de00b0925eaccbc3c1ae647ab7ba148416e29c8"
+keep = true
+
+[[components]]
+id = "main"
+label = "Stardate 20X7"
+description = "The main run and two secret maps in a purple world of villages, space bases and temples."
+optional = false
+default = true
+position = 1
+
+[[components.members]]
+package = "free"
+member = "maps"
+role = "maps"

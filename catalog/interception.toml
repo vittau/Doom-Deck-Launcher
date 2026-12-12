@@ -1,0 +1,72 @@
+# Confirmed bytes and release metadata: docs/research/reference-120-d.md; gathered 2026-12-12.
+schema_version = 1
+id = "interception"
+title = "Interception"
+authors = ["The Interceptors"]
+release = "Version 1.7 (text release date 2013-01-16)"
+# First public date in intercep.txt: "1/16/2013". Month 16 is impossible, so 16 January 2013. This archive's changelog includes Version 1.7, which added the COMPLVL lump; that update has no separate date in the text.
+original_release = { year = 2013, month = 1, day = 16 }
+page = "https://www.doomworld.com/idgames/levels/doom2/megawads/intercep"
+description = "A 32-map DOOM II set about a distress call from an archaeology site. The maps move from military bases and an underground necropolis into Hell."
+permission = "Creative Commons Attribution-NonCommercial 4.0. Copying, redistribution and adaptation are allowed with credit and a link to the licence; commercial use is not. DDL downloads the unmodified archive and keeps the bundled credits file."
+tags = ["cacowards", "megawad", "classics", "community-projects"]
+
+[base_game]
+game = "doom2"
+variants = []
+
+[compatibility]
+family = "vanilla"
+complevel = "vanilla"
+
+[compatibility.engine]
+range = "=0.30.1"
+status = "inspected"
+
+[compatibility.runtime]
+# Continuous DOOM II run (MAP01–MAP32). ZDoom MAPINFO is inert and matches that order. The menu selects the map, so no warp is prescribed.
+
+[verification]
+status = "inspected"
+tester = "DDL desk research"
+date = "2026-12-12"
+engine_version = "0.30.1"
+inspected = ["docs/research/reference-120-d.md", "Archive, member, COMPLVL and MAPINFO inspection; authors' intercep.txt"]
+notes = "Assigned after deus-vult-ii was dropped. Confirmed archive/member identities on www.gamers.org, mirrors.lug.mtu.edu and ftp.fu-berlin.de (lethe.chinstrap.org also matched and is not listed). intercep.txt: 'Interception is a vanilla-compatible megawad for DOOM II', Game 'Doom 2', 32 maps, Author 'The Interceptors', Release date '1/16/2013'. Version 1.7 'Added a COMPLVL lump to specify vanilla compatibility.' COMPLVL is exactly the seven bytes 'vanilla' (sha256 5296c024e03e439ba3d72c8e432d4f890b3cd0d2c36d67d428aa1e401e675b69). No UMAPINFO. ZDoom MAPINFO (7,572 B) chains MAP01–MAP30 in order, MAP15's secret exit to MAP31, and MAP31/MAP32 back to MAP16, which is Doom II's built-in order, so the inert lump does not change the run. Embedded DEHACKED equals unpacked intercep.deh (6,615 B, sha256 be62b53f0d17fa85f29e6f10bd4f4f668797a8b65df5666606be958c8d1acd19) and is not loaded again. https://dsdarchive.com/wads/intercep read 2026-12-12 includes DSDA-Doom v0.21.3cl2 and PRBoom v2.5.1.3cl2, with a minority of other complevels. Tags: cacowards = 2013 Cacowards runner-up, https://www.doomworld.com/cacowards/2013/ (the inventory's captured page is https://www.doomworld.com/20years/best1.php; neither page was re-read live this session; archived inventory docs/research/cacowards.md); megawad = 32 maps; classics = 2013-01-16, more than five years before this review, with the Cacoward as lasting recognition; community-projects = the named Interceptors team. No set-wide difficulty claim, so it is not tagged challenging."
+limitations = ["Needs Deck Validation: Doom II IWAD selection, complevel 2, embedded DEHACKED, load order, gameplay, audio and map selection.", "The Version 1.7 notes say visplane crashes were fixed, but arch-vile jumps on MAP16 and MAP19 can still crash. ZDoom MAPINFO does not apply."]
+
+[[packages]]
+id = "free"
+page = "https://www.doomworld.com/idgames/levels/doom2/megawads/intercep"
+urls = ["https://www.gamers.org/pub/idgames/levels/doom2/megawads/intercep.zip", "https://mirrors.lug.mtu.edu/idgames/levels/doom2/megawads/intercep.zip", "https://ftp.fu-berlin.de/pc/games/idgames/levels/doom2/megawads/intercep.zip"]
+size = 3900355
+sha256 = "07b6a762bec739378fb56b12283e5e3f00d1e14d9aa4d6da1beddc603cb8a35d"
+kind = "zip"
+idgames_path = "levels/doom2/megawads/intercep.zip"
+
+[[packages.members]]
+id = "maps"
+path = "intercep.wad"
+size = 13246604
+sha256 = "72f4f8b9121efa32b149b4ce9de50856979de4010587b3daa740910dd72160b4"
+keep = false
+
+[[packages.members]]
+id = "credits"
+path = "intercep.txt"
+size = 29508
+sha256 = "b2323173a47e03f26908f8872b9b735ede797b6c7a3fa85b6e7086afc479dc0b"
+keep = true
+
+[[components]]
+id = "main"
+label = "Interception"
+description = "All 32 maps, from the excavation site through military bases and a necropolis into Hell."
+optional = false
+default = true
+position = 1
+
+[[components.members]]
+package = "free"
+member = "maps"
+role = "maps"
