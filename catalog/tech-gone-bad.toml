@@ -9,7 +9,7 @@ original_release = { year = 2016, month = 1, day = 15 }
 page = "https://www.doomworld.com/idgames/levels/doom/Ports/d-f/e1m8b"
 description = "John Romero's single-map return to the Phobos Anomaly. The door shuts, cracks from hell seep through the installation, and the portal is somewhere in the lab ahead."
 permission = "Authors may not use the contents as a base for modification or reuse. Redistribution is permitted provided e1m8b.txt travels with the file, unmodified and intact. DDL downloads the unmodified archive and keeps the bundled credits file."
-tags = ["episode", "cacowards", "classics"]
+tags = ["episode", "cacowards", "classics", "official"]
 
 [[screenshots]]
 asset = "tech-gone-bad/01.jpg"
@@ -45,7 +45,7 @@ tester = "DDL desk research"
 date = "2026-12-12"
 engine_version = "0.30.1"
 inspected = ["docs/research/reference-120-h.md §4", "Archive, member and WAD lump inspection; e1m8b.txt; DoomWiki Tech Gone Bad (read 2026-12-12), whose published SHA-1 matches this zip; DSDA archive demos at complevel 3"]
-notes = "Confirmed one map marker E1M8 (11 lumps, a standard map), no DEHACKED, COMPLVL, UMAPINFO or MAPINFO lump, and no music lumps. Complevel vanilla (3 on Doom) follows the author's 'Limit-removing source ports' line, the Crispy Doom and PrBoom test notes, and DSDA demos recorded on PRBoom+ at cl3 (https://dsdarchive.com/wads/e1m8b). The readme's suggestion to drag the file onto ZDoom is a convenience, not the port requirement. Tags: episode = one map; cacowards = 2016 Cacowards Top Ten winner, https://www.doomworld.com/cacowards/2016/ (the 2016 awards used /23years/; docs/research/cacowards.md §2016 and DoomWiki, the live year page was not re-read in this session); classics = released 2016-01-15, more than five years before this review, with that Cacoward as lasting recognition."
+notes = "Confirmed one map marker E1M8 (11 lumps, a standard map), no DEHACKED, COMPLVL, UMAPINFO or MAPINFO lump, and no music lumps. Complevel vanilla (3 on Doom) follows the author's 'Limit-removing source ports' line, the Crispy Doom and PrBoom test notes, and DSDA demos recorded on PRBoom+ at cl3 (https://dsdarchive.com/wads/e1m8b). The readme's suggestion to drag the file onto ZDoom is a convenience, not the port requirement. Tags: episode = one map; cacowards = 2016 Cacowards Top Ten winner, https://www.doomworld.com/cacowards/2016/ (the 2016 awards used /23years/; docs/research/cacowards.md §2016 and DoomWiki, the live year page was not re-read in this session); classics = released 2016-01-15, more than five years before this review, with that Cacoward as lasting recognition; official = John Romero, one of Doom's original designers, released it on 2016-01-15 as his new E1M8 and signs its e1m8b.txt (docs/research/reference-120-h.md §4; DoomWiki Tech Gone Bad)."
 limitations = ["Needs Deck Validation: Doom IWAD selection, vanilla/3 behavior, load order, gameplay and audio.", "The readme says the map may not run with Doom2.exe."]
 
 [[packages]]

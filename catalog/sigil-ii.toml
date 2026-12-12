@@ -9,7 +9,7 @@ original_release = { year = 2023, month = 12, day = 10 }
 page = "https://romero.com/sigil"
 description = "Episode 6 for DOOM with a free MIDI soundtrack by James Paddock."
 permission = "Redistribution permitted with the bundled permission text intact and unmodified. See kept credits/readme members for full terms and resource credits."
-tags = ["featured", "episode", "challenging"]
+tags = ["featured", "episode", "challenging", "official"]
 
 # Bundled screenshot(s) (spec 023, D-024): the images live under
 # crates/ddl/ui/assets/screenshots/sigil-ii/ with source, credit and permission
@@ -39,7 +39,7 @@ tester = "DDL desk research"
 date = "2026-10-16"
 engine_version = "0.30.1"
 inspected = ["docs/research/reference-sigil.md §1–§5", "Archive sizes and SHA-256; WAD lump listings; DSDA-Doom v0.30.1 source", "Owner-supplied SIGIL II registered v1.0 directory inspected read-only 2026-10-21: docs/research/reference-sigil.md §2.1 and docs/reports/068-sigil-purchased-editions.md"]
-notes = "Confirmed archive/member identities and source inspection. The owner-supplied registered v1.0 directory confirms SIGIL_II_MP3_V1_0.WAD is a complete 171-lump E6M1–E6M9 mapset carrying 11 MP3 lumps; every non-music lump is byte-identical to the free WAD, so it replaces rather than augments it. Complevel vanilla; no gameplay or audio test performed. Tags: episode = nine maps E6M1–E6M9 (docs/research/reference-sigil.md); challenging = the romero.com release page calls it \"some hardcore classic DOOM punishment\" (docs/research/reference-sigil.md, Confirmed); featured = D-010 reference recipe. No Cacoward found for SIGIL II, so it is not tagged cacowards. Widescreen status bar credit: doom_widehud by NightFright and contributors (GPL-3.0), https://github.com/NightFright2k19/doom_widehud; SIGIL_II_V1_0.WAD replaces no status-bar lump, so the base-game Doom/Doom II bar is offered."
+notes = "Confirmed archive/member identities and source inspection. The owner-supplied registered v1.0 directory confirms SIGIL_II_MP3_V1_0.WAD is a complete 171-lump E6M1–E6M9 mapset carrying 11 MP3 lumps; every non-music lump is byte-identical to the free WAD, so it replaces rather than augments it. Complevel vanilla; no gameplay or audio test performed. Tags: episode = nine maps E6M1–E6M9 (docs/research/reference-sigil.md); challenging = the romero.com release page calls it \"some hardcore classic DOOM punishment\" (docs/research/reference-sigil.md, Confirmed); featured = D-010 reference recipe; official = released by John Romero, one of Doom's original designers, from his own page https://romero.com/sigil (docs/research/reference-sigil.md SIGIL II §1). No Cacoward found for SIGIL II, so it is not tagged cacowards. Widescreen status bar credit: doom_widehud by NightFright and contributors (GPL-3.0), https://github.com/NightFright2k19/doom_widehud; SIGIL_II_V1_0.WAD replaces no status-bar lump, so the base-game Doom/Doom II bar is offered."
 limitations = ["Needs Deck Validation: IWAD/complevel, load order, gameplay, audio and episode menu.", "SIGIL_II_MP3_V1_0.WAD MP3 playback is supported by DSDA-Doom v0.30.1's SDL_mixer path per source inspection but was not played; remains Needs Deck Validation."]
 
 [[packages]]

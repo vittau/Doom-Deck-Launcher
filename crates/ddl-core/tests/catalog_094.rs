@@ -140,7 +140,7 @@ fn evidence_keeps_the_bfg_hash_kex_caveat_and_earned_tags() {
 
     let mut tags = recipe.tags.clone();
     tags.sort_unstable();
-    assert_eq!(tags, ["cacowards", "classics", "episode"]);
+    assert_eq!(tags, ["cacowards", "classics", "episode", "official"]);
     for tag in &recipe.tags {
         assert!(
             catalog.tags.get(tag).is_some(),
