@@ -11,6 +11,19 @@ description = "A 32-map solo campaign in the tradition of Memento Mori, Hell Rev
 permission = "Authors may use the contents as a base for modification or reuse, but may not include any of these maps in another megawad. Redistribution is permitted provided jenesis.txt travels with the file, unmodified and intact. DDL downloads the unmodified archive and keeps the bundled credits file."
 tags = ["cacowards", "megawad", "classics"]
 
+# Bundled screenshot(s) (spec 121, D-024): the images live under
+# crates/ddl/ui/assets/screenshots/jenesis/ with source, credit and permission
+# text in SOURCES.toml beside them; the build embeds them for card, detail and band.
+[[screenshots]]
+asset = "jenesis/01.jpg"
+credit = "James \"Jimmy\" Paddock"
+[[screenshots]]
+asset = "jenesis/02.jpg"
+credit = "James \"Jimmy\" Paddock"
+[[screenshots]]
+asset = "jenesis/03.jpg"
+credit = "James \"Jimmy\" Paddock"
+
 [base_game]
 game = "doom2"
 variants = []
