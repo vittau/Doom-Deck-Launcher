@@ -11,6 +11,18 @@ description = "A 32-map TeamTNT campaign for DOOM II, told as one continuing sto
 permission = "Icarus: Alien Vanguard is copyrighted 1996 by TeamTNT. It is free and not public domain. The authors say not to take material out of the levels or take levels out of Icarus, and they did not want the set sold on a CD compilation. DDL downloads the unmodified archive from the authors' /idgames upload and keeps ICARUS.TXT intact."
 tags = ["megawad", "classics", "community-projects"]
 
+[[screenshots]]
+asset = "icarus-alien-vanguard/01.jpg"
+credit = "TeamTNT"
+
+[[screenshots]]
+asset = "icarus-alien-vanguard/02.jpg"
+credit = "TeamTNT"
+
+[[screenshots]]
+asset = "icarus-alien-vanguard/03.jpg"
+credit = "TeamTNT"
+
 [base_game]
 game = "doom2"
 variants = []

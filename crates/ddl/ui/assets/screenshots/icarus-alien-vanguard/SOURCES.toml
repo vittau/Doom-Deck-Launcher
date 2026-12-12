@@ -1,0 +1,33 @@
+# Bundled screenshot sources and credit (spec 121, D-024).
+# Screenshots are the mapset authors' material: each file records its source URL,
+# source page, credit, original size, retrieval date and any permission text found.
+# A screenshot is removed on the author's request (D-024). Never edit the images
+# by hand; regenerate them from the recorded source at card size (scripts/lean-image.sh).
+schema_version = 1
+
+[[screenshot]]
+file = "01.jpg"
+source_url = "https://archive.org/download/wiki-doomwiki.org-20231010/images.zip/images%2FIcarusAlienVanguard-MAP01-start.png"
+source_page = "https://doomwiki.org/wiki/File:IcarusAlienVanguard-MAP01-start.png"
+credit = "TeamTNT"
+original_size = "1920x1080"
+retrieved = "2026-12-12"
+permission = "DoomWiki file page for IcarusAlienVanguard-MAP01-start.png (https://doomwiki.org/w/images/0/03/IcarusAlienVanguard-MAP01-start.png), uploaded by Ducon. Its text in the WikiTeam DoomWiki dump of 2025-04-23 on archive.org (item wiki-doomwiki.org_w-20250423, history XML) reads: \"== Licensing == {{Screenshot-pwad}}\" (no summary). Template:Screenshot-pwad is a wiki fair-use display notice for third-party level screenshots, not a redistribution licence. doomwiki.org returned HTTP 403 to automated requests and web.archive.org was unreachable, so the bytes were taken from the image archive of the WikiTeam DoomWiki dump of 2023-10-10 (item wiki-doomwiki.org-20231010, source_url). Bundled as a representative in-game view under decision D-024, credited to the mapset author, and removed on request."
+
+[[screenshot]]
+file = "02.jpg"
+source_url = "https://archive.org/download/wiki-doomwiki.org-20231010/images.zip/images%2FIcarusAlienVanguard-MAP05-wood.png"
+source_page = "https://doomwiki.org/wiki/File:IcarusAlienVanguard-MAP05-wood.png"
+credit = "TeamTNT"
+original_size = "1920x1080"
+retrieved = "2026-12-12"
+permission = "DoomWiki file page for IcarusAlienVanguard-MAP05-wood.png (https://doomwiki.org/w/images/1/11/IcarusAlienVanguard-MAP05-wood.png), uploaded by Ducon. Its text in the WikiTeam DoomWiki dump of 2025-04-23 on archive.org (item wiki-doomwiki.org_w-20250423, history XML) reads: \"== Licensing == {{Screenshot-pwad}}\" (no summary). Template:Screenshot-pwad is a wiki fair-use display notice for third-party level screenshots, not a redistribution licence. doomwiki.org returned HTTP 403 to automated requests and web.archive.org was unreachable, so the bytes were taken from the image archive of the WikiTeam DoomWiki dump of 2023-10-10 (item wiki-doomwiki.org-20231010, source_url). Bundled as a representative in-game view under decision D-024, credited to the mapset author, and removed on request."
+
+[[screenshot]]
+file = "03.jpg"
+source_url = "https://archive.org/download/wiki-doomwiki.org-20231010/images.zip/images%2FIcarusAlienVanguard-MAP09-outside.png"
+source_page = "https://doomwiki.org/wiki/File:IcarusAlienVanguard-MAP09-outside.png"
+credit = "TeamTNT"
+original_size = "1920x1080"
+retrieved = "2026-12-12"
+permission = "DoomWiki file page for IcarusAlienVanguard-MAP09-outside.png (https://doomwiki.org/w/images/c/c9/IcarusAlienVanguard-MAP09-outside.png), uploaded by Ducon. Its text in the WikiTeam DoomWiki dump of 2025-04-23 on archive.org (item wiki-doomwiki.org_w-20250423, history XML) reads: \"== Licensing == {{Screenshot-pwad}}\" (no summary). Template:Screenshot-pwad is a wiki fair-use display notice for third-party level screenshots, not a redistribution licence. doomwiki.org returned HTTP 403 to automated requests and web.archive.org was unreachable, so the bytes were taken from the image archive of the WikiTeam DoomWiki dump of 2023-10-10 (item wiki-doomwiki.org-20231010, source_url). Bundled as a representative in-game view under decision D-024, credited to the mapset author, and removed on request."

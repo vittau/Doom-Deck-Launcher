@@ -1,0 +1,15 @@
+# Bundled screenshot sources and credit (spec 121, D-024).
+# Screenshots are the mapset authors' material: each file records its source URL,
+# source page, credit, original size, retrieval date and any permission text found.
+# A screenshot is removed on the author's request (D-024). Never edit the images
+# by hand; regenerate them from the recorded source at card size (scripts/lean-image.sh).
+schema_version = 1
+
+[[screenshot]]
+file = "01.jpg"
+source_url = "https://archive.org/download/wiki-doomwiki.org-20231010/images.zip/images%2FEpic2EgyptianMap.png"
+source_page = "https://doomwiki.org/wiki/File:Epic2EgyptianMap.png"
+credit = "Alexander \"Eternal\" S."
+original_size = "1440x1080"
+retrieved = "2026-12-12"
+permission = "DoomWiki file page for Epic2EgyptianMap.png (https://doomwiki.org/w/images/2/25/Epic2EgyptianMap.png), uploaded by Endless01. Its text in the WikiTeam DoomWiki dump of 2025-04-23 on archive.org (item wiki-doomwiki.org_w-20250423, history XML) reads: \"== Summary == [[MAP01: Entrance (Epic 2)]] used as an example for the Egyptian map article. == Licensing == {{Screenshot-pwad}}\". Template:Screenshot-pwad is a wiki fair-use display notice for third-party level screenshots, not a redistribution licence. doomwiki.org returned HTTP 403 to automated requests and web.archive.org was unreachable, so the bytes were taken from the image archive of the WikiTeam DoomWiki dump of 2023-10-10 (item wiki-doomwiki.org-20231010, source_url). Bundled as a representative in-game view under decision D-024, credited to the mapset author, and removed on request."

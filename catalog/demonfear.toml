@@ -11,6 +11,10 @@ description = "Thirty-two short, sharp DOOM II maps in six small episodes, from 
 permission = "Authors may not use these levels as a base for additional levels. Redistribution is permitted provided Dmonfear.txt travels with the file, unmodified, and the WAD is not sold. DDL downloads the unmodified archive and keeps the bundled text."
 tags = ["megawad", "classics"]
 
+[[screenshots]]
+asset = "demonfear/01.jpg"
+credit = "Adam Windsor"
+
 [base_game]
 game = "doom2"
 variants = []
