@@ -1,0 +1,83 @@
+# Confirmed bytes and release metadata: docs/research/reference-120-g.md §5; gathered 2026-12-12.
+schema_version = 1
+id = "dance-on-the-water"
+title = "Dance on the Water"
+authors = ["El Inferno", "KineticBeverage", "David Asaad"]
+release = "4 June 2022 (dotw.txt writes 6.4.2022; text members dated 2022-06-24, WAD 2022-06-27)"
+# First public release (spec 090): dotw.txt 'Release date: 6/4/2022'. The zip
+# stamps are June 2022, so this is read as 4 June 2022 (month/day), not 6 April.
+# Map01 had circulated earlier; the set's release date is the June one.
+original_release = { year = 2022, month = 6, day = 4 }
+page = "https://www.doomworld.com/idgames/levels/doom2/Ports/d-f/dotw"
+description = "Ten Doom II maps of difficult combat and platforming, played over water, through caves and across wide arenas. Most are short or medium; one is very long. The route splits, and extra maps sit past the ending fight."
+permission = "Creative Commons Attribution-NonCommercial-NoDerivatives 4.0 International. Copying and redistribution are permitted with credit, a link to the license, and a note of changes. Commercial use and distribution of modified material are not. DDL downloads the unmodified archive and keeps the bundled text files."
+tags = ["cacowards", "challenging"]
+
+[base_game]
+game = "doom2"
+variants = []
+
+[compatibility]
+family = "boom"
+complevel = "boom"
+
+[compatibility.engine]
+range = "=0.30.1"
+status = "inspected"
+
+[compatibility.runtime]
+# Doom II maps MAP01–MAP07 and MAP31–MAP33. UMAPINFO names the branch at MAP04
+# and the maps after MAP07. The menu selects the map, so no warp is prescribed.
+# The author says the set can be played from pistol starts or continuously.
+
+[verification]
+status = "inspected"
+tester = "DDL desk research"
+date = "2026-12-12"
+engine_version = "0.30.1"
+inspected = ["docs/research/reference-120-g.md §5", "Archive, member, WAD lump, linedef-special, UMAPINFO and embedded DEHACKED inspection; dotw.txt and dotw_extra.txt", "docs/research/dsda-engine.md", "https://dsdarchive.com/wads/dotw read 2026-12-12"]
+notes = "Confirmed package and member identities from three byte-identical mirrors. dotw.txt says Doom 2, 10 maps (1-7, 31-33), 'boom-compatible', 'featuring challenging combat and platforming', 'May Not Run With: gzdoom', tested with dsda-doom, release date 6/4/2022. dotw_extra.txt says 'Format: complevel 9 + umapinfo support, tested on dsda-doom' and 'Maps are very difficult.' The WAD has those 10 doom-format maps, all with monsters, UMAPINFO (941 bytes) and an embedded DEHACKED lump (1,222 bytes). There is no COMPLVL and no MAPINFO. Linedefs include Boom generalized specials (2,458 at or above 0x2F80). Family boom and complevel boom (9) follow the author's complevel 9. UMAPINFO sends MAP04's normal exit to MAP06 and its secret exit to MAP05, marks MAP07 endgame while also setting next to MAP31, and chains MAP31-MAP32-MAP33. MAP33's music name M33MIDI is a real 103,316-byte lump. The DEHACKED lump has active code pointers Explode and KeenDie; a VileChase block is commented out. The author still specifies complevel 9, and every DSDA-archive row is cl9, including six on DSDA-Doom v0.30.1cl9 (https://dsdarchive.com/wads/dotw, 59 demos), so the recipe stays at boom rather than mbf. Tags: cacowards = 2022 runner-up, https://www.doomworld.com/cacowards/2022/ (live page HTTP 403; role from docs/research/cacowards.md, best3); challenging = the author's 'challenging combat and platforming' and 'Maps are very difficult.' Not episode (10 maps), not megawad, not classics (June 2022 is under five years), not community-projects (one lead author, with two credited map contributions), not gimmick (only MAP31 is built around a software-rendering trick). No pistol-start default: the text says both styles work. No gameplay test was performed."
+limitations = ["Needs Deck Validation: Doom II IWAD, complevel 9, UMAPINFO branch and endgame flag, embedded DEHACKED code pointers, load order, gameplay, audio and map selection.", "MAP07 sets endgame and also next=MAP31. Confirm whether the three later maps are reached in play or only from the menu.", "MAP31's author says it requires software rendering.", "The active Explode and KeenDie pointers are MBF-style. The author and the v0.30.1 demos still use complevel 9; confirm those frames behave there.", "GzDoom is the port the author says not to use, because of performance and incorrect DEHACKED behavior on maps 3 and 6."]
+
+[[packages]]
+id = "free"
+page = "https://www.doomworld.com/idgames/levels/doom2/Ports/d-f/dotw"
+urls = ["https://www.gamers.org/pub/idgames/levels/doom2/Ports/d-f/dotw.zip", "https://mirrors.lug.mtu.edu/idgames/levels/doom2/Ports/d-f/dotw.zip", "https://ftp.fu-berlin.de/pc/games/idgames/levels/doom2/Ports/d-f/dotw.zip"]
+size = 14304260
+sha256 = "6244b66f3b038df9f90c971438a436a63fad7dd08c0f313f8413c9cbca511d47"
+kind = "zip"
+idgames_path = "levels/doom2/Ports/d-f/dotw.zip"
+
+[[packages.members]]
+id = "maps"
+path = "dotw.wad"
+size = 42520867
+sha256 = "fa30a4eb20e671c57a3ac55fc50101dbb2012f71cf0c39de3de6668f1bb15b1b"
+keep = false
+
+[[packages.members]]
+id = "credits"
+path = "dotw.txt"
+size = 3071
+sha256 = "fa1172248a7d1e0bb2c103f5f35cfb796b21f9ed4d7f71f6245c117b13ba3b09"
+keep = true
+
+[[packages.members]]
+id = "guide"
+path = "dotw_extra.txt"
+size = 4272
+sha256 = "555dc7602086e1cad17a0232f8b87c741941705d880af241288edbf42bfa7f18"
+keep = true
+
+[[components]]
+id = "main"
+label = "Dance on the Water"
+description = "All ten maps, including the branch and the three maps after the ending fight, with the set's own music."
+optional = false
+default = true
+position = 1
+
+[[components.members]]
+package = "free"
+member = "maps"
+role = "maps"

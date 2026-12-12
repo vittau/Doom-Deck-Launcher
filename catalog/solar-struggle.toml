@@ -1,0 +1,82 @@
+# Confirmed bytes and release metadata: docs/research/reference-120-g.md §2; gathered 2026-12-12.
+schema_version = 1
+id = "solar-struggle"
+title = "Solar Struggle"
+authors = ["ViolentBeetle and the Solar Struggle community"]
+release = "07.07.2022 (author); WAD member dated 2022-07-17"
+# First public release (spec 090): sstruggle.txt 'Release date: 07.07.2022'. credits.txt is
+# stamped that day. The WAD member is dated 2022-07-17. See reference-120-g.md §2.
+original_release = { year = 2022, month = 7, day = 7 }
+page = "https://www.doomworld.com/idgames/levels/doom/Ports/megawads/sstruggle"
+description = "An Ultimate Doom community project of 36 maps. A convict imprisoned on Titan gets a chance to escape when a demon invasion hits the solar system, across four episodes that start short and comparatively easy and finish much harder. The set has its own music, graphics and intermission pictures."
+permission = "Creative Commons Attribution 4.0 International. Copying and redistribution are permitted, including commercial use and adaptations, provided appropriate credit is given, a link to the license is provided, and changes are indicated. DDL downloads the unmodified archive and keeps the bundled text files."
+tags = ["cacowards", "megawad", "community-projects"]
+
+[base_game]
+game = "doom"
+variants = []
+
+[compatibility]
+family = "limit-removing"
+complevel = "vanilla"
+
+[compatibility.engine]
+range = "=0.30.1"
+status = "inspected"
+
+[compatibility.runtime]
+# Four Ultimate Doom episodes (E1M1–E4M9) with UMAPINFO names and intermission art.
+# The menu selects the map, so no warp is prescribed.
+pistol_start = true
+
+[verification]
+status = "inspected"
+tester = "DDL desk research"
+date = "2026-12-12"
+engine_version = "0.30.1"
+inspected = ["docs/research/reference-120-g.md §2", "Archive, member, WAD lump, linedef-special and UMAPINFO inspection; sstruggle.txt and credits.txt", "docs/research/dsda-engine.md (vanilla alias resolves to 3 on Doom)", "https://dsdarchive.com/wads/sstruggle read 2026-12-12"]
+notes = "Confirmed package and member identities from three byte-identical mirrors. sstruggle.txt says 'Ultimate Doom, limit-removing (Complevel 3)', 'May Not Run With: Vanilla/Chocolate Doom', tested with DSDA-Doom and gzDoom, 36 maps E1M1-E4M9, and 'Dehacked/BEX Patch: No'. The WAD has 36 map markers, 39 D_* music lumps and a 6,915-byte UMAPINFO lump (level names, episode titles, intermission text and pictures). There is no DEHACKED, COMPLVL or MAPINFO lump. The author states Complevel 3, which the vanilla alias names on Ultimate Doom, so family is limit-removing and complevel is vanilla. UMAPINFO is for names and text; the author says it should not affect gameplay. E4M1 has one linedef of type 213 and one of type 261; no generalized Boom specials (none at or above 0x2F80) were found. DSDA archive demos are almost all cl3, including DSDA-Doom v0.29.3cl3 (https://dsdarchive.com/wads/sstruggle, 61 demos); one demo is DSDA-Doom v0.27.5cl2. The maps are 'balanced for pistol-start primarily', so the recipe sets that player-profile suggestion. Tags: cacowards = 2022 runner-up, https://www.doomworld.com/cacowards/2022/ (live page HTTP 403; role from docs/research/cacowards.md, best1); megawad = 36 maps; community-projects = the text calls it a community project led by ViolentBeetle and credits.txt names the mappers. classics is not claimed (July 2022 is under five years). No gameplay test was performed."
+limitations = ["Needs Deck Validation: Ultimate Doom IWAD, complevel 3, UMAPINFO text and intermission art, load order, pistol-start balance, gameplay, audio and episode menu.", "E4M1 contains one linedef special 213 and one 261, outside the vanilla 0-141 range. Confirm they behave at complevel 3.", "The author notes E4M2 may still show a graphical glitch that could not be reproduced reliably."]
+
+[[packages]]
+id = "free"
+page = "https://www.doomworld.com/idgames/levels/doom/Ports/megawads/sstruggle"
+urls = ["https://www.gamers.org/pub/idgames/levels/doom/Ports/megawads/sstruggle.zip", "https://mirrors.lug.mtu.edu/idgames/levels/doom/Ports/megawads/sstruggle.zip", "https://ftp.fu-berlin.de/pc/games/idgames/levels/doom/Ports/megawads/sstruggle.zip"]
+size = 10930592
+sha256 = "58dc0d2dd4b27cc646704eeb1b3f26f1e8d1065799b31fe2651a8dd47e352d2f"
+kind = "zip"
+idgames_path = "levels/doom/Ports/megawads/sstruggle.zip"
+
+[[packages.members]]
+id = "maps"
+path = "sstruggle.wad"
+size = 36469633
+sha256 = "6fefe1454c820e7243d29d8afecae7c4bda73e4650899d9617647786c1803631"
+keep = false
+
+[[packages.members]]
+id = "credits"
+path = "sstruggle.txt"
+size = 3656
+sha256 = "9350b99ffc00f203c14ea4a7c8ef7040e6c6f8a317c5d290bbcc93256e5e069e"
+keep = true
+
+[[packages.members]]
+id = "roster"
+path = "credits.txt"
+size = 3454
+sha256 = "f6d33eb3734df5550d5825cabb162d26f07bce63055be3e2ca0accdf52c2063f"
+keep = true
+
+[[components]]
+id = "main"
+label = "Solar Struggle"
+description = "All 36 maps across four episodes, with the project's music and intermission pictures."
+optional = false
+default = true
+position = 1
+
+[[components.members]]
+package = "free"
+member = "maps"
+role = "maps"

@@ -1,0 +1,81 @@
+# Confirmed bytes and release metadata: docs/research/reference-120-g.md §3; gathered 2026-12-12.
+schema_version = 1
+id = "2022-a-doom-odyssey"
+title = "2022: A Doom Odyssey"
+authors = ["Paul Corfiatis", "Kristian Aro", "Christian N. Hansen", "Richie Skarj Gay"]
+release = "31 October 2022"
+# First public release (spec 090): 2022ado.txt 'Release date: 31 October 2022'. The WAD
+# member is stamped 2022-10-31. See reference-120-g.md §3.
+original_release = { year = 2022, month = 10, day = 31 }
+page = "https://www.doomworld.com/idgames/levels/doom/Ports/megawads/2022ado"
+description = "Five new episodes for Ultimate Doom, fifty maps in all, made as a twenty-year follow-up to an earlier community episode set. The campaign moves from a starbase through a gateway into hell and on to a final inferno, in the spirit of the original Doom, with a new soundtrack."
+permission = "Authors may not use the levels as a base for modification or reuse. The music may be reused in other mapsets if the authors are credited. Creative Commons Attribution-NonCommercial 4.0 International also applies: copying, redistribution and adaptation are permitted for non-commercial use with credit and a note of changes. DDL downloads the unmodified archive and keeps the bundled text files."
+tags = ["cacowards", "megawad", "community-projects"]
+
+[base_game]
+game = "doom"
+variants = []
+
+[compatibility]
+family = "boom"
+complevel = "boom"
+
+[compatibility.engine]
+range = "=0.30.1"
+status = "inspected"
+
+[compatibility.runtime]
+# Five Ultimate Doom episodes (E1M1–E5M10), with episode 5 and the secret
+# tenth maps named in UMAPINFO. The menu selects the episode, so no warp is prescribed.
+
+[verification]
+status = "inspected"
+tester = "DDL desk research"
+date = "2026-12-12"
+engine_version = "0.30.1"
+inspected = ["docs/research/reference-120-g.md §3", "Archive, member, WAD lump, linedef-special, UMAPINFO, MAPINFO and embedded DEHACKED inspection; 2022ado.txt and 2022readme.txt", "docs/research/dsda-engine.md", "https://github.com/dsda-org/dsda-doom/releases/tag/v0.30.0", "https://dsdarchive.com/wads/2022ado read 2026-12-12"]
+notes = "Confirmed package and member identities from three byte-identical mirrors. 2022ado.txt says Ultimate Doom, 'Advanced engine needed: Limit removing / Boom', 'Designed for Boom compatible source ports' in 2022readme.txt, maps E1M1-E5M10, release 31 October 2022, tested with PrBoom-Plus 2.62. The WAD has 50 doom-format map markers (E1M1-E5M9 and E1M10-E5M10), 56 music lumps, UMAPINFO (4,464 bytes), a ZDoom MAPINFO lump (7,005 bytes) and an embedded DEHACKED lump (3,130 bytes, story text and flat names). There is no COMPLVL. Linedefs include Boom generalized specials. Family boom and complevel boom (9) follow the author's Boom target; UMAPINFO does not set a complevel. UMAPINFO names episode 5 'Incendio Crucio' and points secret exits at the E*M10 bonus maps. The readme says those bonus maps are 'only accessible in MAPINFO ports' and that E1M8 to E1M10 'works only in Zdoom', while the UMAPINFO lump also sets those nextsecret links. ZDoom MAPINFO support was removed in DSDA-Doom v0.30.0, so the MAPINFO lump is inert. DSDA archive demos are mostly cl9, including 27 on DSDA-Doom v0.27.5cl9, with a few cl3 (https://dsdarchive.com/wads/2022ado, 61 demos). Tags: cacowards = 2022 runner-up, https://www.doomworld.com/cacowards/2022/ (live page HTTP 403; role from docs/research/cacowards.md, best2); megawad = 50 map markers; community-projects = the 2002ado team, with level counts for Paul Corfiatis (37), Kristian Aro (9), Christian N. Hansen (3) and Richie Skarj Gay (1). classics is not claimed (October 2022 is under five years). The readme calls the difficulty 'medium' and 'similar to the original id maps', so challenging is not claimed. No gameplay test was performed."
+limitations = ["Needs Deck Validation: Ultimate Doom IWAD, complevel, UMAPINFO episode 5 and secret exits, embedded DEHACKED story text, load order, gameplay, audio and episode menu.", "The readme says the five E*M10 bonus maps are reachable only in MAPINFO ports, and that the E1M8 secret exit works only in ZDoom. UMAPINFO also links those secret exits. Confirm on the Deck whether DSDA-Doom follows the UMAPINFO links.", "2022readme.pdf is the same manual in another format and is not a loaded file. Its embedded pictures are 355x200 or smaller, under the screenshot size rule, so none is bundled."]
+
+[[packages]]
+id = "free"
+page = "https://www.doomworld.com/idgames/levels/doom/Ports/megawads/2022ado"
+urls = ["https://www.gamers.org/pub/idgames/levels/doom/Ports/megawads/2022ado.zip", "https://mirrors.lug.mtu.edu/idgames/levels/doom/Ports/megawads/2022ado.zip", "https://ftp.fu-berlin.de/pc/games/idgames/levels/doom/Ports/megawads/2022ado.zip"]
+size = 14156946
+sha256 = "51dc7b099279fe58716bcac4f18f7565a2a8e2bbe68e3c9c860a040c3113919a"
+kind = "zip"
+idgames_path = "levels/doom/Ports/megawads/2022ado.zip"
+
+[[packages.members]]
+id = "maps"
+path = "2022ado.wad"
+size = 46921748
+sha256 = "dc0077d682a85a807d86a6750099a148aec191f9a155935f1026015c5f5349fe"
+keep = false
+
+[[packages.members]]
+id = "credits"
+path = "2022ado.txt"
+size = 4440
+sha256 = "87f82b9472d638d4340b33d77e4047ce41a19e04b380a7a12088e31268846fd3"
+keep = true
+
+[[packages.members]]
+id = "manual"
+path = "2022readme.txt"
+size = 29294
+sha256 = "a0431db0c7efb6508bc1a6ec1e23da09fd371a080c2ef2b4a7b20a7a2c2ace57"
+keep = true
+
+[[components]]
+id = "main"
+label = "2022: A Doom Odyssey"
+description = "All fifty maps across five episodes, with the set's own music."
+optional = false
+default = true
+position = 1
+
+[[components.members]]
+package = "free"
+member = "maps"
+role = "maps"

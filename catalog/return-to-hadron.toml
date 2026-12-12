@@ -1,0 +1,75 @@
+# Confirmed bytes and release metadata: docs/research/reference-120-g.md §6; gathered 2026-12-12.
+schema_version = 1
+id = "return-to-hadron"
+title = "Return to Hadron"
+authors = ["Matt \"cannonball\" Powell"]
+release = "19 June 2015; inspected archive is the 3 January 2016 bugfix"
+# First public release (spec 090): Hadronf.txt 'Release date: 19/06/2015'. Day 19
+# forces day/month. The update line '*Update 03/01/2016' matches the zip stamps
+# of 2016-01-03, so that later date is the bugfix, not the first release.
+original_release = { year = 2015, month = 6, day = 19 }
+page = "https://www.doomworld.com/idgames/levels/doom/Ports/g-i/hadron"
+description = "Nine Doom maps at a flooded research facility in the mountains, a return visit after an earlier trip through the same site. Nukage, gardens, labs and a collider, rebuilt to play faster, with music taken from other games."
+permission = "Authors may use the contents as a base for modification or reuse. Redistribution is permitted provided Hadronf.txt travels with the file, unmodified and intact. The author states permission was obtained for included resources. DDL downloads the unmodified archive and keeps the bundled text file."
+tags = ["cacowards", "episode", "classics"]
+
+[base_game]
+game = "doom"
+variants = []
+
+[compatibility]
+family = "limit-removing"
+complevel = "vanilla"
+
+[compatibility.engine]
+range = "=0.30.1"
+status = "inspected"
+
+[compatibility.runtime]
+# One Doom episode, E1M1–E1M9. No UMAPINFO. The menu selects the episode,
+# so no warp is prescribed.
+
+[verification]
+status = "inspected"
+tester = "DDL desk research"
+date = "2026-12-12"
+engine_version = "0.30.1"
+inspected = ["docs/research/reference-120-g.md §6", "Archive, member, WAD lump, linedef-special and embedded DEHACKED inspection; Hadronf.txt", "docs/research/dsda-engine.md (vanilla alias resolves to 3 on Doom)", "https://dsdarchive.com/wads/hadron read 2026-12-12"]
+notes = "Confirmed package and member identities from three byte-identical mirrors. Hadronf.txt says 'Game: DOOM', maps E1M1-E1M9, nine new levels, 'Advanced engine needed: Limit removing', 'May Not Run With: Vanilla', tested with PrBoom-plus 2.5.1.3, release date 19/06/2015, author Matt \"cannonball\" Powell. The text names the file hadron.wad; the archive member is hadronf.wad. The WAD has nine doom-format maps, all with monsters, and an embedded DEHACKED lump of 831 bytes (map names and the episode text only). There is no COMPLVL, UMAPINFO or MAPINFO. No linedef special is above 141. Family limit-removing and complevel vanilla (3 on Doom) follow the author's limit-removing target. The checklist line 'Music: No' disagrees with the WAD: it contains D_E1M1 through D_E1M7, D_E1M9, D_VICTOR and D_INTER, and the map notes name a track per map. D_E1M8 is absent; the note for that map keeps the original 'Sign of Evil'. The WhackEd2 'Engine config = boom.cfg' line is editor metadata. DSDA archive demos are overwhelmingly cl3, including PRBoom v2.5.1.4cl3 and DSDA-Doom v0.22.5cl3 (https://dsdarchive.com/wads/hadron, 45 demos). The page is /wads/hadron; /wads/hadronf is HTTP 404. That DSDA zip was not downloaded, so it is not claimed byte-identical. Tags: cacowards = 2015 Top Ten (page 3) winner, https://www.doomworld.com/cacowards/2015/ (live page HTTP 403; role from docs/research/cacowards.md, 22years/best3.php); episode = nine maps; classics = released 19 June 2015, more than five years before this review, with that Cacoward. Not community-projects (one author). No gameplay test was performed."
+limitations = ["Needs Deck Validation: Doom or Ultimate Doom IWAD, complevel 3, embedded DEHACKED names, load order, gameplay, audio and episode menu.", "E1M8 has no replacement music lump, so it should keep the IWAD track the author names.", "The inspected zip is the 3 January 2016 update: the red key on E1M9 was UV-only, E1M3's secret exit could stick the player, and an extra monster was stuck on HNTR and HMP. Those notes are the author's, not a Deck test."]
+
+[[packages]]
+id = "free"
+page = "https://www.doomworld.com/idgames/levels/doom/Ports/g-i/hadron"
+urls = ["https://www.gamers.org/pub/idgames/levels/doom/Ports/g-i/hadron.zip", "https://mirrors.lug.mtu.edu/idgames/levels/doom/Ports/g-i/hadron.zip", "https://ftp.fu-berlin.de/pc/games/idgames/levels/doom/Ports/g-i/hadron.zip"]
+size = 1013020
+sha256 = "cb1186dd06735c223abc52a12a4edadbe80b610c5258514be26c0a7ab4d47c6c"
+kind = "zip"
+idgames_path = "levels/doom/Ports/g-i/hadron.zip"
+
+[[packages.members]]
+id = "maps"
+path = "hadronf.wad"
+size = 2894011
+sha256 = "555688edf0a383e2b097405dcb7eb3c181d8bba65e56f23fb1ec7e7ce65837e1"
+keep = false
+
+[[packages.members]]
+id = "credits"
+path = "Hadronf.txt"
+size = 6024
+sha256 = "a39d47dad82d6fd66eea692a0e001bdafb3a53e6ed758cf281b80a48453a8594"
+keep = true
+
+[[components]]
+id = "main"
+label = "Return to Hadron"
+description = "All nine maps of the episode, with the replacement music the author included."
+optional = false
+default = true
+position = 1
+
+[[components.members]]
+package = "free"
+member = "maps"
+role = "maps"
