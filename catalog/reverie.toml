@@ -1,0 +1,72 @@
+# Confirmed bytes and release metadata: docs/research/reference-120-d.md; gathered 2026-12-12.
+schema_version = 1
+id = "reverie"
+title = "Reverie"
+authors = ["Michael Jan Krizik"]
+release = "14 November 2011"
+# First public release: REVERIE.txt "11/14/11" (month 14 is impossible, so 14 November 2011).
+original_release = { year = 2011, month = 11, day = 14 }
+page = "https://www.doomworld.com/idgames/levels/doom2/megawads/reverie"
+description = "A 32-map DOOM II set in the style of 1990s community releases, with its own music and graphics. The maps run from a haunted starport through cities, plains and sewers toward a long finale."
+permission = "Authors may not use these levels as a base for additional levels. Redistribution is permitted provided REVERIE.txt travels with the file, unmodified and intact. DDL downloads the unmodified archive and keeps the bundled credits file."
+tags = ["cacowards", "megawad", "classics"]
+
+[base_game]
+game = "doom2"
+variants = []
+
+[compatibility]
+family = "vanilla"
+complevel = "vanilla"
+
+[compatibility.engine]
+range = "=0.30.1"
+status = "inspected"
+
+[compatibility.runtime]
+# Single continuous DOOM II mapset (MAP01–MAP32, no UMAPINFO). The menu selects the map, so no warp is prescribed.
+
+[verification]
+status = "inspected"
+tester = "DDL desk research"
+date = "2026-12-12"
+engine_version = "0.30.1"
+inspected = ["docs/research/reference-120-d.md", "Archive, member, WAD and DEHACKED inspection; authors' REVERIE.txt; DSDA-Doom v0.30.1 embedded-patch behaviour"]
+notes = "Confirmed archive/member identities. The copy fetched from mirrors.lug.mtu.edu matches www.gamers.org and ftp.fu-berlin.de (lethe.chinstrap.org also matched and is not listed). REVERIE.txt calls it 'a brand new, 32-level megawad for Vanilla Doom 2.exe' and names known bugs that are vanilla limits (savegame buffer on MAP08 and MAP15, HOM on MAP15, VPO on MAP32). No COMPLVL, UMAPINFO or MAPINFO. 32 real MAP01–MAP32 maps. Embedded DEHACKED is 2,921 B (sha256 6bcfbc85792a9cf69fd61d4f30c5dc8546d8580c2157f89c1ccfffdaf475b98b), a BEX [STRINGS] block (boom.cfg) with the level names. The external reverie.deh (6,279 B, sha256 15f6521890dc677eb91429ec5b66c0eb42981134da768465db078b219cca87cb) is a different vanilla Text patch and is not loaded, so the embedded lump is not applied twice. The text says the .deh is for vanilla and the .bex is for Boom, but the zip has no separate .bex; the embedded lump is that port form. Complevel vanilla (2 on Doom II) follows the Vanilla Doom 2.exe statement. https://dsdarchive.com/wads/reverie read 2026-12-12 includes DSDA-Doom v0.27.5cl2 and PRBoom v2.5.0.9cl2. Tags: cacowards = 2011 Cacowards Top Ten, https://www.doomworld.com/cacowards/2011/ (the inventory's captured page is https://www.doomworld.com/18years/best2.php; neither page was re-read live this session; archived inventory docs/research/cacowards.md); megawad = 32 levels in REVERIE.txt; classics = release 2011-11-14, more than five years before this review, with the Cacoward as lasting recognition. One author, so it is not tagged community-projects or challenging."
+limitations = ["Needs Deck Validation: Doom II IWAD selection, complevel, embedded BEX level names, load order, gameplay, audio and map selection.", "The author's known bugs are vanilla savegame overflow on MAP08 and MAP15, a possible hall of mirrors on MAP15, and a possible visplane overflow on MAP32."]
+
+[[packages]]
+id = "free"
+page = "https://www.doomworld.com/idgames/levels/doom2/megawads/reverie"
+urls = ["https://www.gamers.org/pub/idgames/levels/doom2/megawads/reverie.zip", "https://mirrors.lug.mtu.edu/idgames/levels/doom2/megawads/reverie.zip", "https://ftp.fu-berlin.de/pc/games/idgames/levels/doom2/megawads/reverie.zip"]
+size = 4249440
+sha256 = "0e81809597c9119121ecb67fffb3eff8acd8fdae327ae3867e4d2df6de5eb009"
+kind = "zip"
+idgames_path = "levels/doom2/megawads/reverie.zip"
+
+[[packages.members]]
+id = "maps"
+path = "REVERIE.wad"
+size = 12871032
+sha256 = "3e124d2bcf573bc77609d6d5b7f6aed8214df0f8c64135a765bda718be9a570b"
+keep = false
+
+[[packages.members]]
+id = "credits"
+path = "REVERIE.txt"
+size = 24305
+sha256 = "474824dc3b653f258fc30023ee734a3125b312dd2ab35423af05353ea2fda701"
+keep = true
+
+[[components]]
+id = "main"
+label = "Reverie"
+description = "All 32 maps in one campaign, with the set's own music and graphics."
+optional = false
+default = true
+position = 1
+
+[[components.members]]
+package = "free"
+member = "maps"
+role = "maps"

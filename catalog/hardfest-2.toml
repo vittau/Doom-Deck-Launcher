@@ -1,0 +1,75 @@
+# Confirmed bytes and release metadata: docs/research/reference-120-d.md; gathered 2026-12-12.
+schema_version = 1
+id = "hardfest-2"
+title = "Hardfest 2"
+authors = ["finnks13"]
+release = "14 October 2023"
+# First public release: hardfest2.txt "14/10/2023" (day/month; month 14 is impossible).
+original_release = { year = 2023, month = 10, day = 14 }
+page = "https://www.doomworld.com/idgames/levels/doom2/Ports/megawads/hardfest2"
+description = "Forty hard DOOM II maps by two dozen designers, from cramped fights to huge set pieces, in styles that change from map to map."
+permission = "Authors may use the contents as a base; they state that permission was obtained for included resources. Redistribution is permitted provided hardfest2.txt travels with the file, unmodified and intact. DDL downloads the unmodified archive and keeps the bundled credits file."
+tags = ["cacowards", "megawad", "community-projects", "challenging"]
+
+[progress]
+exclude_maps = ["MAP30", "MAP41"]
+
+[base_game]
+game = "doom2"
+variants = []
+
+[compatibility]
+family = "boom"
+complevel = "boom"
+
+[compatibility.engine]
+range = "=0.30.1"
+status = "inspected"
+
+[compatibility.runtime]
+# UMAPINFO is the supported progression source. MAP30 and MAP41 are excluded from progress. The menu selects the map, so no warp is prescribed.
+
+[verification]
+status = "inspected"
+tester = "DDL desk research"
+date = "2026-12-12"
+engine_version = "0.30.1"
+inspected = ["docs/research/reference-120-d.md", "Archive, member, COMPLVL and UMAPINFO inspection; authors' hardfest2.txt; DSDA-Doom v0.30.1 UMAPINFO behaviour"]
+notes = "Confirmed archive/member identities on www.gamers.org, mirrors.lug.mtu.edu and ftp.fu-berlin.de (lethe.chinstrap.org also matched and is not listed). COMPLVL is exactly the four bytes 'boom' (sha256 81f52337ebb4cb1669bb802c708807dde0519d15cb102a6313d26ad5cd821713). hardfest2.txt says 'Boom-compatible (-cl 9)' and 'Tested With: DSDA-Doom v0.26.2, Woof v0.11.40'; this recipe pins the catalog engine 0.30.1 and did not run the game. UMAPINFO names MAP30 'You shouldn't be here.' (next MAP30, THINGS 10 bytes) and MAP41 'Credits' (next MAP41); both are excluded from progress. MAP99 'Sunset Configuration' is a real secret (THINGS 102,420 B, next MAP31) and is kept. MAP29's UMAPINFO next is MAP31, so the dummy MAP30 is skipped when UMAPINFO applies. A 529-byte ZSCRIPT lump only nudges one vertex on map 25 for GZDoom and is inert here. Embedded DEHACKED (5,327 B) is applied by the port and there is no external patch. https://dsdarchive.com/wads/hardfest2 read 2026-12-12 includes DSDA-Doom v0.27.5cl9 and DSDA-Doom v0.30.0cl9. Tags: cacowards = 2023 Cacowards Top Twelve winner, https://www.doomworld.com/cacowards/2023/best2/ (page not read live this session; archived inventory docs/research/cacowards.md); megawad = '40 maps' plus the credits map in hardfest2.txt, with MAP01–MAP29, MAP31–MAP40 and MAP99 present as real maps; community-projects = project lead finnks13 and 24 named mappers, Author line 'Various'; challenging = the text opens with 'not having the shit kicked out of you when playing doom'. Not classics: first release 2023-10-14 is under five years before this review."
+limitations = ["Needs Deck Validation: Doom II IWAD selection, complevel 9, UMAPINFO progression (MAP29 to MAP31, MAP99 to MAP31), embedded DEHACKED, load order, gameplay, audio and map selection.", "The author tested DSDA-Doom v0.26.2, not v0.30.1. The ZSCRIPT vertex nudge does not apply, so confirm map 25 has no impassable gap. MAP41 is a credits room that loops to itself."]
+
+[[packages]]
+id = "free"
+page = "https://www.doomworld.com/idgames/levels/doom2/Ports/megawads/hardfest2"
+urls = ["https://www.gamers.org/pub/idgames/levels/doom2/Ports/megawads/hardfest2.zip", "https://mirrors.lug.mtu.edu/idgames/levels/doom2/Ports/megawads/hardfest2.zip", "https://ftp.fu-berlin.de/pc/games/idgames/levels/doom2/Ports/megawads/hardfest2.zip"]
+size = 39377906
+sha256 = "795e64adc0d26c8aa5b377c8311e9b4888dd84d725b29cd1df92156ea2632919"
+kind = "zip"
+idgames_path = "levels/doom2/Ports/megawads/hardfest2.zip"
+
+[[packages.members]]
+id = "maps"
+path = "hardfest2.wad"
+size = 141367270
+sha256 = "0046e5c2991b80a27751341328be3b730ce8c155ffec9799002b5011bb4e40ed"
+keep = false
+
+[[packages.members]]
+id = "credits"
+path = "hardfest2.txt"
+size = 35160
+sha256 = "ffa17e69a37e44b50ba50a56a4b3d5eae1d67706b2ab222582d078036aeebd11"
+keep = true
+
+[[components]]
+id = "main"
+label = "Hardfest 2"
+description = "Forty hard maps by two dozen designers, followed by a credits room that does not count toward completion."
+optional = false
+default = true
+position = 1
+
+[[components.members]]
+package = "free"
+member = "maps"
+role = "maps"

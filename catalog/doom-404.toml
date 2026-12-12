@@ -1,0 +1,86 @@
+# Confirmed bytes and release metadata: docs/research/reference-120-d.md; gathered 2026-12-12.
+schema_version = 1
+id = "doom-404"
+title = "Doom 404"
+authors = ["Adam Windsor"]
+release = "1 December 2018"
+# First public release: doom404.txt "1 Dec 2018".
+original_release = { year = 2018, month = 12, day = 1 }
+page = "https://www.doomworld.com/idgames/levels/doom2/megawads/doom404"
+description = "Thirty-two short DOOM II maps about a graveyard shift on a space-marine help desk. Each level stays small and is built around a single idea."
+permission = "Authors may reuse the contents as a base; the file says permission was obtained for included resources. Redistribution is permitted provided doom404.txt travels with the file, unmodified and intact. DDL downloads the unmodified archive and keeps the bundled credits and notes."
+tags = ["cacowards", "megawad", "classics", "gimmick"]
+
+[base_game]
+game = "doom2"
+variants = []
+
+[compatibility]
+family = "vanilla"
+complevel = "vanilla"
+
+[compatibility.engine]
+range = "=0.30.1"
+status = "inspected"
+
+[compatibility.runtime]
+# Single continuous DOOM II mapset (MAP01–MAP32, no UMAPINFO). The menu selects the map, so no warp is prescribed.
+
+[verification]
+status = "inspected"
+tester = "DDL desk research"
+date = "2026-12-12"
+engine_version = "0.30.1"
+inspected = ["docs/research/reference-120-d.md", "Archive, member and WAD inspection; authors' doom404.txt; DSDA-Doom v0.30.1 embedded-patch behaviour"]
+notes = "Confirmed archive/member identities on www.gamers.org, mirrors.lug.mtu.edu and ftp.fu-berlin.de (lethe.chinstrap.org also matched and is not listed). doom404.txt says 'Advanced engine needed: None (complevel 2)' and Game DOOM2. No COMPLVL, UMAPINFO or MAPINFO. 32 real MAP01–MAP32 maps. Embedded DEHACKED is byte-identical to unpacked doom404.deh (2,739 B, sha256 27263e91c4e62d62622c4f87349b164d3ffac8160beb129fb44ba7f10085fff5), a strings-only patch, and the external file is not loaded again. The bundled demos exist 'to stop Doomguy navigating maps that aren't there'. Two maps have death exits and remain part of the set. https://dsdarchive.com/wads/doom404 read 2026-12-12 includes DSDA-Doom v0.29.4cl2 and PRBoom v2.5.1.5cl2. Complevel vanilla names 2 on Doom II. Tags: cacowards = 2018 Cacowards runner-up, https://www.doomworld.com/cacowards/2018/best3/ (page not read live this session; archived inventory docs/research/cacowards.md); megawad = 32 maps in doom404.txt; classics = release 2018-12-01, more than five years before this review, with the Cacoward as lasting recognition; gimmick = 'Every map was built with 404 lines or fewer'. Pistol start is 'a bit more difficult', which is not a set-wide expert claim, so it is not tagged challenging."
+limitations = ["Needs Deck Validation: Doom II IWAD selection, complevel 2, embedded DEHACKED level names, load order, gameplay, audio and map selection.", "The author says it may not run with the original German IWAD. Two maps use a death exit; confirm both still advance the story on DSDA-Doom."]
+
+[[packages]]
+id = "free"
+page = "https://www.doomworld.com/idgames/levels/doom2/megawads/doom404"
+urls = ["https://www.gamers.org/pub/idgames/levels/doom2/megawads/doom404.zip", "https://mirrors.lug.mtu.edu/idgames/levels/doom2/megawads/doom404.zip", "https://ftp.fu-berlin.de/pc/games/idgames/levels/doom2/megawads/doom404.zip"]
+size = 1097423
+sha256 = "a06be54cb8c0885e85f793f3c91a63a37f842369414e3c2898b3ae8935e82ba6"
+kind = "zip"
+idgames_path = "levels/doom2/megawads/doom404.zip"
+
+[[packages.members]]
+id = "maps"
+path = "doom404.wad"
+size = 4065440
+sha256 = "24d5c6ca0c7ae1bfd128dcb2f8bd1cd750dd214a5ee9dd8e6122d3ce20e66f03"
+keep = false
+
+[[packages.members]]
+id = "credits"
+path = "doom404.txt"
+size = 5364
+sha256 = "b86955230d92117469c5e2121653467cbc501cec14be1b28e7da7bb21aad8cc0"
+keep = true
+
+[[packages.members]]
+id = "map-notes"
+path = "D404MAPS.txt"
+size = 21009
+sha256 = "f628718aea3a52f3858d08770eafb5154245cdb0e7c642ceb59ff2c98fb222a2"
+keep = true
+
+[[packages.members]]
+id = "music-notes"
+path = "D404MUS.txt"
+size = 1162
+sha256 = "58aecaae7df7431efe8b681aaf5bfe0c27f8fb56a8e332227df259ed70f216e8"
+keep = true
+
+[[components]]
+id = "main"
+label = "Doom 404"
+description = "Thirty-two short maps, each built around one idea, about a night shift on a help desk."
+optional = false
+default = true
+position = 1
+
+[[components.members]]
+package = "free"
+member = "maps"
+role = "maps"
