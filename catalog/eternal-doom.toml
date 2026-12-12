@@ -1,0 +1,106 @@
+# Confirmed bytes and release metadata: docs/research/reference-120-a.md; gathered 2026-12-12.
+schema_version = 1
+id = "eternal-doom"
+title = "Eternal Doom"
+authors = [
+  "Alex Mayberry",
+  "Adam Landefeld",
+  "Dia Westerteicher",
+  "Sverre Kvernmo",
+  "Paul Schmitz",
+  "Chris Couleur",
+  "Kathy Bruni",
+  "David Bruni",
+  "Bob Evans",
+  "Jim Flynn",
+  "Dave Brachman",
+  "Matt Bollier",
+  "Ty Halderman",
+  "Rich Nagel",
+]
+release = "Revised 1997-10-26 (archive member ETERNALL.WAD stamped 1997-11-14)"
+# First public release (spec 090): ETERNAL.TXT closes with "August 1st, 1996" before the later revision lines. This archive is the full Eternal I–III package, not that first upload.
+original_release = { year = 1996, month = 8, day = 1 }
+page = "https://www.doomworld.com/idgames/themes/TeamTNT/eternal/eternal"
+description = "A 32-map TeamTNT campaign that follows one marine from a demon-held Mars time gate into Earth's past. The journey runs through bases, an abbey and a medieval stretch, with the project's own music."
+permission = "Team Eternal asks that the WAD stay intact, that nothing be extracted from it, and that it not be bundled into other people's levels. They point players at ETERNAL.ZIP on /idgames. DDL downloads that unmodified archive and keeps ETERNAL.TXT and CREDITS.TXT."
+tags = ["megawad", "community-projects"]
+
+[base_game]
+game = "doom2"
+variants = []
+
+[compatibility]
+family = "vanilla"
+complevel = "vanilla"
+
+[compatibility.engine]
+range = "=0.30.1"
+status = "inspected"
+
+[compatibility.runtime]
+# Single continuous DOOM II mapset (MAP01–MAP32, no UMAPINFO). The menu selects the map, so no warp is prescribed.
+
+[verification]
+status = "inspected"
+tester = "DDL desk research"
+date = "2026-12-12"
+engine_version = "0.30.1"
+inspected = [
+  "docs/research/reference-120-a.md",
+  "Archive, member and WAD lump inspection of themes/TeamTNT/eternal/eternal.zip; ETERNAL.TXT, CREDITS.TXT, INSTALL.TXT and ETERNAL.LEV",
+  "https://dsdarchive.com/wads/eternal demo engine cells, read 2026-12-12",
+  "docs/research/dsda-engine.md (DSDA-Doom v0.30.1 complevel aliases)",
+]
+notes = "Confirmed archive and member identities from www.gamers.org, mirrors.lug.mtu.edu and ftp.fu-berlin.de (byte-identical). The playable PWAD in the zip is ETERNALL.WAD (MAP01–MAP32, TEXTURE1, PNAMES, music, DEMO1–DEMO4, ENDOOM; no DEHACKED, COMPLVL, UMAPINFO or MAPINFO). ETERNAL.TXT says the package contains ETERNALL.WAD and everything except a working DOOM II installation; INSTALL.TXT's command line is 'DOOM2 -file ... ETERNAL.WAD', which is this member after the DOS shell renames it. The shell, PATCHER.EXE and the optional low-memory merge with DOOM2.WAD were not run. CSWEEPER.WAD and CREDITS.WAD are bonus maps the shell starts separately; each contains MAP01 and MAP02, so they are not loaded with the campaign. No complevel lump exists, so complevel vanilla (2 on Doom II) is the authors' Doom II target. Supporting evidence: of 346 demo rows on https://dsdarchive.com/wads/eternal, 217 are tagged cl2 and 107 are DooM2 v1.9, including DSDA-Doom v0.24.3cl2. That page names Eternal Doom, not the archive member's doubled L. No gameplay test was performed. Tags: megawad = 32 maps in ETERNALL.WAD (ETERNAL.LEV also names MAP33 and MAP34, which live in the bonus WADs); community-projects = the map authors and musician credited in CREDITS.TXT and ETERNAL.LEV. Not tagged cacowards: the feature began in 2004. Not tagged classics in this pass: the release is old enough, but DoomWiki and Doomworld could not be read from this host, so no lasting-recognition citation was confirmed here."
+limitations = [
+  "Needs Deck Validation: Doom II IWAD selection, complevel, gameplay, audio and map selection.",
+  "The DOS shell, PATCHER.EXE and the optional merge with the player's Doom II IWAD are not used. Bonus CSWEEPER.WAD and CREDITS.WAD are not loaded, because each reuses MAP01. The authors also document Final Doom as an alternate IWAD; this recipe selects Doom II.",
+]
+
+[[packages]]
+id = "free"
+page = "https://www.doomworld.com/idgames/themes/TeamTNT/eternal/eternal"
+urls = [
+  "https://www.gamers.org/pub/idgames/themes/TeamTNT/eternal/eternal.zip",
+  "https://mirrors.lug.mtu.edu/idgames/themes/TeamTNT/eternal/eternal.zip",
+  "https://ftp.fu-berlin.de/pc/games/idgames/themes/TeamTNT/eternal/eternal.zip",
+]
+size = 9465652
+sha256 = "aa71d0be4ffb6676214c27c92f213925f1ea5ca11fbb4a379672ba8ca6c84854"
+kind = "zip"
+idgames_path = "themes/TeamTNT/eternal/eternal.zip"
+
+[[packages.members]]
+id = "maps"
+path = "ETERNALL.WAD"
+size = 25855356
+sha256 = "ef6d1608e9b74aa74915890206ca5b1dabfb013762f682036b6eda5f4d4151b3"
+keep = false
+
+[[packages.members]]
+id = "credits"
+path = "ETERNAL.TXT"
+size = 16996
+sha256 = "3e87baf00ef21b75b329a0932227ce21c8cd17f657abfc40e509492aba404e0e"
+keep = true
+
+[[packages.members]]
+id = "authors"
+path = "CREDITS.TXT"
+size = 2541
+sha256 = "bf0df0870b9353c9e87ef747348be813eecb79e2c8e7df1a7026d6eeddd33f12"
+keep = true
+
+[[components]]
+id = "main"
+label = "Eternal Doom"
+description = "All 32 maps of the campaign, from the Mars time gate through the past, with the project's own music."
+optional = false
+default = true
+position = 1
+
+[[components.members]]
+package = "free"
+member = "maps"
+role = "maps"

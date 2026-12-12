@@ -1,0 +1,83 @@
+# Confirmed bytes and release metadata: docs/research/reference-120-a.md; gathered 2026-12-12.
+schema_version = 1
+id = "icarus-alien-vanguard"
+title = "Icarus: Alien Vanguard"
+authors = ["TeamTNT"]
+release = "1996-03-22"
+# First public release (spec 090): ICARUS.TXT says the zip was uploaded to ftp.cdrom.com at 12:01 AM on Friday, March 22, 1996. The text inside the archive is stamped 1996-03-22.
+original_release = { year = 1996, month = 3, day = 22 }
+page = "https://www.doomworld.com/idgames/themes/TeamTNT/icarus/icarus"
+description = "A 32-map TeamTNT campaign for DOOM II, told as one continuing story. It brings a full set of new music and a large collection of new textures. The maps are built for a solo journey, and many are also laid out so a group can fight there afterwards."
+permission = "Icarus: Alien Vanguard is copyrighted 1996 by TeamTNT. It is free and not public domain. The authors say not to take material out of the levels or take levels out of Icarus, and they did not want the set sold on a CD compilation. DDL downloads the unmodified archive from the authors' /idgames upload and keeps ICARUS.TXT intact."
+tags = ["megawad", "community-projects"]
+
+[base_game]
+game = "doom2"
+variants = []
+
+[compatibility]
+family = "vanilla"
+complevel = "vanilla"
+
+[compatibility.engine]
+range = "=0.30.1"
+status = "inspected"
+
+[compatibility.runtime]
+# Single continuous DOOM II mapset (MAP01–MAP32, no UMAPINFO). The menu selects the map, so no warp is prescribed.
+
+[verification]
+status = "inspected"
+tester = "DDL desk research"
+date = "2026-12-12"
+engine_version = "0.30.1"
+inspected = [
+  "docs/research/reference-120-a.md",
+  "Archive, member and WAD lump inspection of themes/TeamTNT/icarus/icarus.zip; authors' ICARUS.TXT",
+  "https://dsdarchive.com/wads/icarus demo engine cells, read 2026-12-12",
+  "docs/research/dsda-engine.md (DSDA-Doom v0.30.1 complevel aliases)",
+]
+notes = "Confirmed archive and member identities from www.gamers.org, mirrors.lug.mtu.edu and ftp.fu-berlin.de (byte-identical). ICARUS.WAD has MAP01–MAP32, TEXTURE1, PNAMES and music lumps, and no DEHACKED, COMPLVL, UMAPINFO or MAPINFO lump. ICARUS.TXT says the set is 'Designed for DOOM version 1.9' and that a demo-version mismatch means the player is not running DOOM2 1.9. No complevel lump exists, so complevel vanilla (2 on Doom II) is the authors' Doom II 1.9 target. Supporting evidence: of 794 demo rows on https://dsdarchive.com/wads/icarus, 558 are tagged cl2 and 165 are DooM2 v1.9, including DSDA-Doom v0.25.6cl2. No gameplay test was performed. Tags: megawad = 32 maps in the text and the WAD; community-projects = the announcement credits '25 TeamTNT members' and the file credits TeamTNT. Not tagged cacowards: the feature began in 2004. Not tagged classics in this pass: the release is old enough, but DoomWiki and Doomworld could not be read from this host (HTTP 403 and Wayback timeouts), so no lasting-recognition citation was confirmed here. Not tagged challenging: the text does not aim the set at experienced players."
+limitations = [
+  "Needs Deck Validation: Doom II IWAD selection, complevel, gameplay, audio and map selection.",
+]
+
+[[packages]]
+id = "free"
+page = "https://www.doomworld.com/idgames/themes/TeamTNT/icarus/icarus"
+urls = [
+  "https://www.gamers.org/pub/idgames/themes/TeamTNT/icarus/icarus.zip",
+  "https://mirrors.lug.mtu.edu/idgames/themes/TeamTNT/icarus/icarus.zip",
+  "https://ftp.fu-berlin.de/pc/games/idgames/themes/TeamTNT/icarus/icarus.zip",
+]
+size = 2849657
+sha256 = "446c5aac35fecbe791f1fc58c3c6f7507ec25ae2114e105af0c78da155095fee"
+kind = "zip"
+idgames_path = "themes/TeamTNT/icarus/icarus.zip"
+
+[[packages.members]]
+id = "maps"
+path = "ICARUS.WAD"
+size = 8397168
+sha256 = "53421c85128c70d90aedc36d8695fe7894d8c81ad8fd08e918cf782cd5edab43"
+keep = false
+
+[[packages.members]]
+id = "credits"
+path = "ICARUS.TXT"
+size = 7519
+sha256 = "0b7eacca7daa081f46c36b1afa2985e436cba89dd463821d7e0928e6129e87f7"
+keep = true
+
+[[components]]
+id = "main"
+label = "Icarus: Alien Vanguard"
+description = "All 32 maps in one story, with the set's own music and textures."
+optional = false
+default = true
+position = 1
+
+[[components.members]]
+package = "free"
+member = "maps"
+role = "maps"
