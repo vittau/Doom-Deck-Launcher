@@ -1,0 +1,33 @@
+# Bundled screenshot sources and credit (spec 023, D-024).
+# Screenshots are the mapset authors' material: each file records its source URL,
+# source page, credit, original size, retrieval date and any permission text found.
+# A screenshot is removed on the author's request (D-024). Never edit the images
+# by hand; regenerate them from the recorded source at card size (scripts/lean-image.sh).
+schema_version = 1
+
+[[screenshot]]
+file = "01.jpg"
+source_url = "https://archive.org/download/wiki-doomwiki.org-20231010/images.zip/images%2FRequiem-map02-outside.png"
+source_page = "https://doomwiki.org/wiki/File:Requiem-map02-outside.png"
+credit = "Adelusion / Florian Helmberger"
+original_size = "1024x768"
+retrieved = "2026-12-12"
+permission = "DoomWiki file page for Requiem-map02-outside.png (https://doomwiki.org/w/images/0/0f/Requiem-map02-outside.png), uploaded by Ducon; the image is in the gallery of the article \"MAP02: Sacrificium (Requiem)\" with the caption \"Outside\". The map is Mission 02 \"Sacrificium\", credited to Adelusion / Florian Helmberger in REQUIEM.TXT. The file page text in the WikiTeam DoomWiki dump of 2025-04-23 reads: \"== Licensing == {{Screenshot-pwad}}\". Template:Screenshot-pwad is a wiki fair-use display notice for third-party level screenshots, not a redistribution licence. doomwiki.org returned HTTP 403 to automated requests and web.archive.org was unreachable, so the bytes were taken from the image archive of the WikiTeam DoomWiki dump of 2023-10-10 (item wiki-doomwiki.org-20231010, source_url) and the file page text from the 2025-04-23 dump (item wiki-doomwiki.org_w-20250423, history XML). Bundled as a representative in-game view under decision D-024, credited to the map author, and removed on request."
+
+[[screenshot]]
+file = "02.jpg"
+source_url = "https://archive.org/download/wiki-doomwiki.org-20231010/images.zip/images%2FRequiem-map03-infight.png"
+source_page = "https://doomwiki.org/wiki/File:Requiem-map03-infight.png"
+credit = "Iikka Keranen"
+original_size = "1024x768"
+retrieved = "2026-12-12"
+permission = "DoomWiki file page for Requiem-map03-infight.png (https://doomwiki.org/w/images/2/20/Requiem-map03-infight.png), uploaded by Ducon; the image is in the gallery of the article \"MAP03: Poison Processing (Requiem)\" with the caption \"Monster [[infighting]]\". The map is Mission 03 \"Poison Processing\", credited to Iikka Keranen in REQUIEM.TXT. The file page text in the WikiTeam DoomWiki dump of 2025-04-23 reads: \"== Licensing == {{Screenshot-pwad}}\". Template:Screenshot-pwad is a wiki fair-use display notice for third-party level screenshots, not a redistribution licence. doomwiki.org returned HTTP 403 to automated requests and web.archive.org was unreachable, so the bytes were taken from the image archive of the WikiTeam DoomWiki dump of 2023-10-10 (item wiki-doomwiki.org-20231010, source_url) and the file page text from the 2025-04-23 dump (item wiki-doomwiki.org_w-20250423, history XML). Bundled as a representative in-game view under decision D-024, credited to the map author, and removed on request."
+
+[[screenshot]]
+file = "03.jpg"
+source_url = "https://archive.org/download/wiki-doomwiki.org-20231010/images.zip/images%2FRequiem-map04-caco.png"
+source_page = "https://doomwiki.org/wiki/File:Requiem-map04-caco.png"
+credit = "Matthias Worch"
+original_size = "1024x768"
+retrieved = "2026-12-12"
+permission = "DoomWiki file page for Requiem-map04-caco.png (https://doomwiki.org/w/images/1/1e/Requiem-map04-caco.png), uploaded by Ducon; the image is in the gallery of the article \"MAP04: Fireworks (Requiem)\" with the caption \"Return\". The map is Mission 04 \"Fireworks\", credited to Matthias Worch in REQUIEM.TXT. The file page text in the WikiTeam DoomWiki dump of 2025-04-23 reads: \"== Licensing == {{Screenshot-pwad}}\". Template:Screenshot-pwad is a wiki fair-use display notice for third-party level screenshots, not a redistribution licence. doomwiki.org returned HTTP 403 to automated requests and web.archive.org was unreachable, so the bytes were taken from the image archive of the WikiTeam DoomWiki dump of 2023-10-10 (item wiki-doomwiki.org-20231010, source_url) and the file page text from the 2025-04-23 dump (item wiki-doomwiki.org_w-20250423, history XML). Bundled as a representative in-game view under decision D-024, credited to the map author, and removed on request."
