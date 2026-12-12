@@ -580,10 +580,12 @@ fn product_copy_stays_plain_english() {
                 );
             }
         }
-        assert!(
-            recipe.screenshots.is_empty(),
-            "{id} has no bundled screenshot; the painted fallback applies"
-        );
+        for shot in &recipe.screenshots {
+            assert!(
+                !shot.credit.trim().is_empty(),
+                "{id} screenshot is credited"
+            );
+        }
     }
 
     for (id, term) in technical_evidence {

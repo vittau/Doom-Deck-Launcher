@@ -571,19 +571,27 @@ fn only_machete_suggests_pistol_starts() {
     }
 }
 
-/// Cydonia is the only assigned title with a sourced in-game screenshot. The
-/// other six had no image that met the size rule.
+/// Bundled screenshots (Cydonia from spec 120, the rest from spec 121) belong to
+/// their own recipe and carry a credit; recipes without one use the painted fallback.
 #[test]
-fn only_cydonia_ships_a_screenshot() {
+fn bundled_screenshots_are_owned_and_credited() {
     let catalog = Catalog::embedded();
-    let cydonia = recipe(&catalog, "cydonia");
-    assert_eq!(cydonia.screenshots.len(), 1);
-    assert_eq!(cydonia.screenshots[0].asset, "cydonia/01.jpg");
-    assert!(!cydonia.screenshots[0].credit.trim().is_empty());
-    for id in ASSIGNED.iter().filter(|id| **id != "cydonia") {
-        assert!(
-            recipe(&catalog, id).screenshots.is_empty(),
-            "{id} has no bundled screenshot"
-        );
+    assert_eq!(
+        recipe(&catalog, "cydonia").screenshots[0].asset,
+        "cydonia/01.jpg"
+    );
+    for id in ASSIGNED {
+        let recipe = recipe(&catalog, id);
+        for shot in &recipe.screenshots {
+            assert!(
+                shot.asset.starts_with(&format!("{id}/")),
+                "{id} screenshot {} belongs to its own directory",
+                shot.asset
+            );
+            assert!(
+                !shot.credit.trim().is_empty(),
+                "{id} screenshot is credited"
+            );
+        }
     }
 }

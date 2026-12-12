@@ -255,6 +255,9 @@ below are the ones most easily lost between sessions.
 - `engine_install_reports_a_host_runtime_failure_actionably` can fail on Linux CI with
   `Text file busy (os error 26)` (parallel tests exec a freshly written fake AppImage); rerun the
   failed job before investigating (seen once, 2026-12-03, passed on rerun).
+- After merging catalog or screenshot changes, `touch crates/ddl-core/build.rs` before the
+  verification suite: on 2026-12-12 an incremental local build kept a stale embedded catalog, so
+  three catalog tests passed on the Mac and failed in CI (spec 120 integration).
 - An opencode worker may end its turn while its own background `cargo test` still runs; it
   usually resumes when the shell finishes. Check for the test process before nudging.
 

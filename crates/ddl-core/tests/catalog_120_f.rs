@@ -577,16 +577,24 @@ fn firefly_suggests_pistol_starts() {
     }
 }
 
-/// None of these recipes bundle a screenshot. Piña Colada's IGDB images were
-/// removed because no IGDB page showing them could be confirmed.
+/// Bundled screenshots (spec 121) belong to their own recipe and carry a credit;
+/// recipes without one, such as Piña Colada, use the painted fallback.
 #[test]
-fn assigned_recipes_bundle_no_screenshots() {
+fn bundled_screenshots_are_owned_and_credited() {
     let catalog = Catalog::embedded();
     for id in ASSIGNED {
-        assert!(
-            recipe(&catalog, id).screenshots.is_empty(),
-            "{id} has no confirmed screenshot page"
-        );
+        let recipe = recipe(&catalog, id);
+        for shot in &recipe.screenshots {
+            assert!(
+                shot.asset.starts_with(&format!("{id}/")),
+                "{id} screenshot {} belongs to its own directory",
+                shot.asset
+            );
+            assert!(
+                !shot.credit.trim().is_empty(),
+                "{id} screenshot is credited"
+            );
+        }
     }
 }
 
