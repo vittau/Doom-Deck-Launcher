@@ -1,6 +1,6 @@
 # 122 — Official Expansions category
 
-**Status:** In progress — 2026-12-12  ·  **Depends on:** 015, 072, 073, 120
+**Status:** Done — 2026-12-12 (released in v0.0.24-official)  ·  **Depends on:** 015, 072, 073, 120
 **Origin:** owner, 2026-12-12 ("Pode criar"), approving the coordinator's proposal after spec 120
 held Legacy of Rust back: none of the eight visible Discover tags fits a sixteen-map official
 expansion, so its recipe would be unreachable.

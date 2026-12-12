@@ -54,7 +54,8 @@ tests, research and report files. No runtime, schema, UI, engine, dependency or 
   `vittau/pwads-120-h`, but none of the eight visible Discover tags fits a sixteen-map official
   expansion with evidence, so it would be unreachable
   (`every_embedded_mapset_is_reachable_from_a_requested_category` and the compact card-chip
-  journey failed on it). Proposed follow-up: an "Official expansions" category (owner decision).
+  journey failed on it). Resolved by spec 122: the owner approved an Official Expansions
+  category, and the recipe joined the catalog with `tags = ["official"]` in v0.0.24-official.
 - **Screenshots (spec 121).** The first pass left 55 recipes on the painted fallback, so
   Discover's first category opened on four fallback cards and
   `headless::journeys::title_band_fades_from_panel` failed. Spec 121 added real in-game images

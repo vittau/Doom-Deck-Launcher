@@ -375,3 +375,14 @@ in `v0.0.22-engine-series`.
 | UF1 | With 0.30.1 active (Roll back from 0.30.2 first), Settings → Engine → Check for updates: the button shows Checking… and then Update now, with "New version 0.30.2 available!" below it; the cursor stays on the button | Gaming | ✅ 0.0.23, 2026-12-02 |
 | UF2 | Press A on Update now: it switches to 0.30.2 at once (no download, since it is still installed), shows "Updated to DSDA-Doom 0.30.2", the line says it is up to date and Roll back offers 0.30.1 | Gaming | ✅ 0.0.23, 2026-12-02 |
 | UF3 | The engine screen never says "reviewed"; the trust line reads "Official DSDA-Doom release · SHA-256 verified"; all lines read well at arm's length and nothing overlaps | Gaming | ✅ 0.0.23, 2026-12-02 |
+
+## Official Expansions — source after spec 122
+
+**Needs Deck Validation:** see [report122](reports/122-official-expansions-category.md). Published
+in `v0.0.24-official`.
+
+| Check | Journey | Mode | Result |
+| --- | --- | --- | --- |
+| OE1 | Discover's strip reads Cacowards, Official Expansions, Megawads…; Cacowards is still selected on entry; the strip scrolls to Gimmick and Favorites with L2/R2 and nothing overlaps | Gaming | ⏳ |
+| OE2 | Official Expansions lists No Rest for the Living, Tech Gone Bad, Phobos Mission Control, SIGIL, SIGIL II and Legacy of Rust, in that order; SIGIL II's card shows its Official Expansions chip whole | Gaming | ⏳ |
+| OE3 | Legacy of Rust: import your own id1.wad (it warns about an unknown hash), then it launches on DOOM II at DSDA-Doom's menu and MAP01 plays | Gaming | ⏳ |

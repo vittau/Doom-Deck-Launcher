@@ -1518,3 +1518,16 @@
     Owner: no OpenCode workers; spec 120 ran on Grok 4.7 high. Worker routing otherwise follows
     the owner's global agent-spawning rules (docs/orchestration.md).
   refs: [docs/orchestration.md]
+- date: 2026-12-12
+  type: change
+  summary: >-
+    Spec 122 — Discover gains Official Expansions after Cacowards (owner approval); five official
+    recipes re-tagged and Legacy of Rust restored (catalog 175). Old clients accept the bundle and
+    only miss Legacy of Rust.
+  refs: [docs/specs/122-official-expansions-category.md, docs/reports/122-official-expansions-category.md]
+- date: 2026-12-12
+  type: release
+  summary: >-
+    v0.0.24-official published as a pre-release (GitHub and signed Flatpak) with the Official
+    Expansions category; Deck checks OE1–OE3.
+  refs: [docs/releases/v0.0.24-official.md, docs/deck-testing.md]

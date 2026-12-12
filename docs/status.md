@@ -1,5 +1,17 @@
 # Status
 
+## Release checkpoint — 2026-12-12
+
+- **Official Expansions (122, v0.0.24-official, pre-release):** Discover gains an Official
+  Expansions chip right after Cacowards (still first and default) for releases by id Software,
+  a partner studio or one of Doom's original designers: No Rest for the Living, Tech Gone Bad,
+  Phobos Mission Control, SIGIL, SIGIL II and the restored Legacy of Rust (player-imported
+  `id1.wad`, mbf21, no screenshot yet). Catalog 175. A v0.0.20 client accepts the new bundle
+  (175 kept, 0 dropped; no Official chip, so only Legacy of Rust is unreachable there). The
+  compact chip test now requires both chips only for tag pairs a recipe carries: "Official
+  Expansions" does not fit beside "Community Projects" or "Beginner Friendly" on one card.
+  Deck checks OE1–OE3. Report: [122](reports/122-official-expansions-category.md).
+
 ## Catalog checkpoint — 2026-12-12
 
 - **Fifty-six more curated PWADs (120, 121):** the catalog grows from 118 to 174 recipes, picked
@@ -8,7 +20,7 @@
   Romero's E1M4b/E1M8b and forty more. All are `/idgames` zips on allowlisted mirrors with pinned
   hashes; gameplay is Needs Deck Validation. Dropped with evidence: Revolution! (implode + DeuSF),
   Deus Vult II (ZDoom-MAPINFO-only order), Master Levels (twenty files / unseen KEX file). Legacy
-  of Rust is held back until an official-expansions category exists (owner decision pending).
+  of Rust joined through the Official Expansions category (spec 122, below).
   40 of 56 have real screenshots; 16 wait for a Wayback pass (reports 121-a..d). Grok 4.7 workers
   at the owner's request; the Grok weekly limit moved spec 121 to Claude Opus 5.5. Published
   through the catalog branch on merge (no app release). Report:
