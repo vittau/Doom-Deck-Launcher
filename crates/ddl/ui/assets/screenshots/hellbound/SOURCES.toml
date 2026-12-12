@@ -1,0 +1,31 @@
+# Bundled screenshot sources and credit (spec 121, D-024).
+# Screenshots are the mapset authors' material: each file records its source URL,
+# source page, credit, original size, retrieval date and any permission text found.
+schema_version = 1
+
+[[screenshot]]
+file = "01.jpg"
+source_url = "https://i.imgur.com/6WCTNob.png"
+source_page = "https://www.doomworld.com/forum/topic/59814-hellbound-updated/?page=6"
+credit = "Zoltán Sófalvi (Z86)"
+original_size = "800x600"
+retrieved = "2026-12-12"
+permission = "In-game view of MAP04 posted by a guest on 15 June 2013 in Z86's Doomworld release thread \"Hellbound - Updated\" (the guest wrote that the shot shows a secret marked twice). No separate image licence text was found. Doomworld returned HTTP 403 to a direct fetch; the thread text was read from an indexed copy of that page and the image was downloaded from the Imgur URL in the post. Bundled under decision D-024, credited to the mapset author, and removed on request."
+
+[[screenshot]]
+file = "02.jpg"
+source_url = "https://i.imgur.com/Y0JuooB.png"
+source_page = "https://www.doomworld.com/forum/topic/59814-hellbound-updated/?page=6"
+credit = "Zoltán Sófalvi (Z86)"
+original_size = "800x600"
+retrieved = "2026-12-12"
+permission = "In-game view of MAP31 posted by the same guest on 15 June 2013 in Z86's release thread (the guest wrote that the shot was for the lighting, not a fault). No separate image licence text was found. Retrieved the same way as 01.jpg. Bundled under decision D-024, credited to the mapset author, and removed on request."
+
+[[screenshot]]
+file = "03.jpg"
+source_url = "https://i.imgur.com/eGpYZ8g.png"
+source_page = "https://www.doomworld.com/forum/topic/59814-hellbound-updated/?page=6"
+credit = "Zoltán Sófalvi (Z86)"
+original_size = "640x480"
+retrieved = "2026-12-12"
+permission = "In-game view of MAP04 posted by the same guest on 15 June 2013 in Z86's release thread (the guest noted a midtexture misalignment). No separate image licence text was found. Retrieved the same way as 01.jpg. Bundled under decision D-024, credited to the mapset author, and removed on request."

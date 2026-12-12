@@ -11,6 +11,14 @@ description = "A three-episode Doom campaign of 27 maps, set on Jupiter's moon G
 permission = "Authors may use the contents as a base for modification or reuse. Redistribution is permitted provided BGComp.txt travels with the file, unmodified and intact. DDL downloads the unmodified archive and keeps the bundled text."
 tags = ["cacowards", "classics"]
 
+[[screenshots]]
+asset = "base-ganymede-complete/01.jpg"
+credit = "Adam \"Khorus\" Woodmansey"
+
+[[screenshots]]
+asset = "base-ganymede-complete/02.jpg"
+credit = "Adam \"Khorus\" Woodmansey"
+
 [base_game]
 game = "doom"
 variants = []
