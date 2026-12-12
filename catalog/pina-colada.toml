@@ -1,0 +1,86 @@
+# Confirmed bytes and release metadata: docs/research/reference-120-f.md §5; gathered 2026-12-12.
+schema_version = 1
+id = "pina-colada"
+title = "Piña Colada"
+authors = ["myolden", "Weird Sandwich", "Death Bear", "Shawny", "ViolentBeetle", "Peccatum Mihzamiz", "LordEntr0py", "Steve88", "Muumi", "BluePineapple72", "Danlex"]
+release = "2023-10-01 (idgames upload later)"
+# First public release: pinacola.txt says 10/01/2023. The author's Doomworld thread
+# "Piña Colada - Now on idgames!" is dated 1 October 2023, so this is US month/day,
+# not 10 January. DoomWiki records a first version on 2 October 2023 and the idgames
+# upload on 5 November 2023.
+original_release = { year = 2023, month = 10, day = 1 }
+page = "https://www.doomworld.com/idgames/levels/doom2/Ports/megawads/pinacola"
+description = "Twenty-four short, tightly connected DOOM II maps. The early ones are approachable, and the later ones turn sharp and punishing, with bright custom art and their own music."
+permission = "The release is licensed CC BY 4.0. Copying, redistribution and commercial use are allowed with credit and a link to the licence. DDL downloads the unmodified archive and keeps pinacola.txt."
+tags = ["cacowards", "community-projects", "gimmick"]
+
+# Bundled screenshots (spec 103, D-024): the images live under
+# crates/ddl/ui/assets/screenshots/pina-colada/ with source, credit and permission
+# text in SOURCES.toml beside them; the build embeds them for card, detail and band.
+[[screenshots]]
+asset = "pina-colada/01.jpg"
+credit = "Piña Colada team"
+
+[[screenshots]]
+asset = "pina-colada/02.jpg"
+credit = "Piña Colada team"
+
+[base_game]
+game = "doom2"
+variants = []
+
+[compatibility]
+family = "boom"
+complevel = "boom"
+
+[compatibility.engine]
+range = "=0.30.1"
+status = "inspected"
+
+[compatibility.runtime]
+# Twenty-four maps, MAP01–MAP24. MAP24 is a playable credits map. The menu selects the map, so no warp is prescribed.
+
+[verification]
+status = "inspected"
+tester = "DDL desk research"
+date = "2026-12-12"
+engine_version = "0.30.1"
+inspected = ["docs/research/reference-120-f.md §5", "Archive, member and WAD lump inspection; authors' pinacola.txt", "DSDA demo list https://dsdarchive.com/wads/pinacola", "Author release post https://www.doomworld.com/forum/topic/140427-pina-colada-now-on-idgames/", "docs/research/dsda-engine.md complevel aliases", "docs/research/cacowards.md §2023"]
+notes = "Confirmed package and member identities from www.gamers.org, mirrors.lug.mtu.edu and ftp.fu-berlin.de, byte-identical. Twenty-four maps, MAP01–MAP24. MAP24 is named Credits in the embedded strings and still has a player start, monsters and an exit, so it is not excluded. No COMPLVL lump. Complevel boom: pinacola.txt says Boom format, may not run on ports that lack it, and was tested with DSDA-Doom; every demo on https://dsdarchive.com/wads/pinacola is marked cl9, including DSDA-Doom v0.30.0. The embedded DEHACKED header says Doom version 21 and patch format 6, with one null code pointer, but the recorded demos are cl9, so the recipe follows the author's Boom statement rather than that header. A 109-byte GAMEINFO lump is a GZDoom startup block and is inert here. A 29-byte MUSINFO lump names two tracks for MAP24; whether DSDA-Doom v0.30.1 plays it was not confirmed from source in this session. Tags: cacowards = 2023 Top Twelve page 1 winner, https://www.doomworld.com/cacowards/2023/ (role from docs/research/cacowards.md; the live page returned 403 and Wayback timed out); community-projects = the Pineapple Under the Sea team named in pinacola.txt; gimmick = the author's 1 October 2023 release post states three requirements: no more than 75 monsters per map, maps should be short, dense and interconnected, and maps should contain a death exit on Ultra-Violence. The live forum page returned 403; the same three lines are in the indexed post and on https://ocean-of-games.com/game/269685/pina-colada. pinacola.txt also mentions death exits. Not episode and not megawad: 24 maps. Not classics: first release 2023-10-01 is under five years."
+limitations = ["Needs Deck Validation: Doom II IWAD selection, complevel, embedded DEHACKED application, load order, gameplay, audio and map selection.", "The DEHACKED header says Doom version 21. Demos and the author's text say Boom. Confirm the pink torches and the null code pointer behave at complevel 9.", "GAMEINFO is a GZDoom startup block and does not apply. MUSINFO on the credits map was not confirmed against DSDA-Doom v0.30.1 source.", "The 75-monster cap is the author's design rule. Thing counts in this inspection were not filtered by skill flags, so they are not a check of that cap.", "The live Doomworld thread returned 403. The gimmick quote is from the indexed 1 October 2023 post."]
+
+[[packages]]
+id = "free"
+page = "https://www.doomworld.com/idgames/levels/doom2/Ports/megawads/pinacola"
+urls = ["https://www.gamers.org/pub/idgames/levels/doom2/Ports/megawads/pinacola.zip", "https://mirrors.lug.mtu.edu/idgames/levels/doom2/Ports/megawads/pinacola.zip", "https://ftp.fu-berlin.de/pc/games/idgames/levels/doom2/Ports/megawads/pinacola.zip"]
+size = 29946482
+sha256 = "eb6c53f87bf7c799e92c2ae69f032f8571660632bc633d14f38d5aed281a387a"
+kind = "zip"
+idgames_path = "levels/doom2/Ports/megawads/pinacola.zip"
+
+[[packages.members]]
+id = "maps"
+path = "pinacola.wad"
+size = 94669498
+sha256 = "3d2cc918c17b69b07115c18bdb7f162de5dfce68839f0282524c5f0e10638830"
+keep = false
+
+[[packages.members]]
+id = "credits"
+path = "pinacola.txt"
+size = 3015
+sha256 = "c46b6e6312ea97c039e67ee8cdd4866a08e0a2a9e8253d663cc0a975d42ea65f"
+keep = true
+
+[[components]]
+id = "main"
+label = "Piña Colada"
+description = "All twenty-four short maps, from the gentle opening to the sharp later fights."
+optional = false
+default = true
+position = 1
+
+[[components.members]]
+package = "free"
+member = "maps"
+role = "maps"

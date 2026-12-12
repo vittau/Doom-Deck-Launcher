@@ -1,0 +1,81 @@
+# Confirmed bytes and release metadata: docs/research/reference-120-f.md §4; gathered 2026-12-12.
+schema_version = 1
+id = "fractured-worlds"
+title = "Fractured Worlds"
+authors = ["Nirvana", "Scotty", "Insane_Gazebo"]
+release = "2021-10-19 (idgames file dated 2021-11-28)"
+# First public release: FW.txt says 19/10/2021. Day 19 cannot be a month, so this is
+# 19 October 2021, matching the Doomworld release thread of that date. The idgames
+# file date 11/28/21 is a later upload.
+original_release = { year = 2021, month = 10, day = 19 }
+page = "https://www.doomworld.com/idgames/levels/doom2/Ports/d-f/fw"
+description = "Nine blue and cyan DOOM II maps that move from tech gardens and deep caverns to neo-gothic halls and abstract voids, with two secret levels and an extra fight hidden behind a purple key."
+permission = "The release is licensed CC BY-NC 4.0. Copying and redistribution are allowed with credit and a link to the licence; commercial use is not. DDL downloads the unmodified archive and keeps FW.txt and FW_Extra_Info.txt."
+tags = ["episode", "cacowards", "classics"]
+
+[base_game]
+game = "doom2"
+variants = []
+
+[compatibility]
+family = "boom"
+complevel = "boom"
+
+[compatibility.engine]
+range = "=0.30.1"
+status = "inspected"
+
+[compatibility.runtime]
+# Nine distinct maps. MAP16 repeats MAP07. The menu selects the map, so no warp is prescribed.
+
+[verification]
+status = "inspected"
+tester = "DDL desk research"
+date = "2026-12-12"
+engine_version = "0.30.1"
+inspected = ["docs/research/reference-120-f.md §4", "Archive, member and WAD lump inspection; author's FW.txt and FW_Extra_Info.txt", "DSDA demo list https://dsdarchive.com/wads/fw", "docs/research/dsda-engine.md complevel aliases and ZDoom MAPINFO removal", "docs/research/cacowards.md §2021"]
+notes = "Confirmed package and member identities from www.gamers.org, mirrors.lug.mtu.edu and ftp.fu-berlin.de, byte-identical. Map markers are MAP01–MAP07, MAP16, MAP31 and MAP32. FW.txt counts nine maps and says MAP16 is the same as MAP07; the two markers have the same thing and sidedef counts, and both are large walkable maps with an exit (special 271), so neither is excluded from progress. No COMPLVL lump. Complevel boom: the author writes 'Boom compatible (cl9)', tested PrBoom-Plus and DSDA-Doom 21.3, and every demo on https://dsdarchive.com/wads/fw is marked cl9, including DSDA-Doom v0.30.1. Extended linedef specials are present. Embedded DEHACKED is 5,899 bytes and is not loaded a second time. A 74-byte DECORATE lump only replaces the lost soul with a no-kill-count copy; it is not required to play. A ZDoom MAPINFO lump (1,597 bytes) is inert in DSDA-Doom v0.30.1. The author says the set may not run in ZDaemon or ZDoom, which is not the engine DDL launches. Tags: episode = the author's count of nine distinct maps; cacowards = 2021 Top Twelve page 2 winner, https://www.doomworld.com/cacowards/2021/ (role from docs/research/cacowards.md; the live page returned 403 and Wayback timed out); classics = first release 2021-10-19 is more than five years before this review, with that Cacoward. Not community-projects: one lead author plus two guest secret maps. Not challenging: the text only mentions some challenging set pieces. Not megawad."
+limitations = ["Needs Deck Validation: Doom II IWAD selection, complevel, embedded DEHACKED application, load order, gameplay, audio and map selection.", "MAP16 is the same map as MAP07. Both stay in the progress total because each is a full map the player can finish.", "The ZDoom MAPINFO is inert in DSDA-Doom v0.30.1, so its titles and skies do not apply.", "The tiny DECORATE actor is not read by DSDA-Doom. Lost-soul kill credit may differ from a port that applies it."]
+
+[[packages]]
+id = "free"
+page = "https://www.doomworld.com/idgames/levels/doom2/Ports/d-f/fw"
+urls = ["https://www.gamers.org/pub/idgames/levels/doom2/Ports/d-f/fw.zip", "https://mirrors.lug.mtu.edu/idgames/levels/doom2/Ports/d-f/fw.zip", "https://ftp.fu-berlin.de/pc/games/idgames/levels/doom2/Ports/d-f/fw.zip"]
+size = 14298788
+sha256 = "18db2647518c8bac62a29249d320ae4120ccc4ea6055251c9a865037aa1799bc"
+kind = "zip"
+idgames_path = "levels/doom2/Ports/d-f/fw.zip"
+
+[[packages.members]]
+id = "maps"
+path = "FW.wad"
+size = 40185265
+sha256 = "d5fbaa34d0bf0f7980806d0e8666349958633419a1d81d5d08a666bf00d58ddf"
+keep = false
+
+[[packages.members]]
+id = "credits"
+path = "FW.txt"
+size = 4761
+sha256 = "dacfd9d61f5b48eb7c4a1ac95d10f47338961c9a14c39eec6c94b41856b32261"
+keep = true
+
+[[packages.members]]
+id = "readme"
+path = "FW_Extra_Info.txt"
+size = 17716
+sha256 = "c32dcd5bc41e2177ca4e5b1cbe28eab28374c6175f1356d3b12fb55333b65245"
+keep = true
+
+[[components]]
+id = "main"
+label = "Fractured Worlds"
+description = "The nine maps, including the two secret levels."
+optional = false
+default = true
+position = 1
+
+[[components.members]]
+package = "free"
+member = "maps"
+role = "maps"

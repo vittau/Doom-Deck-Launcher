@@ -1,0 +1,85 @@
+# Confirmed bytes and release metadata: docs/research/reference-120-f.md §7; gathered 2026-12-12.
+schema_version = 1
+id = "in-the-doghouse"
+title = "In the Doghouse"
+authors = ["Donovan Myers"]
+release = "2025-05-01"
+# First public release: doghouse.txt says 05/01/2025. Info.txt's zip date is 2025-05-01,
+# the WAD is 2025-05-07 and doghouse.txt is 2025-05-13, so January 5 does not fit.
+# This is US month/day: 1 May 2025.
+original_release = { year = 2025, month = 5, day = 1 }
+page = "https://www.doomworld.com/idgames/levels/doom2/Ports/megawads/doghouse"
+description = "Twenty-six DOOM II maps that start gently and climb into long, aggressive fights. Each map is its own place — cargo bays, harbours, libraries, hospitals, gardens — set to classic-rock songs."
+permission = "Authors may use the contents as a base for modification or reuse. Redistribution is permitted provided doghouse.txt travels with the file, unmodified and intact. DDL downloads the unmodified archive and keeps doghouse.txt and Info.txt."
+tags = ["cacowards", "challenging"]
+
+[progress]
+exclude_maps = ["MAP25"]
+
+[base_game]
+game = "doom2"
+variants = []
+
+[compatibility]
+family = "boom"
+complevel = "boom"
+
+[compatibility.engine]
+range = "=0.30.1"
+status = "inspected"
+
+[compatibility.runtime]
+# MAP01–MAP24, MAP31 and MAP32 are the campaign. MAP25 is the credits room.
+# The menu selects the map, so no warp is prescribed.
+
+[verification]
+status = "inspected"
+tester = "DDL desk research"
+date = "2026-12-12"
+engine_version = "0.30.1"
+inspected = ["docs/research/reference-120-f.md §7", "Archive, member and WAD lump inspection; author's doghouse.txt and Info.txt", "DSDA demo list https://dsdarchive.com/wads/doghouse", "docs/research/dsda-engine.md complevel aliases", "docs/research/cacowards.md §2025"]
+notes = "Confirmed package and member identities from www.gamers.org, mirrors.lug.mtu.edu and ftp.fu-berlin.de, byte-identical. Twenty-seven map markers: MAP01–MAP25, MAP31 and MAP32. doghouse.txt calls MAP25 the credits map. Its embedded intermission string is CONGRATS!, and the map has three things (a player start, a Romero head and one other) plus an exit, so it is excluded from progress. No COMPLVL, UMAPINFO or MAPINFO lump. Complevel boom: the author writes Boom (complevel 9), tested DSDA-Doom 0.27.5, and says it may not run with Chocolate Doom. Every demo on https://dsdarchive.com/wads/doghouse is marked cl9, including DSDA-Doom v0.30.1 and v0.29.4. Extended linedef specials are present. Embedded DEHACKED is 3,096 bytes of map names and intermission text and is not loaded a second time. The author handle in the text is Arbys550. Tags: cacowards = 2025 Top Twelve page 1 winner, https://www.doomworld.com/cacowards/2025/ (role from docs/research/cacowards.md; the live page returned 403 and Wayback timed out); challenging = Info.txt says the set starts easy but gradually ramps up into hardcore slaughter, that maps 20–24 will probably be inaccessible to most players on hard, and that hard is intended for expert players who have already beaten the WAD on medium. Not megawad: 26 campaign maps. Not episode. Not classics: first release 2025-05-01 is under five years. Not community-projects: one author."
+limitations = ["Needs Deck Validation: Doom II IWAD selection, complevel, embedded DEHACKED application, load order, gameplay, audio and map selection.", "MAP25 is a three-thing credits room and is excluded from the progress total.", "MAP20 has about 16,000 monsters and MAP18 is near the sidedef limit. Deck performance of those maps was not measured.", "The soundtrack is classic-rock recordings named in doghouse.txt. The licence says permissions were obtained; DDL does not re-license them."]
+
+[[packages]]
+id = "free"
+page = "https://www.doomworld.com/idgames/levels/doom2/Ports/megawads/doghouse"
+urls = ["https://www.gamers.org/pub/idgames/levels/doom2/Ports/megawads/doghouse.zip", "https://mirrors.lug.mtu.edu/idgames/levels/doom2/Ports/megawads/doghouse.zip", "https://ftp.fu-berlin.de/pc/games/idgames/levels/doom2/Ports/megawads/doghouse.zip"]
+size = 22511684
+sha256 = "58b478652f4275bb9ee87d05e2b0755a0a41f099782b04ee961292a6cb297ca8"
+kind = "zip"
+idgames_path = "levels/doom2/Ports/megawads/doghouse.zip"
+
+[[packages.members]]
+id = "maps"
+path = "doghouse.wad"
+size = 53559313
+sha256 = "a928aab84574c84ad781fc34178ebe86ef2b30efc94fa1e42294e5f35e3b9f2f"
+keep = false
+
+[[packages.members]]
+id = "credits"
+path = "doghouse.txt"
+size = 4018
+sha256 = "1c34883e2b08bf8e9e55687558186d3457f59f361ce9073b30509d2b3928098f"
+keep = true
+
+[[packages.members]]
+id = "readme"
+path = "Info.txt"
+size = 21991
+sha256 = "d1a2577321aef05cd4f674f71a74db464f93830be79b400eddedf29da78879ce"
+keep = true
+
+[[components]]
+id = "main"
+label = "In the Doghouse"
+description = "The twenty-six campaign maps, from the gentle opening to the long later fights."
+optional = false
+default = true
+position = 1
+
+[[components.members]]
+package = "free"
+member = "maps"
+role = "maps"

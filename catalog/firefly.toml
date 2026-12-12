@@ -1,0 +1,81 @@
+# Confirmed bytes and release metadata: docs/research/reference-120-f.md §6; gathered 2026-12-12.
+schema_version = 1
+id = "firefly"
+title = "Firefly"
+authors = ["eater29"]
+release = "2024-11-14"
+# First public release: firefly.txt says 14/11/24. Day 14 cannot be a month, so this
+# is 14 November 2024, and the zip timestamp on the text is the same day.
+original_release = { year = 2024, month = 11, day = 14 }
+page = "https://www.doomworld.com/idgames/levels/doom2/Ports/d-f/firefly"
+description = "Eight orange DOOM II maps of chaotic, difficult fights. The first six are meant to be cleared quickly, the seventh runs long, and the last is a quiet exit. Each map is meant to be started fresh."
+permission = "The release is licensed CC BY-NC-SA 4.0. Copying and redistribution are allowed with credit; commercial use is not, and adaptations stay under the same licence. DDL downloads the unmodified archive and keeps firefly.txt and firefly_credits.txt."
+tags = ["episode", "cacowards", "challenging"]
+
+[base_game]
+game = "doom2"
+variants = []
+
+[compatibility]
+family = "mbf21"
+complevel = "mbf21"
+
+[compatibility.engine]
+range = "=0.30.1"
+status = "inspected"
+
+[compatibility.runtime]
+# Eight maps, MAP01–MAP08. MAP08 is the intended quiet exit. The menu selects the map, so no warp is prescribed.
+pistol_start = true
+
+[verification]
+status = "inspected"
+tester = "DDL desk research"
+date = "2026-12-12"
+engine_version = "0.30.1"
+inspected = ["docs/research/reference-120-f.md §6", "Archive, member and WAD lump inspection; author's firefly.txt and firefly_credits.txt", "COMPLVL lump bytes mbf21", "DSDA demo list https://dsdarchive.com/wads/firefly", "docs/research/dsda-engine.md complevel aliases", "docs/research/cacowards.md §2024"]
+notes = "Confirmed package and member identities from www.gamers.org, mirrors.lug.mtu.edu and ftp.fu-berlin.de, byte-identical. Eight maps, MAP01–MAP08. The author counts seven maps plus one exit map. MAP08, The Boundless Burning Sea, has a player start, props, one exit line (special 271) and no monsters; it is an intended finish, so it is not excluded. The COMPLVL lump is exactly the five bytes mbf21. Complevel mbf21: firefly.txt says MBF21-compatible (-cl 21), tested dsda-doom 0.27.0 and later at complevel 21, and every demo on https://dsdarchive.com/wads/firefly is marked cl21, including DSDA-Doom v0.30.1. Extended linedef specials are present. Embedded DEHACKED is 2,767 bytes and replaces the spiderdemon with a 1,000-health cyberdemon; it is not loaded a second time. A ZDoom MAPINFO lump (993 bytes) is inert in DSDA-Doom v0.30.1. pistol_start is set because the author writes that all maps are intended to be played from pistol start and will be wildly unbalanced otherwise. Tags: episode = eight maps; cacowards = 2024 runner-up, https://www.doomworld.com/cacowards/2024/ (role from docs/research/cacowards.md; the live page returned 403 and Wayback timed out); challenging = the author calls the combat difficult, chaotic slaughter, says UV is the intended difficulty, and says later maps can be quite abusive. Not classics: first release 2024-11-14 is under five years. Not community-projects: one author."
+limitations = ["Needs Deck Validation: Doom II IWAD selection, complevel, embedded DEHACKED application, load order, gameplay, audio and map selection.", "The author warns that MAP07 has performance-heavy areas and says to use OpenGL. Deck performance of that map was not measured.", "Conveyor speed on ports other than the ones the author tested is listed as a known bug.", "The ZDoom MAPINFO is inert in DSDA-Doom v0.30.1, so its titles and skies do not apply."]
+
+[[packages]]
+id = "free"
+page = "https://www.doomworld.com/idgames/levels/doom2/Ports/d-f/firefly"
+urls = ["https://www.gamers.org/pub/idgames/levels/doom2/Ports/d-f/firefly.zip", "https://mirrors.lug.mtu.edu/idgames/levels/doom2/Ports/d-f/firefly.zip", "https://ftp.fu-berlin.de/pc/games/idgames/levels/doom2/Ports/d-f/firefly.zip"]
+size = 10690116
+sha256 = "b8061bb552461f97afe9078d658707007c85bce55daccfdbb994b75140aabf3e"
+kind = "zip"
+idgames_path = "levels/doom2/Ports/d-f/firefly.zip"
+
+[[packages.members]]
+id = "maps"
+path = "firefly.wad"
+size = 30713252
+sha256 = "57d8a6ce730f08468bec63c6292aab43e9e614ed20f717a88bab26ca2c5bec00"
+keep = false
+
+[[packages.members]]
+id = "credits"
+path = "firefly.txt"
+size = 3381
+sha256 = "e86970b7710cd10c410e39a159d5bfb524bb138fc1254f61bf1cee665ee09c37"
+keep = true
+
+[[packages.members]]
+id = "readme"
+path = "firefly_credits.txt"
+size = 12239
+sha256 = "dfbad4ac9bf42bf0814e0859fc8212e54616aec9a1f05ed226fcfe56a5faf6b0"
+keep = true
+
+[[components]]
+id = "main"
+label = "Firefly"
+description = "The eight maps, each meant to be started fresh."
+optional = false
+default = true
+position = 1
+
+[[components.members]]
+package = "free"
+member = "maps"
+role = "maps"
