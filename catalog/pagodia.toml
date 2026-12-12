@@ -1,0 +1,84 @@
+# Confirmed bytes and release metadata: docs/research/reference-120-f.md §1; gathered 2026-12-12.
+schema_version = 1
+id = "pagodia"
+title = "Pagodia"
+authors = ["Aurelius", "Bobby", "Egg Boy", "Juza", "Skronkidonk", "T.WILL", "ZeMystic"]
+release = "2022-04-28 (idgames file dated 2022-05-23)"
+# First public release: pagodia.txt and README.TXT both say 04/28/2022. DoomWiki Pagodia
+# says it was released on April 28, 2022. The idgames file date 05/23/22 is a later upload.
+original_release = { year = 2022, month = 4, day = 28 }
+page = "https://www.doomworld.com/idgames/levels/doom2/p-r/pagodia"
+description = "Nine DOOM II maps in three short chapters — a village, a techno-shrine, and a cyberpunk city — with Japan-inspired places, a shifted colour palette, and new graphics and music."
+permission = "pagodia.txt licenses the release as CC BY-NC-SA 4.0. README.TXT licenses it as CC BY 4.0. Both allow copying and redistribution with credit; the files disagree on commercial use and share-alike. DDL downloads the unmodified archive and keeps both text files."
+tags = ["episode", "cacowards", "community-projects"]
+
+[progress]
+exclude_maps = ["MAP10"]
+
+[base_game]
+game = "doom2"
+variants = []
+
+[compatibility]
+family = "vanilla"
+complevel = "vanilla"
+
+[compatibility.engine]
+range = "=0.30.1"
+status = "inspected"
+
+[compatibility.runtime]
+# Nine campaign maps (MAP01–MAP09). MAP10 is an unlisted thank-you room with no exit.
+# The menu selects the map, so no warp is prescribed.
+
+[verification]
+status = "inspected"
+tester = "DDL desk research"
+date = "2026-12-12"
+engine_version = "0.30.1"
+inspected = ["docs/research/reference-120-f.md §1", "Archive, member and WAD lump inspection; authors' pagodia.txt and README.TXT", "DSDA demo list https://dsdarchive.com/wads/pagodia", "docs/research/dsda-engine.md complevel aliases and embedded DEHACKED autoload", "docs/research/cacowards.md §2022"]
+notes = "Confirmed package and member identities from www.gamers.org, mirrors.lug.mtu.edu and ftp.fu-berlin.de, byte-identical. Nine campaign maps MAP01–MAP09 are listed in README.TXT; the WAD also has MAP10, a five-thing room (a player start and four pillars) with no exit line, which DoomWiki names Thank You. That room is excluded from progress. No COMPLVL, UMAPINFO or MAPINFO lump. Complevel vanilla: the authors say it was designed for Chocolate Doom and DSDA-Doom at complevel 2, and the DSDA list is dominated by DSDA-Doom and PRBoom demos marked cl2 (https://dsdarchive.com/wads/pagodia). vanilla resolves to 2 on Doom II. MAP06 has six linedefs of special 1023; the authors still name Chocolate Doom, so the family stays vanilla. The embedded DEHACKED lump (8,702 bytes) is byte-identical to the external pagodia.deh, so the external file is not loaded; DSDA-Doom applies the embedded lump on its own. Tags: episode = the authors' map list is nine maps; cacowards = 2022 runner-up, https://www.doomworld.com/cacowards/2022/ (role from docs/research/cacowards.md; the live page returned 403 and Wayback timed out in this session); community-projects = seven named mappers in the release text. Not classics: first release 2022-04-28 is under five years. Not megawad."
+limitations = ["Needs Deck Validation: Doom II IWAD selection, complevel, embedded DEHACKED application, load order, gameplay, audio and map selection.", "MAP10 is a thank-you room with no exit and is excluded from the progress total; confirm it does not appear as a stuck map on the Deck.", "pagodia.txt (CC BY-NC-SA 4.0) and README.TXT (CC BY 4.0) disagree. Both files are kept unmodified.", "Six MAP06 linedefs use special 1023. Chocolate Doom was the authors' test port; confirm those lines are harmless at complevel 2."]
+
+[[packages]]
+id = "free"
+page = "https://www.doomworld.com/idgames/levels/doom2/p-r/pagodia"
+urls = ["https://www.gamers.org/pub/idgames/levels/doom2/p-r/pagodia.zip", "https://mirrors.lug.mtu.edu/idgames/levels/doom2/p-r/pagodia.zip", "https://ftp.fu-berlin.de/pc/games/idgames/levels/doom2/p-r/pagodia.zip"]
+size = 4654693
+sha256 = "7be3b98cb9f5982a3ecb61e42841b3c46a692dd35dc4a0ea90242f239be4a3e9"
+kind = "zip"
+idgames_path = "levels/doom2/p-r/pagodia.zip"
+
+[[packages.members]]
+id = "maps"
+path = "pagodia.wad"
+size = 13070465
+sha256 = "63ab0f44907c6ce40360ad7476c9d15aa7a366d66ff53d6d238a8feacc55907d"
+keep = false
+
+[[packages.members]]
+id = "credits"
+path = "pagodia.txt"
+size = 2908
+sha256 = "7835895c72e412c01aa73bc574285931d6c901d1fcadb5e91850565afa98a8d0"
+keep = true
+
+[[packages.members]]
+id = "readme"
+path = "README.TXT"
+size = 17640
+sha256 = "e947cd6616352c6113bda4027332d80fd4ebec981377d5f1ef8cafc9a7b2236d"
+keep = true
+
+[[components]]
+id = "main"
+label = "Pagodia"
+description = "The nine-map campaign, in three short chapters."
+optional = false
+default = true
+position = 1
+
+[[components.members]]
+package = "free"
+member = "maps"
+role = "maps"

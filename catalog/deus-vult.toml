@@ -1,0 +1,73 @@
+# Confirmed bytes and release metadata: docs/research/reference-120-f.md §2; gathered 2026-12-12.
+schema_version = 1
+id = "deus-vult"
+title = "Deus Vult"
+authors = ["Huy Pham"]
+release = "2004-05-25"
+# First public release: DV.txt "Release date: May 25th, 2004".
+original_release = { year = 2004, month = 5, day = 25 }
+page = "https://www.doomworld.com/idgames/levels/doom2/Ports/d-f/dv"
+description = "One enormous DOOM II level, also split into four smaller maps, that starts in a corrupted underground base and descends into a crowded hell. The fights are large and carefully staged, in the spirit of Hell Revealed."
+permission = "Authors may not use the maps as a base for modification or reuse without the author's permission. Redistribution is permitted provided DV.txt travels with the file, unmodified and intact. DDL downloads the unmodified archive and keeps the bundled credits file. The included demo recordings are not loaded."
+tags = ["episode", "cacowards", "classics", "challenging"]
+
+[base_game]
+game = "doom2"
+variants = []
+
+[compatibility]
+family = "limit-removing"
+complevel = "vanilla"
+
+[compatibility.engine]
+range = "=0.30.1"
+status = "inspected"
+
+[compatibility.runtime]
+# MAP01–MAP04 are the split maps; MAP05 is the same level in one piece.
+# The menu selects the map, so no warp is prescribed.
+
+[verification]
+status = "inspected"
+tester = "DDL desk research"
+date = "2026-12-12"
+engine_version = "0.30.1"
+inspected = ["docs/research/reference-120-f.md §2", "Archive, member and WAD lump inspection; author's DV.txt", "DSDA demo lists https://dsdarchive.com/wads/dv and https://dsdarchive.com/wads/dv?level=Map+05", "docs/research/dsda-engine.md complevel aliases", "docs/research/cacowards.md §2004"]
+notes = "Confirmed package and member identities from www.gamers.org, mirrors.lug.mtu.edu and ftp.fu-berlin.de, byte-identical. Five maps, MAP01–MAP05. MAP05 is MAP01–MAP04 joined (41,467 sidedefs, 4,195 monsters). No DEHACKED, COMPLVL, UMAPINFO or MAPINFO lump, and no linedef special above 141. Family limit-removing: DV.txt says a limit-removing port for maps 01–04 and a port that can hold 65,536 sidedefs for map 05. Complevel vanilla follows that limit-removing convention and resolves to 2 on Doom II. DSDA-Doom v0.29.4 demos marked cl2 are on the wad page, and map 05 itself has DSDA-Doom v0.29.4 demos at cl9 and cl2, so the joined map does load in DSDA-Doom. The 2004 note that map 05 ran only in ZDoom is older than those demos. Tags: episode = five maps; cacowards = 2004 runner-up, https://www.doomworld.com/cacowards/2004/ (role from docs/research/cacowards.md; the live page returned 403 and Wayback timed out); classics = released 2004-05-25, with that Cacoward; challenging = the author writes that difficulty holds up to the extremes of Hell Revealed and that skill 4 needs knowledge of the map. Not megawad. Not community-projects: one author."
+limitations = ["Needs Deck Validation: Doom II IWAD selection, complevel, load order, gameplay, audio and map selection.", "MAP05 is the four smaller maps joined into one, with 41,467 sidedefs and 4,195 monsters. DSDA-Doom demos exist for it; Deck performance of that map was not measured.", "The 2004 text says some sounds fail in the PrBoom of that year. Whether current DSDA-Doom plays them was not tested.", "UV-Fast, Tyson, pacifist and Nightmare are described by the author as impossible."]
+
+[[packages]]
+id = "free"
+page = "https://www.doomworld.com/idgames/levels/doom2/Ports/d-f/dv"
+urls = ["https://www.gamers.org/pub/idgames/levels/doom2/Ports/d-f/dv.zip", "https://mirrors.lug.mtu.edu/idgames/levels/doom2/Ports/d-f/dv.zip", "https://ftp.fu-berlin.de/pc/games/idgames/levels/doom2/Ports/d-f/dv.zip"]
+size = 6346017
+sha256 = "754c07bd4193c3ddaa2615e5ec61962b00fe4e18dfbc8d356b3d7c773cce590d"
+kind = "zip"
+idgames_path = "levels/doom2/Ports/d-f/dv.zip"
+
+[[packages.members]]
+id = "maps"
+path = "DV.wad"
+size = 15579841
+sha256 = "7590204a40e84051e351700b41b87e01a9ddfadd5541498a0114173b74b97deb"
+keep = false
+
+[[packages.members]]
+id = "credits"
+path = "DV.txt"
+size = 13641
+sha256 = "629f47e4a38529aee943f178c7de2bdcb9f73ea91d2121b09661a5b8c8ec8a10"
+keep = true
+
+[[components]]
+id = "main"
+label = "Deus Vult"
+description = "The full level, or the same ground played as four smaller maps."
+optional = false
+default = true
+position = 1
+
+[[components.members]]
+package = "free"
+member = "maps"
+role = "maps"
