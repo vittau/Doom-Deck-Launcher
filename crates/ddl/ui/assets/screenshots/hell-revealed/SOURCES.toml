@@ -1,0 +1,24 @@
+# Bundled screenshot sources and credit (spec 121, D-024).
+# Screenshots are the mapset authors' material: each file records its source URL,
+# source page, credit, original size, retrieval date and any permission text found.
+# A screenshot is removed on the author's request (D-024). Never edit the images
+# by hand; regenerate them from the recorded source at card size (scripts/lean-image.sh).
+schema_version = 1
+
+[[screenshot]]
+file = "01.jpg"
+source_url = "https://media.moddb.com/images/mods/1/22/21143/HellRevealed-map03.png"
+source_page = "https://www.moddb.com/mods/hell-revealed/images"
+credit = "Yonatan Donner and Haggay Niv"
+original_size = "640x400"
+retrieved = "2026-12-12"
+permission = "In-game screenshot on the Hell Revealed ModDB gallery (see source_page), listed at 640x400 and uploaded by theunbeholden. The gallery page names no separate image licence. The mapset text HR.TXT, cited in this recipe's verification, says the work is freeware and not public domain, and may be distributed freely only in its entirety. Bundled as a representative in-game view under decision D-024, credited to the mapset authors, and removed on request."
+
+[[screenshot]]
+file = "02.jpg"
+source_url = "https://arquivo.pt/wayback/20240827094102id_/https://doomwiki.org/w/images/0/03/BFG9000inaction-HellRevelead-map32.png"
+source_page = "https://doomwiki.org/wiki/File:BFG9000inaction-HellRevelead-map32.png"
+credit = "Yonatan Donner and Haggay Niv"
+original_size = "640x480"
+retrieved = "2026-12-12"
+permission = "DoomWiki file page caption, read via the MediaWiki parse API on 2026-12-12: \"BFG9000 in action, shooting the plasma ball in Hell Revealed MAP32.\" The file uses Template:Screenshot-pwad, which says: \"This is a screenshot of a third-party level or other extension for a Doom-series game. Although the licenses of most editors and utilities allow mod designers to retain ownership of their work, the actual gameplay still embodies certain aspects of the original title, which are under the copyright of id Software, its licensees, and/or its distributors. Therefore, this image is displayed here under fair use.\" That is a wiki display notice, not a redistribution licence. The image URL on doomwiki.org returned HTTP 403; the bytes were downloaded from the arquivo.pt raw capture in source_url. Bundled as a representative in-game view under decision D-024, credited to the mapset authors, and removed on request."

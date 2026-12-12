@@ -13,6 +13,16 @@ description = "Ten Doom II maps inside a rusting seaside facility, laid out to b
 permission = "Creative Commons Attribution-NonCommercial-NoDerivatives 4.0 International, as stated in TTNS.txt: copying and redistribution are permitted with credit, a link to the license, and a note of changes; commercial use and distribution of modified material are not. README.TXT also says the authors may not use the levels as a base, and that redistribution is permitted when that text file is included unmodified. DDL downloads the unmodified archive and keeps both text files."
 tags = ["cacowards", "community-projects"]
 
+[[screenshots]]
+asset = "tetanus/01.jpg"
+credit = "Squonker Team"
+[[screenshots]]
+asset = "tetanus/02.jpg"
+credit = "Squonker Team"
+[[screenshots]]
+asset = "tetanus/03.jpg"
+credit = "Squonker Team"
+
 # Progress (spec 116): MAP11 is the author's thank-you map (DEHACKED name
 # "Thank You!", 11 things and no monsters), not one of the ten listed levels.
 [progress]

@@ -11,6 +11,16 @@ description = "The third Community Chest: 32 maps by 20 authors, from mines and 
 permission = "Authors may not use the contents as a base for modification or reuse. Redistribution is permitted provided cchest3.txt travels with the file, unmodified and intact. The release states that permission was obtained from the original authors of any modified or included content, and it credits GothicDM textures. DDL downloads the unmodified archive and keeps the bundled credits file and changelog."
 tags = ["cacowards", "megawad", "classics", "community-projects"]
 
+[[screenshots]]
+asset = "community-chest-3/01.jpg"
+credit = "Tormentor667 (Realm667)"
+[[screenshots]]
+asset = "community-chest-3/02.jpg"
+credit = "Tormentor667 (Realm667)"
+[[screenshots]]
+asset = "community-chest-3/03.jpg"
+credit = "Tormentor667 (Realm667)"
+
 [base_game]
 game = "doom2"
 variants = []

@@ -12,6 +12,13 @@ description = "An Ultimate Doom community project of 36 maps. A convict imprison
 permission = "Creative Commons Attribution 4.0 International. Copying and redistribution are permitted, including commercial use and adaptations, provided appropriate credit is given, a link to the license is provided, and changes are indicated. DDL downloads the unmodified archive and keeps the bundled text files."
 tags = ["cacowards", "megawad", "community-projects"]
 
+
+# Bundled screenshot (spec 023, D-024): the image lives under
+# crates/ddl/ui/assets/screenshots/solar-struggle/ with provenance in SOURCES.toml.
+[[screenshots]]
+asset = "solar-struggle/01.jpg"
+credit = "ViolentBeetle and the Solar Struggle community"
+
 [base_game]
 game = "doom"
 variants = []

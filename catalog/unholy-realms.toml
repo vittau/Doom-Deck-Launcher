@@ -11,6 +11,13 @@ description = "Thirty-two mid-sized maps of violent, knockabout fights. The earl
 permission = "Authors may not use the contents as a base for modification or reuse. Redistribution is permitted provided ur.txt travels with the file, unmodified and intact. The release states that permission was obtained from the original authors of any modified or included content. DDL downloads the unmodified archive and keeps the bundled credits, manual and texture-credit files."
 tags = ["cacowards", "megawad", "classics", "challenging"]
 
+
+# Bundled screenshot (spec 023, D-024): the image lives under
+# crates/ddl/ui/assets/screenshots/unholy-realms/ with provenance in SOURCES.toml.
+[[screenshots]]
+asset = "unholy-realms/01.jpg"
+credit = "Brian Knox"
+
 [base_game]
 game = "doom2"
 variants = []

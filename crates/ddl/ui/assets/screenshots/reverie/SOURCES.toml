@@ -1,0 +1,33 @@
+# Bundled screenshot sources and credit (spec 121, D-024).
+# Screenshots are the mapset authors' material: each file records its source URL,
+# source page, credit, original size, retrieval date and any permission text found.
+# A screenshot is removed on the author's request (D-024). Never edit the images
+# by hand; regenerate them from the recorded source at card size (scripts/lean-image.sh).
+schema_version = 1
+
+[[screenshot]]
+file = "01.jpg"
+source_url = "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgk18ukU9X9fkRsY0VcJCcc7txAqXme_-ynFz_HnHjKb3S6ZPZbMAtEdrS9xkkKwLiUlUHOID5aRBe7MBdDp-HVVv0PoxSpvsmNEtU_8IBOlU5CWgmnU74PFZYFu_OdL6HQPQtGvwCm3hOH/s1600/rev01.png"
+source_page = "http://valkiriforce.blogspot.com/2011/12/reverie-new-32-level-megawad-for-doom.html"
+credit = "Michael Jan Krizik"
+original_size = "320x200"
+retrieved = "2026-12-12"
+permission = "In-game screenshot posted by the author on the Reverie release note (see source_page), as rev01.png. No separate image licence text was found on that page. Enlarged 3x with nearest-neighbour sampling (no interpolation) to meet the 640x360 minimum; no other change. Bundled as a representative in-game view under decision D-024, credited to the author, and removed on request."
+
+[[screenshot]]
+file = "02.jpg"
+source_url = "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjglix5XOF6OPbT9akrOBNrR4IQUuDV-HR5FbIU4NqK8mNfYXXfsY821vY7emXipmJ1qfWbkM_8690u3ZodrF2tKo4w4WwF1kqoIibLOlXmr81VCQQR9n2Tkbfal1BD7VcBTReiAqMv885P/s1600/rev02.png"
+source_page = "http://valkiriforce.blogspot.com/2011/12/reverie-new-32-level-megawad-for-doom.html"
+credit = "Michael Jan Krizik"
+original_size = "320x200"
+retrieved = "2026-12-12"
+permission = "In-game screenshot posted by the author on the Reverie release note (see source_page), as rev02.png. No separate image licence text was found on that page. Enlarged 3x with nearest-neighbour sampling (no interpolation) to meet the 640x360 minimum; no other change. Bundled as a representative in-game view under decision D-024, credited to the author, and removed on request."
+
+[[screenshot]]
+file = "03.jpg"
+source_url = "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgN8BdTSwAkjfenHfE0liRBxk9FplzatLrE41AViBW4PeLsOwRrBpLU6pRxgQO90RAq_ZfoaKuAOMvtnoM-HmTdZKmdzKeE1oxSWsTXwSFCzeXZXEBKwTtPwavC_gCDhnP5dfUgqFdAlHQn/s1600/rev04.png"
+source_page = "http://valkiriforce.blogspot.com/2011/12/reverie-new-32-level-megawad-for-doom.html"
+credit = "Michael Jan Krizik"
+original_size = "320x200"
+retrieved = "2026-12-12"
+permission = "In-game screenshot posted by the author on the Reverie release note (see source_page), as rev04.png. rev03.png on the same page is the automap and was not used. No separate image licence text was found on that page. Enlarged 3x with nearest-neighbour sampling (no interpolation) to meet the 640x360 minimum; no other change. Bundled as a representative in-game view under decision D-024, credited to the author, and removed on request."

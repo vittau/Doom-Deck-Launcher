@@ -11,6 +11,13 @@ description = "A 32-map DOOM II campaign built as an extreme challenge. It start
 permission = "Hell Revealed is freeware and not public domain. It may be distributed freely, only in its entirety. Do not modify the WAD or any part of hr.zip. DDL downloads the unmodified archive and keeps HR.TXT."
 tags = ["megawad", "classics", "challenging"]
 
+[[screenshots]]
+asset = "hell-revealed/01.jpg"
+credit = "Yonatan Donner and Haggay Niv"
+[[screenshots]]
+asset = "hell-revealed/02.jpg"
+credit = "Yonatan Donner and Haggay Niv"
+
 [base_game]
 game = "doom2"
 variants = []

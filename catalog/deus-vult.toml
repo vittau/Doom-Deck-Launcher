@@ -11,6 +11,16 @@ description = "One enormous DOOM II level, also split into four smaller maps, th
 permission = "Authors may not use the maps as a base for modification or reuse without the author's permission. Redistribution is permitted provided DV.txt travels with the file, unmodified and intact. DDL downloads the unmodified archive and keeps the bundled credits file. The included demo recordings are not loaded."
 tags = ["episode", "cacowards", "classics", "challenging"]
 
+[[screenshots]]
+asset = "deus-vult/01.jpg"
+credit = "Huy Pham"
+[[screenshots]]
+asset = "deus-vult/02.jpg"
+credit = "Huy Pham"
+[[screenshots]]
+asset = "deus-vult/03.jpg"
+credit = "Huy Pham"
+
 [base_game]
 game = "doom2"
 variants = []

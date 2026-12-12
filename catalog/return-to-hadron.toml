@@ -13,6 +13,13 @@ description = "Nine Doom maps at a flooded research facility in the mountains, a
 permission = "Authors may use the contents as a base for modification or reuse. Redistribution is permitted provided Hadronf.txt travels with the file, unmodified and intact. The author states permission was obtained for included resources. DDL downloads the unmodified archive and keeps the bundled text file."
 tags = ["cacowards", "episode", "classics"]
 
+
+# Bundled screenshot (spec 023, D-024): the image lives under
+# crates/ddl/ui/assets/screenshots/return-to-hadron/ with provenance in SOURCES.toml.
+[[screenshots]]
+asset = "return-to-hadron/01.jpg"
+credit = "Matt \"cannonball\" Powell"
+
 [base_game]
 game = "doom"
 variants = []

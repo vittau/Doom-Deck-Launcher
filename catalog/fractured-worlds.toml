@@ -13,6 +13,13 @@ description = "Nine blue and cyan DOOM II maps that move from tech gardens and d
 permission = "The release is licensed CC BY-NC 4.0. Copying and redistribution are allowed with credit and a link to the licence; commercial use is not. DDL downloads the unmodified archive and keeps FW.txt and FW_Extra_Info.txt."
 tags = ["episode", "cacowards", "classics"]
 
+
+# Bundled screenshot (spec 023, D-024): the image lives under
+# crates/ddl/ui/assets/screenshots/fractured-worlds/ with provenance in SOURCES.toml.
+[[screenshots]]
+asset = "fractured-worlds/01.jpg"
+credit = "Nirvana, Scotty, Insane_Gazebo"
+
 [base_game]
 game = "doom2"
 variants = []

@@ -11,6 +11,13 @@ description = "A 32-map community follow-up to The Plutonia Experiment, from sto
 permission = "Authors may not use the contents as a base for modification or reuse. Redistribution is permitted provided PRCP.txt travels with the file, unmodified and intact. The release states that permission was obtained from the original authors of any modified or included content. DDL downloads the unmodified archive and keeps the bundled credits file and manual."
 tags = ["cacowards", "megawad", "classics", "community-projects"]
 
+
+# Bundled screenshot (spec 023, D-024): the image lives under
+# crates/ddl/ui/assets/screenshots/plutonia-revisited-community-project/ with provenance in SOURCES.toml.
+[[screenshots]]
+asset = "plutonia-revisited-community-project/01.jpg"
+credit = "Various"
+
 [base_game]
 game = "plutonia"
 variants = []

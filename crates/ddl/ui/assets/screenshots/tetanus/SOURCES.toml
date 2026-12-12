@@ -1,0 +1,33 @@
+# Bundled screenshot sources and credit (spec 121, D-024).
+# Screenshots are the mapset authors' material: each file records its source URL,
+# source page, credit, original size, retrieval date and any permission text found.
+# A screenshot is removed on the author's request (D-024). Never edit the images
+# by hand; regenerate them from the recorded source at card size (scripts/lean-image.sh).
+schema_version = 1
+
+[[screenshot]]
+file = "01.jpg"
+source_url = "https://res.cloudinary.com/dewzjk72j/image/authenticated/s--jDTAVa5D--/c_lfill,w_2560/f_auto:image,q_auto/v1/remote-media/Add-on_Tetanus_IMG1.png"
+source_page = "https://slayersclub.bethesda.net/en-AU/news/new-add-on-tetanus"
+credit = "Squonker Team"
+original_size = "960x540"
+retrieved = "2026-12-12"
+permission = "In-game screenshot (Add-on_Tetanus_IMG1) on the Bethesda Slayers Club page of 18 July 2024 that announces Tetanus as an official add-on and interviews its authors, the Squonker Team. No image licence text was found on that page. Bundled as a representative in-game view under decision D-024, credited to the authors, and removed on request."
+
+[[screenshot]]
+file = "02.jpg"
+source_url = "https://res.cloudinary.com/dewzjk72j/image/authenticated/s--F9mHFKvc--/c_lfill,w_2560/f_auto:image,q_auto/v1/remote-media/Add-on_Tetanus_IMG4.png"
+source_page = "https://slayersclub.bethesda.net/en-AU/news/new-add-on-tetanus"
+credit = "Squonker Team"
+original_size = "960x540"
+retrieved = "2026-12-12"
+permission = "In-game screenshot (Add-on_Tetanus_IMG4) on the Bethesda Slayers Club page of 18 July 2024 that announces Tetanus as an official add-on and interviews its authors, the Squonker Team. No image licence text was found on that page. Bundled as a representative in-game view under decision D-024, credited to the authors, and removed on request."
+
+[[screenshot]]
+file = "03.jpg"
+source_url = "https://res.cloudinary.com/dewzjk72j/image/authenticated/s--5_UwjFqG--/c_lfill,w_2560/f_auto:image,q_auto/v1/remote-media/Add-on_Tetanus_IMG13.png"
+source_page = "https://slayersclub.bethesda.net/en-AU/news/new-add-on-tetanus"
+credit = "Squonker Team"
+original_size = "960x540"
+retrieved = "2026-12-12"
+permission = "In-game screenshot (Add-on_Tetanus_IMG13) on the Bethesda Slayers Club page of 18 July 2024 that announces Tetanus as an official add-on and interviews its authors, the Squonker Team. No image licence text was found on that page. Bundled as a representative in-game view under decision D-024, credited to the authors, and removed on request."

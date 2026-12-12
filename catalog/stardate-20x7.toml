@@ -11,6 +11,13 @@ description = "Hard DOOM II maps in a mostly purple world of villages, space bas
 permission = "Creative Commons Attribution-NonCommercial-NoDerivatives 4.0. Copying and redistribution are allowed with credit and a link to the licence; commercial use and modified redistribution are not. DDL downloads the unmodified archive and keeps the bundled credits file."
 tags = ["cacowards", "classics", "challenging"]
 
+
+# Bundled screenshot (spec 023, D-024): the image lives under
+# crates/ddl/ui/assets/screenshots/stardate-20x7/ with provenance in SOURCES.toml.
+[[screenshots]]
+asset = "stardate-20x7/01.jpg"
+credit = "Ribbiks"
+
 [base_game]
 game = "doom2"
 variants = []
