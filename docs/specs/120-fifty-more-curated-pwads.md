@@ -67,7 +67,7 @@ at once). Paths are relative to `https://www.gamers.org/pub/idgames/`.
 
 | Worker | Recipe id | Title | `/idgames` archive |
 | --- | --- | --- | --- |
-| A | `hell-revealed` | Hell Revealed | `combos/hr.zip` |
+| A | `hell-revealed` | Hell Revealed | `themes/hr/hr.zip` |
 | A | `requiem` | Requiem | `levels/doom2/megawads/requiem.zip` |
 | A | `icarus-alien-vanguard` | Icarus: Alien Vanguard | `themes/TeamTNT/icarus/icarus.zip` |
 | A | `kama-sutra` | Kama Sutra | `levels/doom2/megawads/ksutra.zip` |
