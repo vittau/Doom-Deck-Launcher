@@ -11,6 +11,18 @@ description = "Five dark, very red DOOM II maps that sit between quiet unease an
 permission = "Creative Commons Attribution 4.0 International. Copying, redistribution and adaptation are permitted, including commercially, with credit. DDL downloads the unmodified archive and keeps the bundled credits file."
 tags = ["episode", "cacowards", "challenging"]
 
+[[screenshots]]
+asset = "formless-mother/01.jpg"
+credit = "Treehouseminis"
+
+[[screenshots]]
+asset = "formless-mother/02.jpg"
+credit = "Treehouseminis"
+
+[[screenshots]]
+asset = "formless-mother/03.jpg"
+credit = "Treehouseminis"
+
 [base_game]
 game = "doom2"
 variants = []

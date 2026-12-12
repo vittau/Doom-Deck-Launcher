@@ -1,0 +1,31 @@
+# Bundled screenshot sources and credit (spec 121, D-024).
+# Screenshots are the mapset authors' material: each file records its source URL,
+# source page, credit, original size, retrieval date and any permission text found.
+schema_version = 1
+
+[[screenshot]]
+file = "01.jpg"
+source_url = "https://i.servimg.com/u/f18/19/90/88/63/zdoom_45.png"
+source_page = "https://doomfrance.forumactif.com/t3313p775-screenshots-postez-les-screens-de-vos-projets-topic-ii#143000"
+credit = "William Huber (WH-Wilou84)"
+original_size = "640x480"
+retrieved = "2026-12-12"
+permission = "In-game view of MAP15 Feinte, posted by its author William Huber (WH-Wilou84) on 1 July 2019 on the French Doom Community forum (the project home named in 180mpv.txt) in the thread \"Postez les screens de vos projets\", captioned as his fourth map for 180mpv. No separate image licence text was found on the post. Bundled under decision D-024, credited to the map author who posted it, and removed on request."
+
+[[screenshot]]
+file = "02.jpg"
+source_url = "https://i.servimg.com/u/f18/19/90/88/63/zdoom_47.png"
+source_page = "https://doomfrance.forumactif.com/t3313p775-screenshots-postez-les-screens-de-vos-projets-topic-ii#143102"
+credit = "William Huber (WH-Wilou84)"
+original_size = "640x480"
+retrieved = "2026-12-12"
+permission = "In-game view of MAP02 Yttrium, posted by its author William Huber (WH-Wilou84) on 20 July 2019 on the same forum thread, captioned \"Yttrium, toujours pour 180mpv\". No separate image licence text was found on the post. Bundled under decision D-024, credited to the map author who posted it, and removed on request."
+
+[[screenshot]]
+file = "03.jpg"
+source_url = "https://i.servimg.com/u/f18/19/90/88/63/zdoom_50.png"
+source_page = "https://doomfrance.forumactif.com/t3313p775-screenshots-postez-les-screens-de-vos-projets-topic-ii#143345"
+credit = "William Huber (WH-Wilou84)"
+original_size = "640x480"
+retrieved = "2026-12-12"
+permission = "In-game view of MAP25 Geôle Nécrosée, posted by its author William Huber (WH-Wilou84) on 14 September 2019 on the same forum thread, captioned as a map for 180 Minutes Pour Vivre. No separate image licence text was found on the post. Bundled under decision D-024, credited to the map author who posted it, and removed on request."
