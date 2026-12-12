@@ -11,6 +11,13 @@ description = "Thirty-two short maps, each kept inside a 1024 by 1024 play area 
 permission = "Authors may not use the contents as a base for modification or reuse. Redistribution is permitted provided 1024.txt travels with the file, unmodified and intact. The release states that permission was obtained from the original authors of any modified or included content. DDL downloads the unmodified archive and keeps the bundled credits file."
 tags = ["cacowards", "megawad", "classics", "community-projects", "gimmick"]
 
+
+# Bundled screenshot (spec 023, D-024): the image lives under
+# crates/ddl/ui/assets/screenshots/congestion-1024/ with provenance in SOURCES.toml.
+[[screenshots]]
+asset = "congestion-1024/01.jpg"
+credit = "Various"
+
 [base_game]
 game = "doom2"
 variants = []
