@@ -1,0 +1,15 @@
+# Bundled screenshot sources and credit (spec 023, D-024).
+# Screenshots are the mapset authors' material: each file records its source URL,
+# source page, credit, original size, retrieval date and any permission text found.
+# A screenshot is removed on the author's request (D-024). Never edit the images
+# by hand; regenerate them from the recorded source at card size (scripts/lean-image.sh).
+schema_version = 1
+
+[[screenshot]]
+file = "01.jpg"
+source_url = "https://kineticbeverage.neocities.org/pics/1x1_img.png"
+source_page = "https://kineticbeverage.neocities.org/wads"
+credit = "KineticBeverage"
+original_size = "1920x1080"
+retrieved = "2026-12-12"
+permission = "In-game screenshot of MAP20 published on KineticBeverage's own page. KineticBeverage is credited in the mapset as Kinetic. The page states no separate image licence. The mapset text is \"Creative Commons Attribution-NonCommercial 4.0 International. Copying and redistribution are allowed in any medium, with appropriate credit, a link to the license, and an indication if changes were made. Commercial use is not allowed.\" Bundled as a representative in-game view under decision D-024, credited to KineticBeverage, and removed on the author's request."
