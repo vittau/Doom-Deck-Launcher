@@ -11,6 +11,10 @@ description = "Sixteen DOOM II maps in a purple, vaporwave Neon City, from a res
 permission = "Creative Commons Attribution-NonCommercial 4.0 International. Copying and redistribution are permitted with credit, including commercially only if the use stays non-commercial. DDL downloads the unmodified archive and keeps the bundled credits file."
 tags = ["cacowards", "community-projects"]
 
+[[screenshots]]
+asset = "neon-overdrive/01.jpg"
+credit = "LVENdead"
+
 [base_game]
 game = "doom2"
 variants = []
