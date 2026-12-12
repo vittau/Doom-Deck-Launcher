@@ -577,23 +577,15 @@ fn firefly_suggests_pistol_starts() {
     }
 }
 
-/// Piña Colada is the only assigned set with a downloaded in-game screenshot.
+/// None of these recipes bundle a screenshot. Piña Colada's IGDB images were
+/// removed because no IGDB page showing them could be confirmed.
 #[test]
-fn only_pina_colada_bundles_screenshots() {
+fn assigned_recipes_bundle_no_screenshots() {
     let catalog = Catalog::embedded();
-    let pina = recipe(&catalog, "pina-colada");
-    assert_eq!(pina.screenshots.len(), 2);
-    assert_eq!(pina.screenshots[0].asset, "pina-colada/01.jpg");
-    assert_eq!(pina.screenshots[1].asset, "pina-colada/02.jpg");
-    assert!(
-        pina.screenshots
-            .iter()
-            .all(|shot| shot.credit == "Piña Colada team")
-    );
-    for id in ASSIGNED.iter().filter(|id| **id != "pina-colada") {
+    for id in ASSIGNED {
         assert!(
             recipe(&catalog, id).screenshots.is_empty(),
-            "{id} has no obtainable screenshot"
+            "{id} has no confirmed screenshot page"
         );
     }
 }

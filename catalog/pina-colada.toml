@@ -14,17 +14,6 @@ description = "Twenty-four short, tightly connected DOOM II maps. The early ones
 permission = "The release is licensed CC BY 4.0. Copying, redistribution and commercial use are allowed with credit and a link to the licence. DDL downloads the unmodified archive and keeps pinacola.txt."
 tags = ["cacowards", "community-projects", "gimmick"]
 
-# Bundled screenshots (spec 103, D-024): the images live under
-# crates/ddl/ui/assets/screenshots/pina-colada/ with source, credit and permission
-# text in SOURCES.toml beside them; the build embeds them for card, detail and band.
-[[screenshots]]
-asset = "pina-colada/01.jpg"
-credit = "Piña Colada team"
-
-[[screenshots]]
-asset = "pina-colada/02.jpg"
-credit = "Piña Colada team"
-
 [base_game]
 game = "doom2"
 variants = []
@@ -46,7 +35,7 @@ tester = "DDL desk research"
 date = "2026-12-12"
 engine_version = "0.30.1"
 inspected = ["docs/research/reference-120-f.md §5", "Archive, member and WAD lump inspection; authors' pinacola.txt", "DSDA demo list https://dsdarchive.com/wads/pinacola", "Author release post https://www.doomworld.com/forum/topic/140427-pina-colada-now-on-idgames/", "docs/research/dsda-engine.md complevel aliases", "docs/research/cacowards.md §2023"]
-notes = "Confirmed package and member identities from www.gamers.org, mirrors.lug.mtu.edu and ftp.fu-berlin.de, byte-identical. Twenty-four maps, MAP01–MAP24. MAP24 is named Credits in the embedded strings and still has a player start, monsters and an exit, so it is not excluded. No COMPLVL lump. Complevel boom: pinacola.txt says Boom format, may not run on ports that lack it, and was tested with DSDA-Doom; every demo on https://dsdarchive.com/wads/pinacola is marked cl9, including DSDA-Doom v0.30.0. The embedded DEHACKED header says Doom version 21 and patch format 6, with one null code pointer, but the recorded demos are cl9, so the recipe follows the author's Boom statement rather than that header. A 109-byte GAMEINFO lump is a GZDoom startup block and is inert here. A 29-byte MUSINFO lump names two tracks for MAP24; whether DSDA-Doom v0.30.1 plays it was not confirmed from source in this session. Tags: cacowards = 2023 Top Twelve page 1 winner, https://www.doomworld.com/cacowards/2023/ (role from docs/research/cacowards.md; the live page returned 403 and Wayback timed out); community-projects = the Pineapple Under the Sea team named in pinacola.txt; gimmick = the author's 1 October 2023 release post states three requirements: no more than 75 monsters per map, maps should be short, dense and interconnected, and maps should contain a death exit on Ultra-Violence. The live forum page returned 403; the same three lines are in the indexed post and on https://ocean-of-games.com/game/269685/pina-colada. pinacola.txt also mentions death exits. Not episode and not megawad: 24 maps. Not classics: first release 2023-10-01 is under five years."
+notes = "Confirmed package and member identities from www.gamers.org, mirrors.lug.mtu.edu and ftp.fu-berlin.de, byte-identical. Twenty-four maps, MAP01–MAP24. MAP24 is named Credits in the embedded strings and still has a player start, monsters and an exit, so it is not excluded. No COMPLVL lump. Complevel boom: pinacola.txt says Boom format, may not run on ports that lack it, and was tested with DSDA-Doom; every demo on https://dsdarchive.com/wads/pinacola is marked cl9, including DSDA-Doom v0.30.0. The embedded DEHACKED header says Doom version 21 and patch format 6, with one null code pointer, but the recorded demos are cl9, so the recipe follows the author's Boom statement rather than that header. A 109-byte GAMEINFO lump is a GZDoom startup block and is inert here. A 29-byte MUSINFO lump names two tracks for MAP24; whether DSDA-Doom v0.30.1 plays it was not confirmed from source in this session. Tags: cacowards = 2023 Top Twelve page 1 winner, https://www.doomworld.com/cacowards/2023/ (role from docs/research/cacowards.md; the live page returned 403 and Wayback timed out); community-projects = the Pineapple Under the Sea team named in pinacola.txt; gimmick = the author's 1 October 2023 release post states three requirements: no more than 75 monsters per map, maps should be short, dense and interconnected, and maps should contain a death exit on Ultra-Violence. The live forum page returned 403; the three requirements are from the indexed text of that post. pinacola.txt also mentions death exits. No screenshot is bundled: www.igdb.com returned HTTP 403, and no search snippet named the image ids scot5a and scot5b on an IGDB game page. Not episode and not megawad: 24 maps. Not classics: first release 2023-10-01 is under five years."
 limitations = ["Needs Deck Validation: Doom II IWAD selection, complevel, embedded DEHACKED application, load order, gameplay, audio and map selection.", "The DEHACKED header says Doom version 21. Demos and the author's text say Boom. Confirm the pink torches and the null code pointer behave at complevel 9.", "GAMEINFO is a GZDoom startup block and does not apply. MUSINFO on the credits map was not confirmed against DSDA-Doom v0.30.1 source.", "The 75-monster cap is the author's design rule. Thing counts in this inspection were not filtered by skill flags, so they are not a check of that cap.", "The live Doomworld thread returned 403. The gimmick quote is from the indexed 1 October 2023 post."]
 
 [[packages]]

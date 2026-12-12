@@ -24,7 +24,7 @@ All three copies of each package were byte-identical (size and SHA-256). Other a
 
 DSDA demo pages were saved under `.scratch/120-f/web/` on 2026-12-12. Counts below are from those saved pages, not from a later live reload. Cacoward roles are from `docs/research/cacowards.md`. The live `https://www.doomworld.com/cacowards/<year>/` pages returned HTTP 403 in this session, and Wayback fetches timed out, so the canonical URL is cited from that inventory.
 
-Screenshot hunt, same session: `www.doomworld.com`, the idgames API, `doomwiki.org`, `moddb.com` and `static.doomworld.com` returned HTTP 403, including a previously used Doomworld static URL. `web.archive.org` page and CDX fetches timed out. `bloodstain.ic.cz` returned 404. None of the seven zips contain an image. Only Piña Colada had a reachable in-game image, via IGDB URLs linked from `https://ocean-of-games.com/game/269685/pina-colada`. The other six recipes omit `[[screenshots]]` and the UI falls back to painted art (D-024).
+Screenshot hunt: `www.doomworld.com`, the idgames API, `doomwiki.org`, `moddb.com` and `static.doomworld.com` returned HTTP 403, including a previously used Doomworld static URL. `web.archive.org` page and CDX fetches timed out. `bloodstain.ic.cz` returned 404. None of the seven zips contain an image. Two Piña Colada image files exist on `images.igdb.com` (`scot5a`, `scot5b`). On 2026-12-12 a review rejected citing a download aggregator as their page. `https://www.igdb.com/games/pina-colada` returned HTTP 403 (Cloudflare), and searches did not return a snippet that names `scot5a` or `scot5b` on an IGDB game page. The images were removed. Every recipe omits `[[screenshots]]` and the UI falls back to painted art (D-024).
 
 ## Quick reference
 
@@ -115,7 +115,7 @@ Map markers: MAP01–MAP07, MAP16, MAP31, MAP32. The author counts nine maps and
 
 ## 5. Piña Colada
 
-**Confirmed.** Authors in `pinacola.txt`: myolden, Weird Sandwich, Death Bear, Shawny, ViolentBeetle, Peccatum Mihzamiz, LordEntr0py, Steve88, Muumi, BluePineapple72, Danlex. The text says 10/01/2023. The author's Doomworld thread "Piña Colada - Now on idgames!" is dated 1 October 2023 (`https://www.doomworld.com/forum/topic/140427-pina-colada-now-on-idgames/`), so the date is US month/day. DoomWiki records a first version on 2 October 2023 and the idgames upload on 5 November 2023. `original_release` is 2023-10-01. The live thread returned HTTP 403; the date and the design quote below are from the indexed post, repeated on the Ocean of Games page.
+**Confirmed.** Authors in `pinacola.txt`: myolden, Weird Sandwich, Death Bear, Shawny, ViolentBeetle, Peccatum Mihzamiz, LordEntr0py, Steve88, Muumi, BluePineapple72, Danlex. The text says 10/01/2023. The author's Doomworld thread "Piña Colada - Now on idgames!" is dated 1 October 2023 (`https://www.doomworld.com/forum/topic/140427-pina-colada-now-on-idgames/`), so the date is US month/day. DoomWiki records a first version on 2 October 2023 and the idgames upload on 5 November 2023. `original_release` is 2023-10-01. The live thread returned HTTP 403; the date and the design quote below are from the indexed text of that post.
 
 | Member | Bytes | SHA-256 | Loaded |
 | --- | --- | --- | --- |
@@ -130,14 +130,7 @@ Map markers: MAP01–MAP24. Embedded strings name MAP24 "Credits". It has a play
 
 **Tags.** Cacowards: 2023 Top Twelve page 1 winner (`https://www.doomworld.com/cacowards/2023/`). Community projects: the Pineapple Under the Sea team. Gimmick: the 1 October 2023 post states three requirements — no more than 75 monsters per map; maps should be short, dense and interconnected; maps should contain a death exit on Ultra-Violence. `pinacola.txt` also mentions death exits. Thing counts in this inspection were not filtered by skill, so they are not a check of the 75 cap. Not episode, not megawad (24 maps), not classics.
 
-**Screenshots.** Two in-game views, resized with `scripts/lean-image.sh` to 1280×720 JPEG (112,784 and 114,868 bytes, both under 192 KiB):
-
-| File | Source URL | Page | Credit |
-| --- | --- | --- | --- |
-| `01.jpg` | `https://images.igdb.com/igdb/image/upload/t_1080p/scot5b.png` | `https://ocean-of-games.com/game/269685/pina-colada` | Piña Colada team |
-| `02.jpg` | `https://images.igdb.com/igdb/image/upload/t_1080p/scot5a.png` | same page | Piña Colada team |
-
-Originals were 1920×1080. The pink torches in `01.jpg` match the Danlex credit in `pinacola.txt`. No separate image licence was found. Provenance is in `crates/ddl/ui/assets/screenshots/pina-colada/SOURCES.toml`.
+**Screenshots.** None. The image bytes `scot5a` and `scot5b` are on `images.igdb.com`, but the IGDB game page could not be confirmed (HTTP 403, and no search snippet names those ids on an IGDB page). The card uses the painted fallback.
 
 ## 6. Firefly
 
