@@ -386,3 +386,13 @@ in `v0.0.24-official`.
 | OE1 | Discover's strip reads Cacowards, Official Expansions, Megawads…; Cacowards is still selected on entry; the strip scrolls to Gimmick and Favorites with L2/R2 and nothing overlaps | Gaming | ⏳ |
 | OE2 | Official Expansions lists No Rest for the Living, Tech Gone Bad, Phobos Mission Control, SIGIL, SIGIL II and Legacy of Rust, in that order; SIGIL II's card shows its Official Expansions chip whole | Gaming | ⏳ |
 | OE3 | Legacy of Rust: import your own id1.wad (it warns about an unknown hash), then it launches on DOOM II at DSDA-Doom's menu and MAP01 plays | Gaming | ⏳ |
+
+## Release 0.0.25 — Catalog covers and controller readability
+
+**Needs Deck Validation** on the signed Flatpak.
+
+| Check | Journey | Mode | Result |
+| --- | --- | --- | --- |
+| SC1 | Compare a playable mapset and one missing a base game in both layouts. Confirm the latter opens setup when installed. | Gaming | ⏳ |
+| SC2 | Open a long description from Edit with Y. Scroll with the right stick, collapse with Y and check the focus ring. | Gaming | ⏳ |
+| SC3 | After the next cover change, check for catalog updates. Check the new cover in Discover and details, then reopen offline and check it again. | Gaming | ⏳ |
