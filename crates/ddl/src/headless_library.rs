@@ -533,6 +533,10 @@ fn library_owner_scene_renders() {
         .filter(|n| n.actionable && n.kind == 1 && n.y == 354.)
         .collect();
     assert_eq!(cards.len(), 3, "three full-width columns");
+    assert!(
+        heading.y + heading.h < cards[0].y - 16.,
+        "heading clears the focus ring"
+    );
     assert_eq!(
         cards.iter().map(|n| n.x).collect::<Vec<_>>(),
         [12., 420., 828.]
@@ -2125,6 +2129,26 @@ fn progress_polish_detail_summary_and_long_table() {
         );
     }
     write_png("117-detail-long-description-default.png", &render(&window));
+    assert!(ui.get_detail_scroll_hint() && ui.get_description_hint());
+    r.focus = 6;
+    r.sync(&ui);
+    r.action(&ui, crate::input::Action::Y);
+    assert!(ui.get_description_expanded());
+    assert_eq!(ui.get_scroll_offset(), 0.);
+    assert_eq!(ui.get_focused(), 1);
+    let expanded = ui
+        .get_nodes()
+        .iter()
+        .find(|n| n.label.starts_with("A long description"))
+        .unwrap();
+    assert!(expanded.h >= ui.get_description_height() && expanded.h > 68.);
+    assert!(ui.get_nodes().iter().find(|n| n.id == 6).unwrap().y > expanded.y + expanded.h);
+    write_png("123-expanded.png", &render(&window));
+    ui.invoke_scroll(0., 10000.);
+    r.action(&ui, crate::input::Action::Y);
+    assert!(!ui.get_description_expanded());
+    assert_eq!(ui.get_scroll_offset(), 0.);
+    assert_eq!(r.focus, 1);
     assert_progress_focus_skipped(&mut r, &ui);
     r.focus = 1;
     r.sync(&ui);

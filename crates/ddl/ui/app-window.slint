@@ -154,7 +154,7 @@ component Node inherits Rectangle {
             multiline: false; display: false; strong: false; ink: Tokens.muted;
         }
     }
-    if item.kind == 1: Frame { x: -8px; y: -8px; width: parent.width + 16px; height: parent.height + 16px; }
+    if item.kind == 1: Frame { opacity: root.item.actionable && !root.focused ? 0.55 : 1; x: -8px; y: -8px; width: parent.width + 16px; height: parent.height + 16px; }
     if item.kind == 2 || item.kind == 3 || item.kind == 8 || item.kind == 16: Rectangle {
         x: 1px; y: 1px; width: parent.width - 2px; height: parent.height - 2px;
         background: transparent; border-width: root.chip && root.item.primary && !root.disabled-control ? 2px : 1px; border-color: root.chip && root.item.primary && !root.disabled-control ? Tokens.success : root.primary-fill ? Tokens.text : Tokens.line; border-radius: Tokens.row-radius;
@@ -262,7 +262,7 @@ component Node inherits Rectangle {
         multiline: root.item.kind != 21 && root.item.h >= 60;
         full: root.item.kind == 22;
         title-slot: root.item.kind != 23;
-        ink: root.item.kind == 21 ? Tokens.muted : Tokens.text;
+        ink: root.item.tone == 2 ? Tokens.success : root.item.tone == 4 ? Tokens.danger : root.item.kind == 21 ? Tokens.muted : Tokens.text;
     }
     if item.detail != "" && item.kind != 24: Text {
         x: item.kind == 16 ? 56px : 16px; y: 38px; width: parent.width - (item.kind == 16 ? 72px : 32px); height: parent.height - 42px;
@@ -348,6 +348,16 @@ export component AppWindow inherits Window {
     in property <bool> local-remove-hint: false;
     in property <bool> local-confirm-hint: false;
     in property <bool> detail-hint: false;
+    in property <bool> detail-scroll-hint: false;
+    in property <bool> description-hint: false;
+    in property <bool> description-expanded: false;
+    in property <string> description-text;
+    // Match the detail FittedText slot, including its 4 px horizontal insets.
+    description-measure := Text {
+        visible: false; width: 752px; text: root.description-text;
+        font-family: "Barlow"; font-size: Tokens.body; wrap: word-wrap;
+    }
+    out property <float> description-height: description-measure.preferred-height / 1px;
     in property <bool> quit-hint: false;
     // Spec 059: the import offer postpones on B instead of going back.
     in property <bool> sheet-back-later: false;
@@ -592,6 +602,8 @@ export component AppWindow inherits Window {
             Hint { badge: @tr("B"); label: root.local-cancel ? LocalStrings.cancel : root.sheet-back-later ? @tr("Later") : root.quit-hint ? @tr("Quit") : @tr("Back"); }
             if root.favorite-hint && !root.sheet-open: Hint { badge: @tr("X"); label: root.favorite-label; }
             if root.detail-hint && !root.sheet-open: Hint { badge: @tr("X"); label: @tr("Details"); }
+            if root.description-hint && !root.sheet-open: Hint { badge: @tr("Y"); label: root.description-expanded ? @tr("Show less") : @tr("Read more"); }
+            if root.detail-scroll-hint && root.content-height * 1px > root.height - 278px && !root.sheet-open: Hint { badge: @tr("RS"); label: @tr("Scroll"); pill: true; }
             if root.local-add-hint && !root.sheet-open: Hint { badge: @tr("Y"); label: root.local-add-label; }
             if root.local-remove-hint && !root.sheet-open: Hint { badge: @tr("X"); label: LocalStrings.remove; }
             if root.import-hint && !root.sheet-open: Hint { badge: @tr("Y"); label: @tr("Import"); }
@@ -599,7 +611,7 @@ export component AppWindow inherits Window {
             if root.root-screen && !root.sheet-open: Hint { badge: @tr("L1/R1"); label: @tr("Tabs"); pill: true; }
             if root.view-hint: Hint { badge: @tr("Select"); label: root.list-view ? @tr("Card view") : @tr("List view"); pill: true; }
             if root.category-hint && !root.sheet-open: Hint { badge: @tr("L2/R2"); label: @tr("Category"); pill: true; }
-            if (!root.sheet-open && !root.local-single-picker) || root.local-confirm-hint: Hint { badge: @tr("Start"); label: root.local-confirm-hint ? LocalStrings.confirm : LocalStrings.quit; pill: true; }
+            if (!root.sheet-open && !root.local-single-picker && !root.quit-hint) || root.local-confirm-hint: Hint { badge: @tr("Start"); label: root.local-confirm-hint ? LocalStrings.confirm : LocalStrings.quit; pill: true; }
         }
     }
     if root.input-locked: Text {x:40px;y:parent.height - 64px;height:64px;text:@tr("Game running — return here when you exit");color:Tokens.muted;vertical-alignment:center;}
