@@ -228,21 +228,6 @@ fn capture(window: &MinimalSoftwareWindow, name: &str) {
         }
         assert!(opaque > 300, "the crest must contain visible carved detail");
     }
-    if name == "010-discover.png" {
-        // Spec 061 aligns the first card's whole frame at the viewport's
-        // 8 px inset; spec 111 moves that viewport below the pinned strip
-        // (230 + 80 + 12 + 8). Compare the 24 px rail before either card's
-        // screenshot starts.
-        for y in 330..354 {
-            for x in 32..432 {
-                assert_eq!(
-                    buffer.as_slice()[y * WIDTH as usize + x],
-                    buffer.as_slice()[y * WIDTH as usize + x + 408],
-                    "focused card retains the same carved top rail"
-                );
-            }
-        }
-    }
     assert!(
         !window.draw_if_needed(|_| panic!("idle UI unexpectedly repainted")),
         "no continuous animation at idle"
@@ -362,6 +347,37 @@ impl Scene {
     /// The real capture: render, assert the idle frame, write the PNG and the
     /// reference comparison.
     pub(super) fn capture(&self, name: &str) {
+        if name == "010-discover.png" {
+            // Inactive frames are dimmed. Compare the same rail with each
+            // card focused in turn, then restore the actual journey focus.
+            let saved = self.ui.get_focused();
+            let ids: Vec<_> = self
+                .ui
+                .get_nodes()
+                .iter()
+                .filter(|n| n.kind == 1 && n.actionable)
+                .take(2)
+                .map(|n| n.id)
+                .collect();
+            self.ui.set_focused(ids[0]);
+            let first = render(&self.window);
+            self.ui.set_focused(ids[1]);
+            let second = render(&self.window);
+            self.ui.set_focused(saved);
+            let mut changed = 0;
+            for y in 330..354 {
+                for x in 32..432 {
+                    let pos = y * WIDTH as usize + x;
+                    assert_eq!(
+                        first.as_slice()[pos],
+                        second.as_slice()[pos + 408],
+                        "each focused card keeps the same carved top rail"
+                    );
+                    changed += usize::from(first.as_slice()[pos] != second.as_slice()[pos]);
+                }
+            }
+            assert!(changed > 400, "the inactive rail must be visibly distinct");
+        }
         capture(&self.window, name);
     }
 }
@@ -2331,7 +2347,11 @@ pub(super) fn profiles(scene: &Scene, capture: Captures) {
         r.focus = 10;
         r.sync(ui);
     }
-    assert!(ui.get_nodes().iter().any(|n| n.label == "2 profiles"));
+    assert!(
+        ui.get_nodes()
+            .iter()
+            .any(|n| n.label == "DOOM II · 2 profiles")
+    );
     capture("018-library-profiles.png");
     // Delete explicitly, and ensure the other profile's dirs survive.
     {
