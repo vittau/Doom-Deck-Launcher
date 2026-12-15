@@ -108,6 +108,16 @@ fn write_screenshot_index() -> PathBuf {
     }
     code.push_str("];\n");
 
+    // Compare content, not just filenames: replacing 01.jpg must reach old builds.
+    use sha2::{Digest, Sha256};
+    code.push_str("pub static SCREENSHOT_HASHES: &[(&str, [u8; 32])] = &[\n");
+    for asset in entries.iter().flat_map(|(_, assets)| assets) {
+        let bytes = fs::read(manifest.join("ui").join(asset)).expect("read bundled screenshot");
+        let hash: [u8; 32] = Sha256::digest(bytes).into();
+        let name = asset.strip_prefix("assets/screenshots/").unwrap();
+        code.push_str(&format!("    ({name:?}, {hash:?}),\n"));
+    }
+    code.push_str("];\n");
     let out = PathBuf::from(env::var("OUT_DIR").expect("OUT_DIR")).join("screenshots.rs");
     write_if_changed(&out, &code);
 

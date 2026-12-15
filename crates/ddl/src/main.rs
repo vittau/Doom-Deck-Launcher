@@ -15,6 +15,7 @@ mod headless;
 mod input;
 mod logging;
 mod runtime;
+mod screenshot_updates;
 mod screenshots;
 mod services;
 #[cfg(test)]

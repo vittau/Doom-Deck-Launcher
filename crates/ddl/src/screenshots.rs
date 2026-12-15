@@ -25,8 +25,7 @@ fn bundled(recipe_id: &str, screenshot: &ddl_core::catalog::Screenshot) -> bool 
     for_recipe(recipe_id).contains(&path.as_str())
 }
 
-/// Resolve only bundled assets, preserving the recipe's order. Updated
-/// community recipes without a bundled image retain the painted fallback offline.
+/// Resolve the bundled fallback. An updated image takes priority in Slint.
 /// The image carries no caption: credits are plain text (spec 033, R4).
 pub fn presentation(recipe: &ddl_core::catalog::Recipe) -> slint::SharedString {
     recipe
