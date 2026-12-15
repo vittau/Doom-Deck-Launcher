@@ -579,6 +579,14 @@ pub(super) fn first_run(scene: &Scene, capture: Captures) {
         api.requests().is_empty(),
         "startup never checks online releases"
     );
+    let nodes = ui.get_nodes();
+    for step in ["1. Game engine", "2. Your base games"] {
+        assert!(nodes.iter().any(|n| n.label == step));
+    }
+    assert_eq!(
+        nodes.iter().find(|n| n.id == 1).unwrap().y,
+        nodes.iter().find(|n| n.id == 2).unwrap().y
+    );
     capture("010-first-run.png");
     for (screen, name) in [
         (Screen::Home, "010-home-empty.png"),
@@ -1016,6 +1024,19 @@ pub(super) fn direct_play(scene: &Scene, capture: Captures) {
         "Edit"
     );
     capture("064-detail-play.png");
+    {
+        let mut r = state.borrow_mut();
+        r.screen = Screen::Library;
+        r.sync(ui);
+        assert!(
+            ui.get_nodes()
+                .iter()
+                .any(|n| n.tone == 2 && n.label == "Ready to play")
+        );
+
+        r.screen = Screen::Detail;
+        r.sync(ui);
+    }
     state.borrow_mut().click(ui, 1);
     pump_events();
     assert!(
@@ -1041,6 +1062,11 @@ pub(super) fn direct_play(scene: &Scene, capture: Captures) {
         r.focus = 1;
         r.sync(ui);
     }
+    assert!(
+        ui.get_nodes()
+            .iter()
+            .any(|n| n.id == 1 && n.label == "Play setup" && !n.primary)
+    );
     ui.invoke_clicked(1);
     idle(&state);
     assert_eq!(state.borrow().screen, Screen::Setup);
@@ -2368,8 +2394,8 @@ fn assert_detail_actions(ui: &AppWindow) {
     );
     assert_eq!(
         actions.iter().filter(|n| n.primary).count(),
-        1,
-        "exactly one primary detail action: {labels:?}"
+        usize::from(labels[0] == "Play"),
+        "only a playable mapset has a red action: {labels:?}"
     );
     let ys: Vec<f32> = actions.iter().map(|n| n.y).collect();
     assert_eq!(
@@ -3263,8 +3289,13 @@ pub(super) fn card_padding_after(window: &MinimalSoftwareWindow, ui: &AppWindow)
     assert!(
         content
             .iter()
-            .any(|n| n.kind == 0 && n.label == "Installed"),
+            .any(|n| n.kind == 21 && n.label.ends_with(" · Installed")),
         "the installed state is shown"
+    );
+    assert!(
+        content
+            .iter()
+            .any(|n| n.tone == 4 && n.label == "Needs base game")
     );
     // Unfocused cards and the installed/uninstalled variants use the same
     // inset: no content may leave a card or reach its frame.

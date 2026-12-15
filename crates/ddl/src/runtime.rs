@@ -213,6 +213,7 @@ pub struct Runtime {
     recovery_reset: bool,
     settings_section: usize,
     advanced: bool,
+    description_expanded: bool,
     /// Spec 022 R2: the uninstall checkbox is unchecked every time the sheet opens.
     uninstall_delete_profiles: bool,
     /// Discover category, remembered for the session (spec 015, R4).
@@ -290,6 +291,7 @@ impl Runtime {
             recovery_reset: false,
             settings_section: 0,
             advanced: false,
+            description_expanded: false,
             uninstall_delete_profiles: false,
             category: Category::Favorites,
             category_chosen: false,
@@ -1150,6 +1152,16 @@ impl Runtime {
                     -1
                 });
             }
+            Action::Y if ui.get_description_hint() => {
+                self.description_expanded = !self.description_expanded;
+                // Edit moves with the text. Anchor reading to the fixed action
+                // column so expanding from Edit never hides the focus ring.
+                if self.description_expanded && self.focus == 6 {
+                    self.focus = 1;
+                }
+                // Reapply normal focus-follow even after manual scrolling.
+                self.scroll_anchor = None;
+            }
             Action::X => self.toggle_favorite(ui),
             Action::Tab(tab) => self.tab(ui, tab),
             Action::PreviousTab | Action::NextTab => {
@@ -1280,13 +1292,7 @@ impl Runtime {
                         .enumerate()
                         .filter(|(_, item)| item.last_played.is_some())
                         .max_by_key(|(_, item)| item.last_played)
-                        .map(|(index, item)| {
-                            (
-                                index,
-                                item.recipe.id.clone(),
-                                item.launch.is_ok() && s.config_usable && s.engine.is_some(),
-                            )
-                        })
+                        .map(|(index, item)| (index, item.recipe.id.clone(), can_play(s, item)))
                 });
                 if let Some((index, id, ready)) = latest {
                     self.selected = index;
@@ -1344,25 +1350,16 @@ impl Runtime {
                     (
                         item.recipe.id.clone(),
                         item.manifest.is_some(),
-                        item.launch.is_ok(),
+                        self.snapshot.as_ref().is_some_and(|s| can_play(s, item)),
                     )
                 });
                 if let Some((id, installed, launchable)) = action {
                     if !installed {
                         self.start(ui, Command::Install(id));
+                    } else if launchable {
+                        self.start(ui, Command::Play(id));
                     } else {
-                        let ready = launchable
-                            && self
-                                .snapshot
-                                .as_ref()
-                                .is_some_and(|s| s.config_usable && s.engine.is_some());
-                        if ready {
-                            // Spec 064 R1: the main action plays directly; Edit
-                            // still opens Play setup.
-                            self.start(ui, Command::Play(id));
-                        } else {
-                            self.enter(Screen::Setup, 50);
-                        }
+                        self.enter(Screen::Setup, 50);
                     }
                 }
             }
@@ -2419,6 +2416,12 @@ impl Runtime {
         }
     }
     pub fn sync(&mut self, ui: &AppWindow) {
+        let detail = self.screen == Screen::Detail && self.local.view.is_none();
+        if !detail {
+            self.description_expanded = false;
+        }
+        ui.set_description_hint(false);
+        ui.set_detail_scroll_hint(detail);
         // Spec 072 R2: a new session starts on the first requested category a
         // recipe uses; a category that vanishes after a refresh falls back the
         // same way. `categories` always ends with Favorites, so this never indexes
@@ -2589,7 +2592,7 @@ impl Runtime {
                 Screen::FirstRun => {
                     b.panel(12., 12., 584., 478.);
                     b.panel(628., 12., 584., 478.);
-                    b.label(36., 36., 536., 44., text(ui, T::Engine), 30.);
+                    b.label(36., 36., 536., 44., text(ui, T::EngineStep), 30.);
                     let ready = self.snapshot.as_ref().is_some_and(|s| s.engine.is_some());
                     b.label(
                         36.,
@@ -2600,7 +2603,7 @@ impl Runtime {
                         22.,
                     );
                     if !ready {
-                        b.button(1, 36., 220., 536., text(ui, T::InstallEngine), false);
+                        b.button(1, 36., 208., 536., text(ui, T::InstallEngine), false);
                     }
                     b.label(652., 36., 536., 44., text(ui, T::BaseGames), 30.);
                     b.label(652., 96., 536., 84., text(ui, T::ScanHelp), 22.);
@@ -2704,32 +2707,10 @@ impl Runtime {
                                 break;
                             }
                             let item = &s.items[i];
+                            let status = catalog_status(ui, s, item, discover);
                             if self.view_format == services::ViewFormat::List {
                                 let y = 12. + top + 82. * visible as f32;
-                                let status = item_availability(ui, s, item);
-                                let progress = progress_count(ui, &item.progress)
-                                    .map_or_else(String::new, |line| format!(" · {line}"));
-                                b.compact(
-                                    card_id(i),
-                                    12.,
-                                    y,
-                                    display_title(&item.recipe).into(),
-                                    format!(
-                                        "{} · {status}{progress} · {}",
-                                        game(ui, item.recipe.base_game.game),
-                                        item.recipe.authors.join(", ")
-                                    )
-                                    .into(),
-                                    text(
-                                        ui,
-                                        if item.manifest.is_some() {
-                                            T::Installed
-                                        } else {
-                                            T::NotInstalled
-                                        },
-                                    ),
-                                    item.favorite,
-                                );
+                                b.catalog_row(ui, i, y, item, status);
                                 continue;
                             }
                             let x = 12. + 408. * (visible % 3) as f32;
@@ -2770,47 +2751,23 @@ impl Runtime {
                                 item.recipe.authors.join(", ").into(),
                                 20.,
                             );
-                            let status = text(
-                                ui,
-                                match item.recipe_status {
-                                    ddl_core::library::RecipeStatus::Removed => T::RecipeRemoved,
-                                    ddl_core::library::RecipeStatus::Update(_)
-                                        if !item.update_dismissed =>
-                                    {
-                                        T::RecipeUpdate
-                                    }
-                                    _ if base_ready(s, &item.recipe) => T::BaseReady,
-                                    _ => T::BaseMissingShort,
-                                },
-                            );
-                            b.label(
+                            b.author(
                                 x + 28.,
                                 y + 258. - content_shift,
                                 328.,
                                 24.,
-                                format!("{} · {status}", game(ui, item.recipe.base_game.game))
-                                    .into(),
-                                18.,
+                                status.meta,
+                                20.,
                             );
                             b.label(
                                 x + 28.,
                                 y + 286. - content_shift,
                                 328.,
-                                24.,
-                                if discover {
-                                    text(
-                                        ui,
-                                        if item.manifest.is_some() {
-                                            T::Installed
-                                        } else {
-                                            T::NotInstalled
-                                        },
-                                    )
-                                } else {
-                                    profile_count(ui, item.profiles.len())
-                                },
-                                20.,
+                                26.,
+                                status.label,
+                                22.,
                             );
+                            b.nodes.last_mut().unwrap().tone = status.tone;
                             let lead = match &self.category {
                                 Category::Tag(id) if discover => Some(id.as_str()),
                                 _ => None,
@@ -2912,16 +2869,24 @@ impl Runtime {
                             ddl_core::library::RecipeStatus::Update(_)
                         );
                         let installed = item.manifest.is_some();
+                        let ready = self.snapshot.as_ref().is_some_and(|s| can_play(s, item));
                         let mut action_y = 298.;
                         b.button(
                             1,
                             12.,
                             action_y,
                             360.,
-                            // Spec 064 R1: installed mapsets play directly; the
-                            // Edit action opens Play setup.
-                            text(ui, if installed { T::Play } else { T::Install }),
-                            installed,
+                            text(
+                                ui,
+                                if !installed {
+                                    T::Install
+                                } else if ready {
+                                    T::Play
+                                } else {
+                                    T::Setup
+                                },
+                            ),
+                            ready,
                         );
                         action_y += 68.;
                         // The second action is only the spec 020 update; the
@@ -2972,29 +2937,29 @@ impl Runtime {
                             item.recipe.authors.join(", ").into(),
                             22.,
                         );
-                        b.label(
-                            428.,
-                            240.,
-                            760.,
-                            68.,
-                            match &item.recipe_status {
-                                ddl_core::library::RecipeStatus::Update(_) => {
-                                    value(ui, T::RecipeSummary, &item.change_summary)
-                                }
-                                ddl_core::library::RecipeStatus::Removed => {
-                                    text(ui, T::RecipeRemoved)
-                                }
-                                _ if !item.update_notice.is_empty() => {
-                                    value(ui, T::RecipeNotice, item.update_notice.join(" · "))
-                                }
-                                _ => item.recipe.description.clone().into(),
-                            },
-                            22.,
-                        );
-                        // The title's second line leaves a shorter description slot.
-                        // Elide its last complete line rather than cutting a glyph.
+                        let description: SharedString = match &item.recipe_status {
+                            ddl_core::library::RecipeStatus::Update(_) => {
+                                value(ui, T::RecipeSummary, &item.change_summary)
+                            }
+                            ddl_core::library::RecipeStatus::Removed => text(ui, T::RecipeRemoved),
+                            _ if !item.update_notice.is_empty() => {
+                                value(ui, T::RecipeNotice, item.update_notice.join(" · "))
+                            }
+                            _ => item.recipe.description.clone().into(),
+                        };
+                        ui.set_description_text(description.clone());
+                        let full_height = ui.get_description_height().ceil();
+                        let long = full_height > 68.;
+                        ui.set_description_hint(detail && long);
+                        ui.set_description_expanded(self.description_expanded && long);
+                        let height = if ui.get_description_expanded() {
+                            full_height
+                        } else {
+                            68.
+                        };
+                        b.label(428., 240., 760., height, description, 22.);
                         b.nodes.last_mut().unwrap().kind = 23;
-                        let mut y = 316.;
+                        let mut y = 240. + height + 8.;
                         if let Some(s) = &self.snapshot {
                             let labels = tag_labels(s, &item.recipe, usize::MAX, None);
                             if !labels.is_empty() {
@@ -4650,16 +4615,45 @@ fn game(ui: &AppWindow, game: ddl_core::catalog::Game) -> SharedString {
         },
     )
 }
-fn item_availability(ui: &AppWindow, snapshot: &Snapshot, item: &Item) -> SharedString {
-    text(
-        ui,
-        match item.recipe_status {
-            ddl_core::library::RecipeStatus::Removed => T::RecipeRemoved,
-            ddl_core::library::RecipeStatus::Update(_) if !item.update_dismissed => T::RecipeUpdate,
-            _ if base_ready(snapshot, &item.recipe) => T::BaseReady,
-            _ => T::BaseMissingShort,
-        },
-    )
+fn can_play(s: &Snapshot, item: &Item) -> bool {
+    item.manifest.is_some() && item.launch.is_ok() && s.config_usable && s.engine.is_some()
+}
+
+struct CatalogStatus {
+    meta: SharedString,
+    label: SharedString,
+    tone: i32,
+}
+
+fn catalog_status(ui: &AppWindow, s: &Snapshot, item: &Item, discover: bool) -> CatalogStatus {
+    let installed = item.manifest.is_some();
+    let info = match item.recipe_status {
+        ddl_core::library::RecipeStatus::Removed => text(ui, T::RecipeRemoved),
+        ddl_core::library::RecipeStatus::Update(_) if !item.update_dismissed => {
+            text(ui, T::RecipeUpdate)
+        }
+        _ if !discover => profile_count(ui, item.profiles.len()),
+        _ if installed => text(ui, T::Installed),
+        _ => text(ui, T::NotInstalled),
+    };
+    // Resolution is authoritative for installed profiles. Uninstalled recipes
+    // only have a NotInstalled blocker, so consult the registry as well.
+    let (label, tone) = if can_play(s, item) {
+        (T::ReadyToPlay, 2)
+    } else if matches!(item.launch, Err(Blocker::MissingIwad { .. }))
+        || !base_ready(s, &item.recipe)
+    {
+        (T::BaseMissingShort, 4)
+    } else if installed {
+        (T::SetupNeeded, 4)
+    } else {
+        (T::BaseReady, 0)
+    };
+    CatalogStatus {
+        meta: format!("{} · {info}", game(ui, item.recipe.base_game.game)).into(),
+        label: text(ui, label),
+        tone,
+    }
 }
 /// Spec 116, R11: `N%` for a best/total value, or the plain unknown mark.
 fn percent_text(ui: &AppWindow, percent: Option<u64>) -> SharedString {
@@ -5064,6 +5058,31 @@ impl Nodes {
         }
         start
     }
+    fn catalog_row(
+        &mut self,
+        ui: &AppWindow,
+        index: usize,
+        y: f32,
+        item: &Item,
+        status: CatalogStatus,
+    ) {
+        let progress = progress_count(ui, &item.progress)
+            .map_or_else(String::new, |line| format!(" · {line}"));
+        self.compact(
+            card_id(index),
+            12.,
+            y,
+            display_title(&item.recipe).into(),
+            format!(
+                "{}{progress} · {}",
+                status.meta,
+                item.recipe.authors.join(", ")
+            )
+            .into(),
+            (status.label, status.tone),
+            item.favorite,
+        );
+    }
     #[allow(clippy::too_many_arguments)]
     fn compact(
         &mut self,
@@ -5072,11 +5091,12 @@ impl Nodes {
         y: f32,
         title: SharedString,
         secondary: SharedString,
-        status: SharedString,
+        status: (SharedString, i32),
         favorite: bool,
     ) {
         self.push(id, x, y, 1200., 74., 24, title, secondary, true, false);
-        self.author(x + 958., y + 25., 224., 28., status, 20.);
+        self.author(x + 958., y + 25., 224., 28., status.0, 22.);
+        self.nodes.last_mut().unwrap().tone = status.1;
         if favorite {
             self.favorite(x + 908., y + 22.);
         }

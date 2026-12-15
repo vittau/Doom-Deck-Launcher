@@ -37,6 +37,14 @@ The shortcut also works while a tab, category or Library setup control has focus
 it is inactive on details, setup, dialogs, other screens and while a game runs.
 **Needs Deck Validation:** physical Select mapping, row legibility and responsiveness.
 
+**Installed** means the mapset is on disk. **Ready to play** means the selected
+profile passed the launch checks. If you see **Needs base game**, add the game
+named on the card under **Settings → IWAD folders**. For **Setup needed**, open
+the mapset and choose **Play setup** to see what needs attention.
+
+On a mapset’s details page, press **Y** when **Read more** appears to expand
+the description. Scroll with the **right stick** and press **Y** again to collapse it.
+
 ## Catalog recipe variants and compatibility
 
 On a catalog mapset's **Play setup** screen, **Show recipe variants** reveals alternatives

@@ -1446,7 +1446,7 @@ impl Runtime {
                             y,
                             item.base.title().into(),
                             detail,
-                            text(ui, T::Installed),
+                            (text(ui, T::Installed), 0),
                             false,
                         );
                         y += 82.;
@@ -1456,26 +1456,7 @@ impl Runtime {
                 y += 44.;
                 for i in self.library_items() {
                     let item = &s.items[i];
-                    b.compact(
-                        card_id(i),
-                        12.,
-                        y,
-                        display_title(&item.recipe).into(),
-                        format!(
-                            "{} · {} · {}",
-                            game(ui, item.recipe.base_game.game),
-                            item_availability(ui, s, item),
-                            item.recipe.authors.join(", ")
-                        )
-                        .into(),
-                        format!(
-                            "{} · {}",
-                            text(ui, T::Installed),
-                            profile_count(ui, item.profiles.len())
-                        )
-                        .into(),
-                        item.favorite,
-                    );
+                    b.catalog_row(ui, i, y, item, catalog_status(ui, s, item, false));
                     y += 82.;
                 }
                 for (index, setup) in s.custom.iter().enumerate() {
@@ -1492,7 +1473,7 @@ impl Runtime {
                             || c.get_badge(),
                             |line| format!("{} · {line}", c.get_badge()).into(),
                         ),
-                        Default::default(),
+                        (Default::default(), 0),
                         false,
                     );
                     y += 82.;
@@ -1580,9 +1561,9 @@ impl Runtime {
             }
             b.title(
                 12.,
-                312.,
+                304.,
                 1200.,
-                42.,
+                32.,
                 "Mapsets and custom setups".into(),
                 28.,
             );
