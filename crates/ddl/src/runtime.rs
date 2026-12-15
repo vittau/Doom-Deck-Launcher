@@ -239,6 +239,7 @@ pub struct Runtime {
     import_now: bool,
     /// Spec 075, R2: a light Pistol start write is in flight.
     pistol_in_flight: bool,
+    gallery: crate::screenshot_updates::Gallery,
     /// Spec 077, R1: the per-startup catalog check runs on its own channel so it
     /// never sets `busy`.
     catalog_rx: Option<Receiver<services::StartupCatalog>>,
@@ -306,6 +307,7 @@ impl Runtime {
             pistol_in_flight: false,
             pistol_intent: std::collections::BTreeMap::new(),
             pistol_baseline: std::collections::BTreeMap::new(),
+            gallery: Default::default(),
             catalog_rx: None,
             catalog_checked: false,
             catalog_reload_pending: false,
@@ -538,6 +540,7 @@ impl Runtime {
     }
     /// Same completion path is drained by the Slint event-loop callback and headless tests.
     pub fn drain(&mut self, ui: &AppWindow) {
+        self.gallery.drain();
         if let Some(Err(problem)) = self
             .view_writer
             .as_ref()
@@ -643,6 +646,13 @@ impl Runtime {
                     match result {
                         Ok(snapshot) => {
                             if let Some(snapshot) = snapshot {
+                                self.gallery.refresh(
+                                    ui,
+                                    &snapshot,
+                                    self.env.paths.cache.clone(),
+                                    matches!(command, Some(Command::CatalogCheck)),
+                                    self.env.is_production(),
+                                );
                                 self.replace_snapshot(*snapshot);
                                 self.unreadable.clear();
                                 self.recovery_attempts = 0;
@@ -2503,6 +2513,12 @@ impl Runtime {
             self.item()
         };
         ui.set_band_art(band_item.map_or(4, |i| art(&i.recipe.id)));
+        ui.set_band_downloaded(
+            band_item
+                .and_then(|i| self.gallery.get(&i.recipe))
+                .cloned()
+                .unwrap_or_default(),
+        );
         ui.set_band_screenshot(band_item.map_or_else(Default::default, |i| {
             crate::screenshots::presentation(&i.recipe)
         }));
@@ -2622,7 +2638,7 @@ impl Runtime {
                     b.panel(12., 12., 784., 478.);
                     b.panel(828., 12., 384., 478.);
                     if let Some(item) = latest {
-                        b.recipe_art(36., 36., 240., 300., &item.recipe);
+                        b.recipe_art(36., 36., 240., 300., &item.recipe, &self.gallery);
                         b.title(
                             308.,
                             56.,
@@ -2731,6 +2747,7 @@ impl Runtime {
                                 328.,
                                 128. - content_shift,
                                 &item.recipe,
+                                &self.gallery,
                             );
                             if item.favorite {
                                 b.favorite(x + 316., y + 36.);
@@ -2857,7 +2874,7 @@ impl Runtime {
                 }
                 Screen::Detail => {
                     if let Some(item) = self.item() {
-                        b.recipe_art(12., 12., 360., 262., &item.recipe);
+                        b.recipe_art(12., 12., 360., 262., &item.recipe, &self.gallery);
                         if item.favorite {
                             b.favorite(316., 22.);
                         }
@@ -3060,7 +3077,11 @@ impl Runtime {
                             20.,
                         );
                         let mut notes_y = page_y + 28.;
-                        let credits = crate::screenshots::recipe_credits(&item.recipe);
+                        let credits = if self.gallery.get(&item.recipe).is_some() {
+                            vec![item.recipe.screenshots[0].credit.as_str()]
+                        } else {
+                            crate::screenshots::recipe_credits(&item.recipe)
+                        };
                         if !credits.is_empty() {
                             b.label(
                                 428.,
@@ -4788,6 +4809,7 @@ impl Nodes {
             tone: 0,
             art: 0,
             screenshot: Default::default(),
+            downloaded: Default::default(),
             fitted_label: false,
             pinned: false,
         });
@@ -4825,9 +4847,19 @@ impl Nodes {
         );
         self.nodes.last_mut().unwrap().art = art;
     }
-    fn recipe_art(&mut self, x: f32, y: f32, w: f32, h: f32, recipe: &ddl_core::catalog::Recipe) {
+    fn recipe_art(
+        &mut self,
+        x: f32,
+        y: f32,
+        w: f32,
+        h: f32,
+        recipe: &ddl_core::catalog::Recipe,
+        gallery: &crate::screenshot_updates::Gallery,
+    ) {
         self.art(x, y, w, h, art(&recipe.id));
-        self.nodes.last_mut().unwrap().screenshot = crate::screenshots::presentation(recipe);
+        let node = self.nodes.last_mut().unwrap();
+        node.screenshot = crate::screenshots::presentation(recipe);
+        node.downloaded = gallery.get(recipe).cloned().unwrap_or_default();
     }
     fn label(&mut self, x: f32, y: f32, w: f32, h: f32, label: SharedString, size: f32) {
         self.push(-999, x, y, w, h, 0, label, Default::default(), false, false);

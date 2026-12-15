@@ -1930,12 +1930,12 @@ impl Services {
                 recipes.insert(id, active.recipe);
             }
         }
-        // Tags are display metadata: an install snapshot taken before a recipe
-        // was tagged still shows the catalog's current tags (launch data stays
-        // frozen in the snapshot, D-019).
+        // Tags and screenshots follow the live catalog. Launch data stays
+        // frozen in the install snapshot (D-019).
         for recipe in recipes.values_mut() {
             if let Some(current) = self.catalog.recipe(&recipe.id) {
                 recipe.tags.clone_from(&current.tags);
+                recipe.screenshots.clone_from(&current.screenshots);
             }
         }
         let held_profiles = self
@@ -3325,8 +3325,24 @@ impl Services {
         // No outer state lock: the shared publication helper takes the short
         // cross-process lock only after the network fetch, so the CLI update
         // cannot reject itself with Busy (spec 077 integration review).
-        self.catalog_check(&CancellationToken::new())
-            .map_err(|problem| CliFailure::message(problem.to_string()))
+        let cancel = CancellationToken::new();
+        let outcome = self
+            .catalog_check(&cancel)
+            .map_err(|problem| CliFailure::message(problem.to_string()))?;
+        if self.catalog_origin.updated && self.env.is_production() {
+            crate::screenshot_updates::Batch {
+                serial: self.catalog_origin.serial,
+                commit: self.catalog_origin.source_commit.clone(),
+                assets: self
+                    .catalog
+                    .recipes
+                    .iter()
+                    .filter_map(|r| crate::screenshot_updates::asset(&r.recipe).map(str::to_owned))
+                    .collect(),
+            }
+            .run(&self.env.paths.cache, true, &cancel, |_, _| {});
+        }
+        Ok(outcome)
     }
 
     /// `ddl engine status`: installed versions, the active one and its mode.
@@ -5513,6 +5529,7 @@ mod tests {
         let catalog = Catalog::embedded();
         let mut old = catalog.recipe("sigil").unwrap().clone();
         old.tags.clear();
+        old.screenshots.clear();
         fs::create_dir_all(&env.paths.config).unwrap();
         fs::write(
             env.paths.config.join("app.json"),
@@ -5530,6 +5547,10 @@ mod tests {
             .unwrap();
         assert!(!sigil.recipe.tags.is_empty());
         assert_eq!(sigil.recipe.tags, catalog.recipe("sigil").unwrap().tags);
+        assert_eq!(
+            sigil.recipe.screenshots,
+            catalog.recipe("sigil").unwrap().screenshots
+        );
         assert_eq!(snapshot.tags, catalog.tags);
     }
 

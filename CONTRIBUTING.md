@@ -185,10 +185,11 @@ and finish.
 
 ### Screenshots
 
-Every mapset card, detail page and art band shows a **bundled screenshot** of the mapset
-(D-024); the painted concept art is only the fallback for a recipe that has none. Screenshots are
-the mapset authors' material: DDL commits them, credits them and removes one on the author's
-request. Add them in the same pull request as the recipe.
+The first declared screenshot supplies the card, details and header. CI publishes its
+SHA-256 in `screenshots.json` beside the catalog. Replacing the JPEG under the same
+name also triggers publication. Keep images, credits and recipes together in the
+same pull request. DDL credits the creators and removes images on request.
+The launcher keeps bundled artwork and painted covers for offline use.
 
 1. Commit a representative **in-game** view (a recognisable map, not a title screen, logo or box
    art) under `crates/ddl/ui/assets/screenshots/<id>/`, named `01.jpg`, `02.jpg`, …. The rule

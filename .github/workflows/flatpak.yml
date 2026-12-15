@@ -51,7 +51,7 @@ jobs:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           # Spec 077 R3: the catalog serial is the content time of the newest
-          # commit touching `catalog/`, so the history must reach that commit.
+          # commit touching the catalog or screenshots, so the history must reach that commit.
           fetch-depth: 0
 
       - name: Install Flatpak tooling
@@ -198,7 +198,7 @@ jobs:
         run: |
           set -euo pipefail
           # Spec 077 R3: catalog content time, not the app commit.
-          serial="$(git log -1 --format=%ct "${GITHUB_SHA}" -- catalog/)"
+          serial="$(git log -1 --format=%ct "${GITHUB_SHA}" -- catalog/ crates/ddl/ui/assets/screenshots/)"
           test "$serial" -gt 0
           printf '%s\n' "$serial" > packaging/flatpak/catalog-serial
           echo "catalog serial: $serial"

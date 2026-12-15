@@ -46,7 +46,7 @@ jobs:
       image: registry.gitlab.steamos.cloud/steamrt/sniper/sdk@sha256:220d1dc739254155a91c010f959a4f8e7c183e69d18300d6be53a20aee12b02d
     steps:
       # Spec 077 R3: the catalog serial is the content time of the newest commit
-      # that touched `catalog/` (`git log -1 --format=%ct -- catalog/`), so the
+      # that touched the catalog or its screenshots, so the
       # checkout needs that history; a shallow clone would see only the tip and
       # report an empty serial when the release commit touched no catalog file.
       - uses: actions/checkout@v4
@@ -89,7 +89,7 @@ jobs:
           # value the bundle job publishes, so the embedded catalog's date is
           # honest and a newer bundle is never rejected because the app commit
           # is later than the catalog change.
-          serial="$(git log -1 --format=%ct -- catalog/)"
+          serial="$(git log -1 --format=%ct -- catalog/ crates/ddl/ui/assets/screenshots/)"
           test "$serial" -gt 0
           export DDL_CATALOG_SERIAL="$serial"
           echo "catalog serial: $serial"

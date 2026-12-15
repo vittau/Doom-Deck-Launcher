@@ -56,7 +56,7 @@ component ScrollPlane inherits Flickable {
 export struct ViewNode {
     id: int, x: float, y: float, w: float, h: float,
     kind: int, label: string, detail: string, tone: int, size: float, art: int,
-    primary: bool, actionable: bool, fitted-label: bool, screenshot: string, pinned: bool,
+    primary: bool, actionable: bool, fitted-label: bool, screenshot: string, downloaded: image, pinned: bool,
 }
 // Preserve the opaque centre of the former nine-slice, including on sheets.
 component Frame inherits VectorFrame { background: Tokens.surface; }
@@ -64,7 +64,8 @@ component Frame inherits VectorFrame { background: Tokens.surface; }
 component Cover inherits Image {
     in property <int> art;
     in property <string> screenshot;
-    source: screenshot != "" ? ScreenshotAssets.image(screenshot) : art == 1 ? @image-url("assets/ember/sigil-ii.jpg") : art == 2 ? @image-url("assets/ember/auger.jpg") : art == 3 ? @image-url("assets/ember/eviternity.jpg") : art == 0 ? @image-url("assets/ember/sigil.jpg") : @image-url("assets/ember/fallback.jpg");
+    in property <image> downloaded;
+    source: downloaded.width > 0 ? downloaded : screenshot != "" ? ScreenshotAssets.image(screenshot) : art == 1 ? @image-url("assets/ember/sigil-ii.jpg") : art == 2 ? @image-url("assets/ember/auger.jpg") : art == 3 ? @image-url("assets/ember/eviternity.jpg") : art == 0 ? @image-url("assets/ember/sigil.jpg") : @image-url("assets/ember/fallback.jpg");
     image-fit: cover;
     horizontal-alignment: center;
     vertical-alignment: center;
@@ -182,7 +183,7 @@ component Node inherits Rectangle {
     }
     if item.kind == 4: Rectangle {
         clip: true; border-radius: Tokens.card-radius;
-        Cover { x: 0px; y: 0px; width: parent.width; height: parent.height; art: root.item.art; screenshot: root.item.screenshot; }
+        Cover { x: 0px; y: 0px; width: parent.width; height: parent.height; art: root.item.art; screenshot: root.item.screenshot; downloaded: root.item.downloaded; }
     }
 
     if item.kind == 10 || item.kind == 11: Image {
@@ -329,6 +330,7 @@ export component AppWindow inherits Window {
     in property <bool> art-band;
     in property <int> band-art;
     in property <string> band-screenshot;
+    in property <image> band-downloaded;
     in property <string> heading;
     // A state, requirement or next step; empty for most screens, so the title stands alone.
     in property <string> status;
@@ -473,7 +475,7 @@ export component AppWindow inherits Window {
     if root.art-band: Rectangle {
         x: parent.width - 440px; y: 120px; width: 400px; height: 88px;
         clip: true;
-        Image { width: parent.width; height: parent.height; source: root.band-screenshot != "" ? ScreenshotAssets.image(root.band-screenshot) : root.band-art == 1 ? @image-url("assets/ember/sigil-ii-band.jpg") : root.band-art == 2 ? @image-url("assets/ember/auger-band.jpg") : root.band-art == 3 ? @image-url("assets/ember/eviternity-band.jpg") : root.band-art == 0 ? @image-url("assets/ember/sigil-band.jpg") : @image-url("assets/ember/fallback-band.jpg"); image-fit: cover; horizontal-alignment: center; vertical-alignment: center; }
+        Image { width: parent.width; height: parent.height; source: root.band-downloaded.width > 0 ? root.band-downloaded : root.band-screenshot != "" ? ScreenshotAssets.image(root.band-screenshot) : root.band-art == 1 ? @image-url("assets/ember/sigil-ii-band.jpg") : root.band-art == 2 ? @image-url("assets/ember/auger-band.jpg") : root.band-art == 3 ? @image-url("assets/ember/eviternity-band.jpg") : root.band-art == 0 ? @image-url("assets/ember/sigil-band.jpg") : @image-url("assets/ember/fallback-band.jpg"); image-fit: cover; horizontal-alignment: center; vertical-alignment: center; }
         Rectangle { x: 0px; y: 0px; width: 120px; height: parent.height; background: @linear-gradient(90deg, Tokens.deep 0%, Tokens.deep.with-alpha(0) 100%); }
     }
     FittedText { x: 52px; y: root.status != "" ? 124px : 144px; width: root.art-band ? 772px : parent.width - 92px; height: 48px;

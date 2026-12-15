@@ -1038,6 +1038,7 @@ impl Builder<'_> {
             size,
             art: 0,
             screenshot: Default::default(),
+            downloaded: Default::default(),
             fitted_label: false,
             pinned: false,
             primary,

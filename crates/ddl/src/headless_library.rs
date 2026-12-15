@@ -2308,3 +2308,85 @@ fn progress_polish_base_and_custom_sections() {
         }
     }
 }
+
+#[test]
+fn updated_screenshot_reaches_card_band_and_detail_offline() {
+    if isolated(
+        module_path!(),
+        "updated_screenshot_reaches_card_band_and_detail_offline",
+    ) {
+        return;
+    }
+    use ddl_core::{catalog, downloads::Sha256};
+    let (window, ui) = setup();
+    ui.show().unwrap();
+    let temp = tempfile::tempdir().unwrap();
+    let env = environment(temp.path());
+    let serial = catalog::embedded_serial() + 1;
+    let commit = "b".repeat(40);
+    let recipe =
+        include_str!("../../../catalog/sigil.toml").replace("sigil/01.jpg", "sigil/new.jpg");
+    let bundle = catalog::Bundle {
+        bundle_schema: 1,
+        catalog_serial: serial,
+        source_commit: commit.clone(),
+        min_ddl_version: "0.0.20".into(),
+        files: [
+            ("tags.toml".into(), catalog::EMBEDDED_TAGS.into()),
+            ("sigil.toml".into(), recipe),
+        ]
+        .into(),
+    };
+    catalog::store_cache(&env.paths.data, &bundle, 1).unwrap();
+    let cache = env.paths.cache.join("screenshots-v1");
+    std::fs::create_dir_all(&cache).unwrap();
+    let shot = include_bytes!("../ui/assets/screenshots/sigil/02.jpg");
+    let hash = Sha256::of(shot).to_hex();
+    std::fs::write(cache.join(&hash), shot).unwrap();
+    std::fs::write(
+        cache.join(format!("{commit}.json")),
+        serde_json::json!({
+            "schema":1,"serial":serial,"commit":commit,"images":{"sigil/new.jpg":hash}
+        })
+        .to_string(),
+    )
+    .unwrap();
+    let mut r = Runtime::new(env);
+    r.screen = Screen::Discover;
+    r.focus = 10;
+    r.start(&ui, Command::RefreshCatalog);
+    let start = std::time::Instant::now();
+    loop {
+        pump_events();
+        r.drain(&ui);
+        if ui
+            .get_nodes()
+            .iter()
+            .any(|n| n.kind == 4 && n.downloaded.size().width > 0 && n.screenshot.is_empty())
+        {
+            break;
+        }
+        assert!(
+            start.elapsed().as_secs() < 10,
+            "cached cover never appeared: {:?}",
+            r.problem
+        );
+        std::thread::sleep(std::time::Duration::from_millis(10));
+    }
+    assert!(!r.snapshot.as_ref().unwrap().catalog.auto_update);
+    r.screen = Screen::Detail;
+    r.focus = 1;
+    r.sync(&ui);
+    assert!(ui.get_band_downloaded().size().width > 0);
+    assert!(
+        ui.get_nodes()
+            .iter()
+            .any(|n| n.label.contains("Screenshots: John Romero"))
+    );
+    assert!(
+        ui.get_nodes()
+            .iter()
+            .any(|n| n.kind == 4 && n.downloaded.size().width > 0)
+    );
+    write_png("124-offline-detail.png", &render(&window));
+}

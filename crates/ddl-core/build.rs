@@ -25,9 +25,9 @@ fn main() {
     println!("cargo:rerun-if-changed={}", catalog.display());
 
     // Spec 019, R1/R3 with spec 077 R3: the embedded catalog's serial is the
-    // UTC Unix time of the newest commit that touched `catalog/` — the
+    // UTC Unix time of the newest commit that touched recipes or screenshots — the
     // catalog's content time, not the app commit — because that is what the
-    // bundle job publishes (`git log -1 --format=%ct -- catalog/`). CI sets
+    // bundle job publishes (see ci.yml). CI sets
     // `DDL_CATALOG_SERIAL` for every binary build (tarball release and Flatpak
     // alike), so the embedded date is honest and a bundle built from a newer
     // catalog is never rejected because the app commit is later;

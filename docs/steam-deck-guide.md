@@ -611,9 +611,15 @@ baseline upgrades, and keeps its config separate from a standalone DSDA installa
 change that path. `./ddl doctor` prints the exact paths. `DDL_LOG=debug ./ddl doctor`
 adds stderr detail. Review reports for personal paths before sharing them.
 
+**Why do some mapsets have a painted cover?** Some have no screenshot yet.
+New or changed covers download in the background with catalog updates. DDL
+keeps verified images for offline use. To retry a missing download, choose
+**Settings → Engine → Check for catalog updates**. This also works with
+automatic catalog updates off.
+
 **Are the screenshots actual gameplay?** They are off-screen renders of the real launcher
 UI with deterministic sample state. The images on the mapset cards are real in-game
-screenshots, credited on each card; their sources are recorded next to them in
+screenshots, credited on the details page; their sources are recorded next to them in
 `crates/ddl/ui/assets/screenshots/<mapset>/SOURCES.toml`. The frame and decoration are original
 art (see the [asset provenance](design/visual-report.md) and [Rose Compass notes](design/logo/README.md)).
 Synthetic test IWADs and installs demonstrate the UI and do not prove game compatibility.
