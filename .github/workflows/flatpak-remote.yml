@@ -85,7 +85,7 @@ jobs:
           # Tag pushes must publish the tagged commit; manual runs pass a ref.
           ref: ${{ inputs.ref || github.sha }}
           # Spec 077 R3: the catalog serial is the content time of the newest
-          # commit touching `catalog/`, so the history must reach that commit.
+          # commit touching the catalog or screenshots, so the history must reach that commit.
           fetch-depth: 0
 
       - name: Install Flatpak tooling
@@ -188,8 +188,8 @@ jobs:
             exit 1
           fi
           # Spec 077 R3: the serial is the catalog's content time (the newest
-          # commit touching catalog/), baked into the binary.
-          serial="$(git log -1 --format=%ct -- catalog/)"
+          # commit touching the catalog or screenshots), baked into the binary.
+          serial="$(git log -1 --format=%ct -- catalog/ crates/ddl/ui/assets/screenshots/)"
           test "$serial" -gt 0
           printf '%s\n' "$serial" > packaging/flatpak/catalog-serial
           echo "catalog serial: $serial"
