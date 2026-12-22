@@ -319,7 +319,9 @@ export component AppWindow inherits Window {
     title: @tr("DoomDeckLauncher");
     out property <image> app-icon: @image-url("assets/logo/icon.png");
     icon: app-icon;
-    width: 1280px; height: 800px;
+    // The design canvas below is 1280x800; the window may have any size.
+    preferred-width: 1280px; preferred-height: 800px;
+    min-width: 1280px; min-height: 800px;
     default-font-family: "Barlow"; default-font-size: Tokens.body;
     background: Tokens.canvas;
     in property <[ViewNode]> nodes;
@@ -457,174 +459,180 @@ export component AppWindow inherits Window {
     forward-focus: keys;
     // Pointer motion never changes the logical target; clicks use the same action path.
     TouchArea { x: 0px; y: 0px; width: parent.width; height: parent.height; mouse-cursor: none; }
-    Image { x: 0px; y: 104px; width: parent.width; height: parent.height - 168px; source: @image-url("assets/ember/wall.jpg"); image-fit: fill; }
-    Rectangle {
-        x: 0px; y: 0px; width: parent.width; height: 104px; background: Tokens.deep;
-        Brand { x: 40px; y: 24px; }
-        for label[index] in [@tr("Home"), @tr("Library"), @tr("Discover"), @tr("Settings")]: Rectangle {
-            x: (214 + index * 180) * 1px; y: 24px; width: 148px; height: 52px;
-            background: root.tabs-enabled && root.active-tab == index ? Tokens.raised : transparent; border-radius: 8px;
-            if root.focused == -index - 1 && root.tabs-enabled: Rectangle { x: -8px; y: -8px; width: parent.width + 16px; height: parent.height + 16px; border-width: 4px; border-color: Tokens.focus; border-radius: 16px; background: transparent; }
-            Text { text: label; color: root.tabs-enabled ? Tokens.text : Tokens.disabled; horizontal-alignment: center; vertical-alignment: center; }
-            if root.tabs-enabled && root.active-tab == index: Rectangle { y: 56px; x: 24px; width: 100px; height: 3px; background: Tokens.text; }
-            TouchArea { mouse-cursor: none; clicked => { if root.root-screen && !root.sheet-open { root.action(20 + index); } } }
-        }
-        Rectangle { x: 40px; y: 102px; width: parent.width - 80px; height: 1px; background: Tokens.steel-edge; }
-    }
-    Rectangle { x: 40px; y: 120px; width: root.art-band ? 800px : parent.width - 80px; height: 88px; background: Tokens.deep; }
-    if root.art-band: Rectangle {
-        x: parent.width - 440px; y: 120px; width: 400px; height: 88px;
-        clip: true;
-        Image { width: parent.width; height: parent.height; source: root.band-downloaded.width > 0 ? root.band-downloaded : root.band-screenshot != "" ? ScreenshotAssets.image(root.band-screenshot) : root.band-art == 1 ? @image-url("assets/ember/sigil-ii-band.jpg") : root.band-art == 2 ? @image-url("assets/ember/auger-band.jpg") : root.band-art == 3 ? @image-url("assets/ember/eviternity-band.jpg") : root.band-art == 0 ? @image-url("assets/ember/sigil-band.jpg") : @image-url("assets/ember/fallback-band.jpg"); image-fit: cover; horizontal-alignment: center; vertical-alignment: center; }
-        Rectangle { x: 0px; y: 0px; width: 120px; height: parent.height; background: @linear-gradient(90deg, Tokens.deep 0%, Tokens.deep.with-alpha(0) 100%); }
-    }
-    FittedText { x: 52px; y: root.status != "" ? 124px : 144px; width: root.art-band ? 772px : parent.width - 92px; height: 48px;
-        label: root.heading; base-size: Tokens.page; smaller-size: Tokens.section; multiline: false;
-    }
-    Text { x: 52px; y: 176px; width: root.art-band ? 772px : parent.width - 92px; height: 32px; text: root.status; color: Tokens.muted; overflow: elide; }
-    Rectangle {
-        x: 20px; y: (root.discover-screen ? 230px : 210px) + root.pinned-height * 1px; width: parent.width - 40px; height: parent.height - (root.discover-screen ? 298px : 278px) - root.pinned-height * 1px;
-        clip: true;
-        main-plane := ScrollPlane {
-        width: parent.width; height: parent.height;
-        extent-width: root.content-width; extent-height: root.content-height;
-        bounded: root.continuous-list;
-        offset <=> root.scroll-offset;
-        for item in root.nodes: Node { x: (item.x + 8) * 1px; y: (item.y + 8 - root.pinned-height) * 1px; visible: !item.pinned && (!root.setup-screen || item.x < 700); item: item; pulse: root.install-pulse && item.id == 1; focused: root.focused == item.id && !root.sheet-open; activate(id) => { root.clicked(id); } }
-    }
-    }
-    // Independent of Flickable: both painting and hit testing stop at this edge.
-    if root.pinned-height > 0: Rectangle {
-        x: 20px; y: 230px; width: parent.width - 40px; height: root.pinned-height * 1px;
-        background: Tokens.deep; clip: true;
-        for item in root.nodes: Node {
-            x: (item.x + 8) * 1px; y: (item.y + 8) * 1px;
-            visible: item.pinned; item: item;
-            focused: root.focused == item.id && !root.sheet-open;
-            activate(id) => { root.clicked(id); }
-        }
-    }
-    Rectangle {
-        visible: root.setup-screen;
-        x: 728px; y: 218px; width: parent.width - 756px; height: parent.height - 294px;
-        clip: true;
-        setup-plane := ScrollPlane {
-            width: parent.width; height: parent.height;
-            extent-height: root.setup-content-height; extent-width: root.setup-content-width;
-            offset <=> root.setup-scroll-offset;
-            for item in root.nodes: Node { x: (item.x - 700) * 1px; visible: item.x >= 700; item: item; pulse: root.install-pulse && item.id == 1; focused: root.focused == item.id && !root.sheet-open; activate(id) => { root.clicked(id); } }
-        }
-    }
-    toast-banner := Rectangle {
-        visible: root.displayed-toast != "";
-        opacity: root.toast != "" ? 1 : 0;
-        animate opacity { duration: 300ms; }
-        x: 40px; y: 172px; width: parent.width - 80px; height: 64px;
-        background: Tokens.raised; border-radius: 8px; border-width: 2px; border-color: Tokens.line;
-        Text { x: 16px; width: parent.width - 32px; text: root.displayed-toast; color: Tokens.text; font-size: Tokens.metadata; vertical-alignment: center; wrap: word-wrap; }
-    }
-    Rectangle {
-        visible: root.sheet-open;
-        x: 0px; y: 0px; width: parent.width; height: parent.height; background: #120C0DE0;
+    Image { x: 0px; y: canvas.y + 104px; width: parent.width; height: canvas.height - 168px; source: @image-url("assets/ember/wall.jpg"); image-fit: fill; }
+    // Spec 125: every screen is laid out on this fixed canvas and centred, so
+    // geometry never depends on the display's resolution or aspect ratio.
+    canvas := Rectangle {
+        x: (parent.width - self.width) / 2; y: (parent.height - self.height) / 2;
+        width: 1280px; height: 800px;
         Rectangle {
-            x: (parent.width - 720px) / 2; y: (parent.height - self.height) / 2; width: 720px; height: min(root.sheet-height * 1px, parent.height - 80px);
-            background: Tokens.raised; border-width: 1px; border-color: Tokens.line; border-radius: 12px;
-            Frame { width: parent.width; height: parent.height; }
-            Rectangle { width: parent.width; height: parent.height; clip: true;
-            sheet-plane := ScrollPlane {
+            x: 0px; y: 0px; width: parent.width; height: 104px; background: Tokens.deep;
+            Brand { x: 40px; y: 24px; }
+            for label[index] in [@tr("Home"), @tr("Library"), @tr("Discover"), @tr("Settings")]: Rectangle {
+                x: (214 + index * 180) * 1px; y: 24px; width: 148px; height: 52px;
+                background: root.tabs-enabled && root.active-tab == index ? Tokens.raised : transparent; border-radius: 8px;
+                if root.focused == -index - 1 && root.tabs-enabled: Rectangle { x: -8px; y: -8px; width: parent.width + 16px; height: parent.height + 16px; border-width: 4px; border-color: Tokens.focus; border-radius: 16px; background: transparent; }
+                Text { text: label; color: root.tabs-enabled ? Tokens.text : Tokens.disabled; horizontal-alignment: center; vertical-alignment: center; }
+                if root.tabs-enabled && root.active-tab == index: Rectangle { y: 56px; x: 24px; width: 100px; height: 3px; background: Tokens.text; }
+                TouchArea { mouse-cursor: none; clicked => { if root.root-screen && !root.sheet-open { root.action(20 + index); } } }
+            }
+            Rectangle { x: 40px; y: 102px; width: parent.width - 80px; height: 1px; background: Tokens.steel-edge; }
+        }
+        Rectangle { x: 40px; y: 120px; width: root.art-band ? 800px : parent.width - 80px; height: 88px; background: Tokens.deep; }
+        if root.art-band: Rectangle {
+            x: parent.width - 440px; y: 120px; width: 400px; height: 88px;
+            clip: true;
+            Image { width: parent.width; height: parent.height; source: root.band-downloaded.width > 0 ? root.band-downloaded : root.band-screenshot != "" ? ScreenshotAssets.image(root.band-screenshot) : root.band-art == 1 ? @image-url("assets/ember/sigil-ii-band.jpg") : root.band-art == 2 ? @image-url("assets/ember/auger-band.jpg") : root.band-art == 3 ? @image-url("assets/ember/eviternity-band.jpg") : root.band-art == 0 ? @image-url("assets/ember/sigil-band.jpg") : @image-url("assets/ember/fallback-band.jpg"); image-fit: cover; horizontal-alignment: center; vertical-alignment: center; }
+            Rectangle { x: 0px; y: 0px; width: 120px; height: parent.height; background: @linear-gradient(90deg, Tokens.deep 0%, Tokens.deep.with-alpha(0) 100%); }
+        }
+        FittedText { x: 52px; y: root.status != "" ? 124px : 144px; width: root.art-band ? 772px : parent.width - 92px; height: 48px;
+            label: root.heading; base-size: Tokens.page; smaller-size: Tokens.section; multiline: false;
+        }
+        Text { x: 52px; y: 176px; width: root.art-band ? 772px : parent.width - 92px; height: 32px; text: root.status; color: Tokens.muted; overflow: elide; }
+        Rectangle {
+            x: 20px; y: (root.discover-screen ? 230px : 210px) + root.pinned-height * 1px; width: parent.width - 40px; height: parent.height - (root.discover-screen ? 298px : 278px) - root.pinned-height * 1px;
+            clip: true;
+            main-plane := ScrollPlane {
             width: parent.width; height: parent.height;
-            extent-height: root.sheet-height; extent-width: 720;
-            offset <=> root.sheet-scroll-offset;
-            FittedText { x: 32px; y: 32px; width: parent.width - 64px; height: root.sheet-height > 400 ? 64px : root.sheet-height > 300 ? 164px : 96px;
-                label: root.sheet-title; base-size: Tokens.section; smaller-size: Tokens.body;
-                title-slot: root.sheet-height > 400;
+            extent-width: root.content-width; extent-height: root.content-height;
+            bounded: root.continuous-list;
+            offset <=> root.scroll-offset;
+            for item in root.nodes: Node { x: (item.x + 8) * 1px; y: (item.y + 8 - root.pinned-height) * 1px; visible: !item.pinned && (!root.setup-screen || item.x < 700); item: item; pulse: root.install-pulse && item.id == 1; focused: root.focused == item.id && !root.sheet-open; activate(id) => { root.clicked(id); } }
+        }
+        }
+        // Independent of Flickable: both painting and hit testing stop at this edge.
+        if root.pinned-height > 0: Rectangle {
+            x: 20px; y: 230px; width: parent.width - 40px; height: root.pinned-height * 1px;
+            background: Tokens.deep; clip: true;
+            for item in root.nodes: Node {
+                x: (item.x + 8) * 1px; y: (item.y + 8) * 1px;
+                visible: item.pinned; item: item;
+                focused: root.focused == item.id && !root.sheet-open;
+                activate(id) => { root.clicked(id); }
             }
-            if root.profile-name-open && root.focused == 918: Rectangle {
-                x: 24px; y: 132px; width: 672px; height: 80px;
-                background: Tokens.deep; border-width: 4px;
-                border-color: Tokens.focus; border-radius: 16px;
-            }
-            if root.sheet-body != "": Text {
-                x: 32px; y: 104px; width: parent.width - 64px; height: 148px;
-                text: root.sheet-body; color: Tokens.text; font-size: Tokens.body;
-                wrap: word-wrap; vertical-alignment: top;
-            }
-            if root.profile-name-open: Rectangle {
-                x: 32px; y: 140px; width: 656px; height: 64px;
-                background: root.focused == 918 ? Tokens.raised-focus : Tokens.raised;
-                border-width: 1px; border-color: Tokens.line; border-radius: Tokens.row-radius;
-            }
-            name-input := TextInput {
-                visible: root.profile-name-open;
-                x: 48px; y: 152px; width: 624px; height: 40px;
-                color: #ead8b7; font-family: "Barlow"; font-size: 24px;
-                text <=> root.profile-name;
-                single-line: true;
-                changed has-focus => { if self.has-focus { root.profile-name-focused(); } }
-                edited => { root.profile-name-error = ""; }
-                accepted => { root.clicked(917); }
-                key-pressed(event) => {
-                    if event.text == Key.Escape { root.action(5); return accept; }
-                    if event.text == Key.DownArrow || event.text == Key.Tab { root.action(1); return accept; }
-                    return reject;
-                }
-            }
-            if root.profile-name-open: Text {
-                x: 32px; y: 224px; width: 656px; height: 40px;
-                text: root.profile-name-error; color: #efb44f; font-size: 20px;
-            }
-            if root.profile-name-open: Text {
-                x: 32px; y: 282px; width: 656px; height: 36px;
-                text: @tr("Keyboard unavailable? Press Steam + X."); color: #ead8b7; font-size: 20px;
-            }
-            Rectangle {
-                visible: root.sheet-error-text != "";
-                x: 32px; y: 96px; width: 656px; height: 180px; clip: true;
-            error-plane := ScrollPlane {
+        }
+        Rectangle {
+            visible: root.setup-screen;
+            x: 728px; y: 218px; width: parent.width - 756px; height: parent.height - 294px;
+            clip: true;
+            setup-plane := ScrollPlane {
                 width: parent.width; height: parent.height;
-                extent-height: error-text.preferred-height / 1px; extent-width: 656;
-                error-text := Text {
-                    width: parent.width; text: root.sheet-error-text; font-size: 22px;
-                    color: Tokens.text; wrap: word-wrap;
+                extent-height: root.setup-content-height; extent-width: root.setup-content-width;
+                offset <=> root.setup-scroll-offset;
+                for item in root.nodes: Node { x: (item.x - 700) * 1px; visible: item.x >= 700; item: item; pulse: root.install-pulse && item.id == 1; focused: root.focused == item.id && !root.sheet-open; activate(id) => { root.clicked(id); } }
+            }
+        }
+        toast-banner := Rectangle {
+            visible: root.displayed-toast != "";
+            opacity: root.toast != "" ? 1 : 0;
+            animate opacity { duration: 300ms; }
+            x: 40px; y: 172px; width: parent.width - 80px; height: 64px;
+            background: Tokens.raised; border-radius: 8px; border-width: 2px; border-color: Tokens.line;
+            Text { x: 16px; width: parent.width - 32px; text: root.displayed-toast; color: Tokens.text; font-size: Tokens.metadata; vertical-alignment: center; wrap: word-wrap; }
+        }
+        Rectangle {
+            visible: root.sheet-open;
+            x: -canvas.x; y: -canvas.y; width: root.width; height: root.height; background: #120C0DE0;
+            Rectangle {
+                x: (parent.width - 720px) / 2; y: (parent.height - self.height) / 2; width: 720px; height: min(root.sheet-height * 1px, canvas.height - 80px);
+                background: Tokens.raised; border-width: 1px; border-color: Tokens.line; border-radius: 12px;
+                Frame { width: parent.width; height: parent.height; }
+                Rectangle { width: parent.width; height: parent.height; clip: true;
+                sheet-plane := ScrollPlane {
+                width: parent.width; height: parent.height;
+                extent-height: root.sheet-height; extent-width: 720;
+                offset <=> root.sheet-scroll-offset;
+                FittedText { x: 32px; y: 32px; width: parent.width - 64px; height: root.sheet-height > 400 ? 64px : root.sheet-height > 300 ? 164px : 96px;
+                    label: root.sheet-title; base-size: Tokens.section; smaller-size: Tokens.body;
+                    title-slot: root.sheet-height > 400;
+                }
+                if root.profile-name-open && root.focused == 918: Rectangle {
+                    x: 24px; y: 132px; width: 672px; height: 80px;
+                    background: Tokens.deep; border-width: 4px;
+                    border-color: Tokens.focus; border-radius: 16px;
+                }
+                if root.sheet-body != "": Text {
+                    x: 32px; y: 104px; width: parent.width - 64px; height: 148px;
+                    text: root.sheet-body; color: Tokens.text; font-size: Tokens.body;
+                    wrap: word-wrap; vertical-alignment: top;
+                }
+                if root.profile-name-open: Rectangle {
+                    x: 32px; y: 140px; width: 656px; height: 64px;
+                    background: root.focused == 918 ? Tokens.raised-focus : Tokens.raised;
+                    border-width: 1px; border-color: Tokens.line; border-radius: Tokens.row-radius;
+                }
+                name-input := TextInput {
+                    visible: root.profile-name-open;
+                    x: 48px; y: 152px; width: 624px; height: 40px;
+                    color: #ead8b7; font-family: "Barlow"; font-size: 24px;
+                    text <=> root.profile-name;
+                    single-line: true;
+                    changed has-focus => { if self.has-focus { root.profile-name-focused(); } }
+                    edited => { root.profile-name-error = ""; }
+                    accepted => { root.clicked(917); }
+                    key-pressed(event) => {
+                        if event.text == Key.Escape { root.action(5); return accept; }
+                        if event.text == Key.DownArrow || event.text == Key.Tab { root.action(1); return accept; }
+                        return reject;
+                    }
+                }
+                if root.profile-name-open: Text {
+                    x: 32px; y: 224px; width: 656px; height: 40px;
+                    text: root.profile-name-error; color: #efb44f; font-size: 20px;
+                }
+                if root.profile-name-open: Text {
+                    x: 32px; y: 282px; width: 656px; height: 36px;
+                    text: @tr("Keyboard unavailable? Press Steam + X."); color: #ead8b7; font-size: 20px;
+                }
+                Rectangle {
+                    visible: root.sheet-error-text != "";
+                    x: 32px; y: 96px; width: 656px; height: 180px; clip: true;
+                error-plane := ScrollPlane {
+                    width: parent.width; height: parent.height;
+                    extent-height: error-text.preferred-height / 1px; extent-width: 656;
+                    error-text := Text {
+                        width: parent.width; text: root.sheet-error-text; font-size: 22px;
+                        color: Tokens.text; wrap: word-wrap;
+                    }
+                }
+                }
+                for item in root.sheet-nodes: Node { visible: item.id != 918; item: item; focused: root.focused == item.id; activate(id) => { root.clicked(id); } }
+                }
                 }
             }
-            }
-            for item in root.sheet-nodes: Node { visible: item.id != 918; item: item; focused: root.focused == item.id; activate(id) => { root.clicked(id); } }
-            }
+        }
+        Rectangle {
+            x: 0px; width: parent.width; y: parent.height - 64px; height: 64px; background: Tokens.deep;
+            HorizontalLayout {
+                visible: !root.input-locked;
+                y: 18px; width: parent.width; height: 28px; alignment: start;
+                padding-left: root.view-hint ? 28px : 40px; padding-right: root.view-hint ? 28px : 40px; spacing: root.view-hint ? 16px : 24px;
+                Hint { badge: @tr("A"); label: root.local-action-label != "" ? root.local-action-label : @tr("Select"); }
+                Hint { badge: @tr("B"); label: root.local-cancel ? LocalStrings.cancel : root.sheet-back-later ? @tr("Later") : root.quit-hint ? @tr("Quit") : @tr("Back"); }
+                if root.favorite-hint && !root.sheet-open: Hint { badge: @tr("X"); label: root.favorite-label; }
+                if root.detail-hint && !root.sheet-open: Hint { badge: @tr("X"); label: @tr("Details"); }
+                if root.description-hint && !root.sheet-open: Hint { badge: @tr("Y"); label: root.description-expanded ? @tr("Show less") : @tr("Read more"); }
+                if root.detail-scroll-hint && root.content-height * 1px > canvas.height - 278px && !root.sheet-open: Hint { badge: @tr("RS"); label: @tr("Scroll"); pill: true; }
+                if root.local-add-hint && !root.sheet-open: Hint { badge: @tr("Y"); label: root.local-add-label; }
+                if root.local-remove-hint && !root.sheet-open: Hint { badge: @tr("X"); label: LocalStrings.remove; }
+                if root.import-hint && !root.sheet-open: Hint { badge: @tr("Y"); label: @tr("Import"); }
+                if root.profile-hint: Hint { badge: @tr("L1/R1"); label: @tr("Profile"); pill: true; }
+                if root.root-screen && !root.sheet-open: Hint { badge: @tr("L1/R1"); label: @tr("Tabs"); pill: true; }
+                if root.view-hint: Hint { badge: @tr("Select"); label: root.list-view ? @tr("Card view") : @tr("List view"); pill: true; }
+                if root.category-hint && !root.sheet-open: Hint { badge: @tr("L2/R2"); label: @tr("Category"); pill: true; }
+                if (!root.sheet-open && !root.local-single-picker && !root.quit-hint) || root.local-confirm-hint: Hint { badge: @tr("Start"); label: root.local-confirm-hint ? LocalStrings.confirm : LocalStrings.quit; pill: true; }
             }
         }
-    }
-    Rectangle {
-        x: 0px; width: parent.width; y: parent.height - 64px; height: 64px; background: Tokens.deep;
-        HorizontalLayout {
-            visible: !root.input-locked;
-            y: 18px; width: parent.width; height: 28px; alignment: start;
-            padding-left: root.view-hint ? 28px : 40px; padding-right: root.view-hint ? 28px : 40px; spacing: root.view-hint ? 16px : 24px;
-            Hint { badge: @tr("A"); label: root.local-action-label != "" ? root.local-action-label : @tr("Select"); }
-            Hint { badge: @tr("B"); label: root.local-cancel ? LocalStrings.cancel : root.sheet-back-later ? @tr("Later") : root.quit-hint ? @tr("Quit") : @tr("Back"); }
-            if root.favorite-hint && !root.sheet-open: Hint { badge: @tr("X"); label: root.favorite-label; }
-            if root.detail-hint && !root.sheet-open: Hint { badge: @tr("X"); label: @tr("Details"); }
-            if root.description-hint && !root.sheet-open: Hint { badge: @tr("Y"); label: root.description-expanded ? @tr("Show less") : @tr("Read more"); }
-            if root.detail-scroll-hint && root.content-height * 1px > root.height - 278px && !root.sheet-open: Hint { badge: @tr("RS"); label: @tr("Scroll"); pill: true; }
-            if root.local-add-hint && !root.sheet-open: Hint { badge: @tr("Y"); label: root.local-add-label; }
-            if root.local-remove-hint && !root.sheet-open: Hint { badge: @tr("X"); label: LocalStrings.remove; }
-            if root.import-hint && !root.sheet-open: Hint { badge: @tr("Y"); label: @tr("Import"); }
-            if root.profile-hint: Hint { badge: @tr("L1/R1"); label: @tr("Profile"); pill: true; }
-            if root.root-screen && !root.sheet-open: Hint { badge: @tr("L1/R1"); label: @tr("Tabs"); pill: true; }
-            if root.view-hint: Hint { badge: @tr("Select"); label: root.list-view ? @tr("Card view") : @tr("List view"); pill: true; }
-            if root.category-hint && !root.sheet-open: Hint { badge: @tr("L2/R2"); label: @tr("Category"); pill: true; }
-            if (!root.sheet-open && !root.local-single-picker && !root.quit-hint) || root.local-confirm-hint: Hint { badge: @tr("Start"); label: root.local-confirm-hint ? LocalStrings.confirm : LocalStrings.quit; pill: true; }
-        }
-    }
-    if root.input-locked: Text {x:40px;y:parent.height - 64px;height:64px;text:@tr("Game running — return here when you exit");color:Tokens.muted;vertical-alignment:center;}
-    // Isolated off-screen fixture verifies glyph bounds without desktop capture.
-    if root.fit-test-visible: Rectangle {
-        width: parent.width; height: parent.height; background: Tokens.canvas;
-        FittedText {
-            x: 40px; y: 240px; width: root.fit-width * 1px; height: root.fit-height * 1px;
-            label: root.fit-label; base-size: root.fit-size * 1px;
-            smaller-size: root.fit-smaller * 1px; display: root.fit-display; strong: root.fit-strong;
-            multiline: root.fit-multiline; full: root.fit-full;
+        if root.input-locked: Text {x:40px;y:parent.height - 64px;height:64px;text:@tr("Game running — return here when you exit");color:Tokens.muted;vertical-alignment:center;}
+        // Isolated off-screen fixture verifies glyph bounds without desktop capture.
+        if root.fit-test-visible: Rectangle {
+            width: parent.width; height: parent.height; background: Tokens.canvas;
+            FittedText {
+                x: 40px; y: 240px; width: root.fit-width * 1px; height: root.fit-height * 1px;
+                label: root.fit-label; base-size: root.fit-size * 1px;
+                smaller-size: root.fit-smaller * 1px; display: root.fit-display; strong: root.fit-strong;
+                multiline: root.fit-multiline; full: root.fit-full;
+            }
         }
     }
     keys := FocusScope {

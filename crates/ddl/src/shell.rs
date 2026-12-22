@@ -943,7 +943,7 @@ impl Shell {
             }
         };
         ui.set_a_hint(text(ui, hint));
-        let viewport = (ui.window().size().height as f32 - 294.).max(64.);
+        let viewport = (crate::display::DESIGN_HEIGHT - 294.).max(64.);
         let offset = self
             .nodes
             .iter()

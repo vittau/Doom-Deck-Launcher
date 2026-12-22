@@ -1302,7 +1302,7 @@ impl Runtime {
                         b.button(1, 36., 30., 780., c.get_add(), false);
                     }
                     b.button(2, 840., 30., 348., c.get_up(), false);
-                    let height = (ui.window().size().height as f32 - 404.).max(152.);
+                    let height = (crate::display::DESIGN_HEIGHT - 404.).max(152.);
                     let capacity = ((height - 32.) / 88.).floor().max(1.) as usize;
                     b.panel(12., 110., 352., height);
                     b.panel(380., 110., 832., height);

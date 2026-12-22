@@ -1230,7 +1230,7 @@ fn controller_057_right_stick_scrolls_planes_without_focus_changes() {
     r.sync(&ui);
     let recovery_focus = ui.get_focused();
     assert!(ui.get_quit_hint(), "B opens Quit on the recovery screen");
-    assert!(ui.get_content_height() > ui.window().size().height as f32 - 294.);
+    assert!(ui.get_content_height() > crate::display::DESIGN_HEIGHT - 294.);
     ui.set_scroll_offset(0.);
     ui.invoke_scroll(0., scroll.1);
     assert!(ui.get_scroll_offset() > 0., "long Recovery list scrolls");
@@ -1492,7 +1492,7 @@ fn recipe_variants_107_disabled_available_and_confirmed_states() {
     let revealed = r.nodes.iter().find(|n| n.id == compat).unwrap();
     let top = revealed.y + 8. - ui.get_scroll_offset();
     assert!(
-        top >= 0. && top + revealed.h <= ui.window().size().height as f32 - 278.,
+        top >= 0. && top + revealed.h <= crate::display::DESIGN_HEIGHT - 278.,
         "revealed variant must be fully inside the options viewport"
     );
     write_png("107-variants-expanded.png", &render(&window));

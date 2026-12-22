@@ -11,9 +11,10 @@
 //! ```
 //!
 //! The Deck panel therefore gets exactly `1.0`, and a larger screen scales the
-//! design up without cropping. The `.slint` root pins a 1280×800 logical size,
-//! so the spare axis is **letterboxed with the window background** (the design's
-//! own canvas colour), not stretched; the design stays fully visible. A factor
+//! design up without cropping. The `.slint` root centres a fixed 1280×800 canvas
+//! (spec 125), so the spare axis is **letterboxed with the window background**
+//! and the design stays fully visible. Layout code must use [`DESIGN_HEIGHT`],
+//! never the window's physical size. A factor
 //! the user set through `SLINT_SCALE_FACTOR` still wins: Slint's winit backend
 //! reads that variable itself, and DDL reproduces the same value here so both
 //! agree.
@@ -483,15 +484,15 @@ mod tests {
         crate::headless::write_png("029-deck-fit-1920x1080.png", &frame);
 
         // Tab 4 stays on screen: its focus ring sits at x = 828 logical,
-        // scaled by 1.35.
+        // scaled by 1.35 and centred in the spare width (spec 125, R4).
+        let side = (1920.0 - 1280.0 * 1.35) / 2.0;
         assert!(
-            amber_at(&frame, 828.0 * 1.35, 18.0 * 1.35, 8),
+            amber_at(&frame, side + 828.0 * 1.35, 18.0 * 1.35, 8),
             "tab 4 focus ring visible after scaling"
         );
-        // The design is 1280×800 logical (the root pins that size), scaled to
-        // 1728×1080; the spare right strip is the window background, not a crop
-        // and not unpainted black. Tokens.canvas and Tokens.deep are both
-        // #120C0D.
+        // The design is a 1280×800 canvas scaled to 1728×1080; both side strips
+        // are the window background, not a crop and not unpainted black.
+        // Tokens.canvas and Tokens.deep are both #120C0D.
         let edge = frame.as_slice()[20 * 1920 + 1919];
         assert_eq!(
             (edge.r, edge.g, edge.b),

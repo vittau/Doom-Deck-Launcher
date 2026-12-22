@@ -40,7 +40,7 @@ pub(crate) fn pump_events() {
 // isolated child process; ordinary journeys retain their existing clock.
 static MOCK_TIME_ONLY: std::sync::atomic::AtomicBool = std::sync::atomic::AtomicBool::new(false);
 static TIME_OFFSET: std::sync::atomic::AtomicU64 = std::sync::atomic::AtomicU64::new(0);
-fn advance_time(ms: u64) {
+pub(crate) fn advance_time(ms: u64) {
     slint::platform::update_timers_and_animations();
     TIME_OFFSET.fetch_add(ms, std::sync::atomic::Ordering::SeqCst);
     slint::platform::update_timers_and_animations();
