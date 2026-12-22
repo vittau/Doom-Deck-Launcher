@@ -397,7 +397,7 @@ in `v0.0.24-official`.
 | SC2 | Open a long description from Edit with Y. Scroll with the right stick, collapse with Y and check the focus ring. | Gaming | ⏳ |
 | SC3 | After the next cover change, check for catalog updates. Check the new cover in Discover and details, then reopen offline and check it again. | Gaming | ⏳ |
 
-## Any screen, one controller — source after spec 125
+## Release 0.0.26 — Any screen, one controller
 
 **Needs Deck Validation:** see [report 125](reports/125-any-screen-one-controller.md).
 
