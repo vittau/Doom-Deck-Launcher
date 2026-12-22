@@ -396,3 +396,13 @@ in `v0.0.24-official`.
 | SC1 | Compare a playable mapset and one missing a base game in both layouts. Confirm the latter opens setup when installed. | Gaming | ⏳ |
 | SC2 | Open a long description from Edit with Y. Scroll with the right stick, collapse with Y and check the focus ring. | Gaming | ⏳ |
 | SC3 | After the next cover change, check for catalog updates. Check the new cover in Discover and details, then reopen offline and check it again. | Gaming | ⏳ |
+
+## Any screen, one controller — source after spec 125
+
+**Needs Deck Validation:** see [report 125](reports/125-any-screen-one-controller.md).
+
+| Check | Journey | Mode | Result |
+| --- | --- | --- | --- |
+| TV1 | Docked to a 1920×1080 TV with a DualShock 4: each L1/R1, D-pad and stick press moves one step, and B goes back one level or opens Quit and leaves it open. | Gaming | ⏳ |
+| TV2 | On the TV, walk Discover and Library in both layouts: the focus ring is always visible, the design is centred and the wall reaches both edges. Undock with DDL open and check it refits. | Gaming | ⏳ |
+| TV3 | Use the DualShock, then the Deck's own buttons, then the DualShock again: each responds from the first press. | Gaming | ⏳ |

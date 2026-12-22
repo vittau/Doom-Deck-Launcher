@@ -4144,7 +4144,7 @@ impl Runtime {
         let list = matches!(self.screen, Screen::Discover | Screen::Library)
             && self.local.view.is_none()
             && self.view_format == services::ViewFormat::List;
-        let viewport = (ui.window().size().height as f32
+        let viewport = (crate::display::DESIGN_HEIGHT
             - if discover {
                 298.
             } else if list {
@@ -4411,7 +4411,7 @@ impl Runtime {
                     let plane: Vec<_> = nodes.iter().collect();
                     let viewport = ui
                         .get_sheet_height()
-                        .min(ui.window().size().height as f32 - 80.);
+                        .min(crate::display::DESIGN_HEIGHT - 80.);
                     ui.set_sheet_scroll_offset(follow_offset(&plane, n, viewport, 16.));
                 }
             }
@@ -6633,6 +6633,87 @@ mod favorites_focus_tests {
             "{id} is not fully visible beneath the strip: y {y} h {} offset {offset} viewport {viewport}",
             node.h
         );
+    }
+
+    /// Spec 125, R3/R4: the same presses reach the same focus and scroll offset on
+    /// every screen, always visible, and a dialog dims the whole window.
+    #[test]
+    fn navigation_is_identical_at_every_resolution() {
+        const CASE: &str = "navigation_is_identical_at_every_resolution";
+        if crate::headless::isolated(module_path!(), CASE) {
+            return;
+        }
+        let (window, ui) = crate::headless::setup();
+        let mut runtime = favorites_runtime(24, ViewFormat::Cards);
+        let mut expected: Vec<Vec<(i32, f32)>> = vec![];
+        for (width, height) in [
+            (1280, 800),
+            (1280, 720),
+            (1920, 1080),
+            (2560, 1080),
+            (1280, 1024),
+            (3840, 2160),
+        ] {
+            window.set_size(slint::PhysicalSize::new(width, height));
+            crate::display::configure(ui.window(), crate::display::Mode::Fullscreen);
+            for (case, view) in [ViewFormat::Cards, ViewFormat::List]
+                .into_iter()
+                .enumerate()
+            {
+                runtime.view_format = view;
+                runtime.choose_category(Category::Favorites);
+                runtime.focus = card_id(runtime.discover_items()[0]);
+                runtime.scroll_anchor = None;
+                runtime.sync(&ui);
+                // List has one column: sideways leaves it for the pinned strip.
+                let presses: &[Action] = if view == ViewFormat::Cards {
+                    &[Action::Right, Action::Down, Action::Down, Action::Left]
+                } else {
+                    &[]
+                };
+                let trail: Vec<_> = presses
+                    .iter()
+                    .chain([&Action::Down; 12])
+                    .chain([&Action::Up; 3])
+                    .map(|action| {
+                        runtime.action(&ui, *action);
+                        // Let List's smooth scroll settle before the next press.
+                        crate::headless::advance_time(1000);
+                        assert_focus_visible(&runtime, &ui);
+                        (runtime.focus, ui.get_scroll_offset())
+                    })
+                    .collect();
+                assert!(trail.iter().any(|(_, offset)| *offset > 0.), "it scrolls");
+                if let Some(expected) = expected.get(case) {
+                    assert_eq!(&trail, expected, "{view:?} at {width}x{height}");
+                } else {
+                    expected.push(trail);
+                }
+            }
+            if height != 1080 {
+                continue;
+            }
+            let plain = crate::headless::render_at(&window, width, height);
+            crate::headless::write_png(&format!("125-discover-{width}x{height}.png"), &plain);
+            // B opens the quit dialog; one more B closes it again (D-032).
+            runtime.action(&ui, Action::Back);
+            assert!(ui.get_sheet_open());
+            let dimmed = crate::headless::render_at(&window, width, height);
+            crate::headless::write_png(&format!("125-quit-{width}x{height}.png"), &dimmed);
+            let brightness = |frame: &slint::SharedPixelBuffer<slint::Rgb8Pixel>, x: u32| {
+                (200..900)
+                    .map(|y| u64::from(frame.as_slice()[(y * width + x) as usize].r))
+                    .sum::<u64>()
+            };
+            for x in [2, width - 3] {
+                assert!(
+                    brightness(&dimmed, x) < brightness(&plain, x),
+                    "the wall reaches column {x} and the dialog dims it"
+                );
+            }
+            runtime.action(&ui, Action::Back);
+            assert!(!ui.get_sheet_open());
+        }
     }
 
     fn recipe_at(runtime: &Runtime, id: i32) -> String {
