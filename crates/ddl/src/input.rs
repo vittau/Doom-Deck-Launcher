@@ -149,6 +149,24 @@ impl Pad {
         None
     }
 }
+/// The buttons DDL acts on. Any other one (stick clicks, the DualShock's digital
+/// trigger bits, which gilrs reports as `Unknown`) must not claim ownership.
+const USED: [Button; 14] = [
+    Button::South,
+    Button::East,
+    Button::West,
+    Button::North,
+    Button::LeftTrigger,
+    Button::RightTrigger,
+    Button::LeftTrigger2,
+    Button::RightTrigger2,
+    Button::Start,
+    Button::Select,
+    Button::DPadUp,
+    Button::DPadDown,
+    Button::DPadLeft,
+    Button::DPadRight,
+];
 /// How long after a gesture ends its copy on another pad may still start.
 /// Proposed; needs Deck validation.
 const MIRROR: Duration = Duration::from_millis(60);
@@ -256,6 +274,7 @@ impl Mapper {
                     0.
                 };
             }
+            Signal::Button(button, _) if !USED.contains(&button) => return None,
             Signal::Button(button, down) => {
                 let was_down = pad.buttons.contains(&button);
                 if down {
@@ -333,12 +352,23 @@ impl Mapper {
         for pad in self.pads.values_mut() {
             pad.held = None;
             pad.shadowed = false;
-            pad.blocked = true;
+            // Only what is held now must be released first; an idle pad keeps
+            // its next press.
+            pad.blocked |= !pad.neutral();
         }
     }
     pub fn repeat(&mut self, now: Duration) -> Option<Action> {
         self.pads.get_mut(&self.owner?)?.sample(now)
     }
+}
+/// Time since the Unix epoch. gilrs stamps the events it rebuilds after a kernel
+/// buffer overflow with the epoch itself; those count as emitted `now`.
+fn event_time(time: std::time::SystemTime, now: std::time::SystemTime) -> Duration {
+    let since = |t: std::time::SystemTime| t.duration_since(std::time::UNIX_EPOCH).ok();
+    since(time)
+        .filter(|at| !at.is_zero())
+        .or_else(|| since(now))
+        .unwrap_or_default()
 }
 /// USB vendor and product.
 type DeviceId = (u16, u16);
@@ -454,10 +484,7 @@ impl Gamepads {
                     EventType::Disconnected => connections.push(false),
                     _ => {}
                 }
-                let at = event
-                    .time
-                    .duration_since(std::time::UNIX_EPOCH)
-                    .unwrap_or_default();
+                let at = event_time(event.time, std::time::SystemTime::now());
                 if let Some(a) = self
                     .mapper
                     .event_at(event.id.into(), event.event.into(), at, now)
@@ -650,6 +677,7 @@ mod tests {
                 None
             );
         }
+        mapper.event(0, Signal::Button(Button::Select, true), CONFIG.delay);
         mapper.suspend();
         assert_eq!(
             mapper.event(0, Signal::Button(Button::Select, true), CONFIG.delay),
@@ -789,6 +817,55 @@ mod tests {
             m.event(1, Signal::Button(b, true), Duration::from_secs(3600)),
             Some(Action::Back)
         );
+    }
+    #[test]
+    fn a_held_button_without_an_action_never_locks_out_other_pads() {
+        for idle in [Button::Unknown, Button::LeftThumb, Button::Mode] {
+            let mut m = Mapper::default();
+            assert_eq!(
+                replay(
+                    &mut m,
+                    &[
+                        (0, idle, true, 0),
+                        (1, Button::East, true, 500),
+                        (1, Button::East, false, 550),
+                        (0, Button::South, true, 900),
+                    ]
+                ),
+                vec![Action::Back, Action::Confirm],
+                "{idle:?} rests on pad 0"
+            );
+        }
+    }
+    #[test]
+    fn suspending_keeps_the_next_press_of_idle_pads_only() {
+        let mut m = Mapper::default();
+        replay(
+            &mut m,
+            &[
+                (0, Button::South, true, 0),
+                (0, Button::South, false, 50),
+                (1, Button::East, true, 200),
+            ],
+        );
+        // Every poll suspends while a game runs.
+        m.suspend();
+        m.suspend();
+        assert_eq!(
+            replay(
+                &mut m,
+                &[(1, Button::South, true, 900), (0, Button::East, true, 1000)]
+            ),
+            vec![Action::Back],
+            "pad 1 still holds B, pad 0 was idle"
+        );
+    }
+    #[test]
+    fn events_without_a_timestamp_count_as_current() {
+        let epoch = std::time::UNIX_EPOCH;
+        let (at, now) = (epoch + MS(5), epoch + MS(9));
+        assert_eq!(event_time(at, now), MS(5));
+        assert_eq!(event_time(epoch, now), MS(9));
     }
     /// Spec 125, R2: SDL's documented list format and precedence.
     #[test]

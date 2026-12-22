@@ -23,6 +23,17 @@ No new dependencies.
   there are attributed to doubled input.
 - Renders at 1920×1080 and 2560×1080 inspected (`target/headless/navigation_is_identical_…/`).
 
+## Independent review (Claude Opus 5.6, high)
+
+Fixed: a held button with no DDL action (such as the DualShock's digital trigger bit) locked out
+every other pad; events gilrs rebuilds with a zero timestamp could still double; `--windowed`
+could shrink and crop the design; the first press after a game was swallowed on an idle pad (older
+than this change). Its 80,000 random mirrored sequences produced no doubled button.
+
+Not changed: a pad with a *used* button or stick held still owns input until released. The
+reviewer's takeover rule lost more presses after slow frames, so it was not rushed in. gilrs may
+delay one of two hotplug events that land in the same poll (plausible, from source).
+
 ## Open
 
 - Doubled input is inferred from the code, upstream reports and symptoms; it was not reproduced on

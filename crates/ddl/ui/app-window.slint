@@ -321,6 +321,7 @@ export component AppWindow inherits Window {
     icon: app-icon;
     // The design canvas below is 1280x800; the window may have any size.
     preferred-width: 1280px; preferred-height: 800px;
+    min-width: 1280px; min-height: 800px;
     default-font-family: "Barlow"; default-font-size: Tokens.body;
     background: Tokens.canvas;
     in property <[ViewNode]> nodes;
