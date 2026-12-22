@@ -87,9 +87,16 @@ struct Pad {
     held: Option<Action>,
     next: Duration,
     blocked: bool,
+    /// Copying (or competing with) the owning pad; ignored until neutral.
+    shadowed: bool,
     buttons: Vec<Button>,
 }
 impl Pad {
+    fn neutral(&self) -> bool {
+        self.direction().is_none()
+            && self.scroll_x.abs().max(self.scroll_y.abs()) < CONFIG.deadzone
+            && self.buttons.is_empty()
+    }
     fn direction(&self) -> Option<Action> {
         for (i, held) in self.dpad.iter().enumerate() {
             if *held {
@@ -142,14 +149,79 @@ impl Pad {
         None
     }
 }
+/// How long after a gesture ends its copy on another pad may still start.
+/// Proposed; needs Deck validation.
+const MIRROR: Duration = Duration::from_millis(60);
+/// Beyond this the event clock was adjusted and cannot pair two gestures.
+const CLOCK_JUMP: Duration = Duration::from_secs(2);
+
+/// Merges every pad into one controller (spec 125, R1). Steam exposes a physical
+/// controller and a virtual copy of it, so one press can arrive from two pads.
 #[derive(Default)]
 pub struct Mapper {
     pads: BTreeMap<usize, Pad>,
+    /// The pad whose gesture is in progress.
+    owner: Option<usize>,
+    /// The last owner and the event time at which it became neutral.
+    released: Option<(usize, Duration)>,
 }
 impl Mapper {
-    pub fn event(&mut self, id: usize, event: Signal, now: Duration) -> Option<Action> {
+    /// Drops a pad and everything it held.
+    pub fn forget(&mut self, id: usize) {
+        self.pads.remove(&id);
+        if self.owner == Some(id) {
+            self.owner = None;
+        }
+        if self.released.is_some_and(|(pad, _)| pad == id) {
+            self.released = None;
+        }
+    }
+    /// Whether `id` may act on an event emitted at `at`, taking ownership if free.
+    fn owns(&mut self, id: usize, at: Duration) -> bool {
+        let Some(pad) = self.pads.get_mut(&id) else {
+            return false;
+        };
+        if pad.blocked {
+            return false;
+        }
+        let neutral = pad.neutral();
+        if self.owner == Some(id) {
+            if neutral {
+                self.owner = None;
+                self.released = Some((id, at));
+            }
+            return true;
+        }
+        if neutral {
+            pad.shadowed = false;
+            pad.held = None;
+            return false;
+        }
+        let copies_last = self.released.is_some_and(|(pad, end)| {
+            pad != id && at <= end + MIRROR && end.saturating_sub(at) < CLOCK_JUMP
+        });
+        if pad.shadowed || self.owner.is_some() || copies_last {
+            pad.shadowed = true;
+            return false;
+        }
+        self.owner = Some(id);
+        true
+    }
+    #[cfg(test)]
+    pub(crate) fn event(&mut self, id: usize, event: Signal, now: Duration) -> Option<Action> {
+        self.event_at(id, event, now, now)
+    }
+    /// `at` is when the device emitted the event, `now` when DDL reads it. They
+    /// use different clocks: `at` only pairs pads, `now` only drives repeats.
+    pub fn event_at(
+        &mut self,
+        id: usize,
+        event: Signal,
+        at: Duration,
+        now: Duration,
+    ) -> Option<Action> {
         if matches!(event, Signal::Disconnected | Signal::Connected) {
-            self.pads.remove(&id);
+            self.forget(id);
             if matches!(event, Signal::Connected) {
                 self.pads.insert(
                     id,
@@ -162,6 +234,7 @@ impl Mapper {
             return None;
         }
         let pad = self.pads.entry(id).or_default();
+        let mut pressed = None;
         match event {
             Signal::Axis(Axis::LeftStickX, value) => {
                 pad.x = if value.is_finite() { value } else { 0. }
@@ -205,9 +278,8 @@ impl Mapper {
                 } else if !matches!(button, Button::LeftTrigger2 | Button::RightTrigger2)
                     && down
                     && !was_down
-                    && !pad.blocked
                 {
-                    return match button {
+                    pressed = match button {
                         Button::South => Some(Action::Confirm),
                         Button::East => Some(Action::Back),
                         Button::West => Some(Action::X),
@@ -223,13 +295,16 @@ impl Mapper {
             // gilrs repeats are deliberately ignored: our timer is the sole repeat source.
             _ => return None,
         }
-        if pad.blocked
-            && pad.direction().is_none()
-            && pad.scroll_x.abs().max(pad.scroll_y.abs()) < CONFIG.deadzone
-            && pad.buttons.is_empty()
-        {
+        if pad.blocked && pad.neutral() {
             pad.blocked = false;
         }
+        if !self.owns(id, at) {
+            return None;
+        }
+        if pressed.is_some() {
+            return pressed;
+        }
+        let pad = self.pads.get_mut(&id)?;
         if matches!(
             event,
             Signal::Axis(Axis::RightStickX | Axis::RightStickY, _)
@@ -248,29 +323,82 @@ impl Mapper {
                 * 720.
                 * elapsed.as_secs_f32().min(0.05)
         };
-        self.pads
-            .values()
-            .filter(|p| !p.blocked)
-            .fold((0., 0.), |(x, y), p| {
-                (x + speed(p.scroll_x), y + speed(p.scroll_y))
-            })
+        self.owner
+            .and_then(|id| self.pads.get(&id))
+            .map_or((0., 0.), |p| (speed(p.scroll_x), speed(p.scroll_y)))
     }
     pub fn suspend(&mut self) {
+        self.owner = None;
+        self.released = None;
         for pad in self.pads.values_mut() {
             pad.held = None;
+            pad.shadowed = false;
             pad.blocked = true;
         }
     }
-    pub fn repeat(&mut self, now: Duration) -> Vec<Action> {
-        self.pads
-            .values_mut()
-            .filter_map(|p| p.sample(now))
-            .collect()
+    pub fn repeat(&mut self, now: Duration) -> Option<Action> {
+        self.pads.get_mut(&self.owner?)?.sample(now)
     }
+}
+/// USB vendor and product.
+type DeviceId = (u16, u16);
+/// The pad Steam Input creates for each controller it manages.
+const STEAM_VIRTUAL_PAD: DeviceId = (0x28de, 0x11ff);
+
+/// SDL's device filter, which Steam uses to hide the controllers it already
+/// mirrors (spec 125, R2). gilrs does not read it.
+#[derive(Debug, Default, PartialEq, Eq)]
+struct IgnoreList {
+    ignored: Vec<DeviceId>,
+    except: Vec<DeviceId>,
+}
+impl IgnoreList {
+    fn from_env(var: &dyn Fn(&str) -> Option<String>) -> Self {
+        let list = |name| var(name).map_or_else(Vec::new, |value| parse_devices(&value));
+        Self {
+            ignored: list("SDL_GAMECONTROLLER_IGNORE_DEVICES"),
+            except: list("SDL_GAMECONTROLLER_IGNORE_DEVICES_EXCEPT"),
+        }
+    }
+    /// As in SDL, a non-empty exception list replaces the ignore list.
+    fn hides(&self, device: DeviceId) -> bool {
+        device != STEAM_VIRTUAL_PAD
+            && if self.except.is_empty() {
+                self.ignored.contains(&device)
+            } else {
+                !self.except.contains(&device)
+            }
+    }
+}
+/// Parses `0xAAAA/0xBBBB,0xCCCC/0xDDDD`. SDL's `@file` form is not supported.
+fn parse_devices(value: &str) -> Vec<DeviceId> {
+    let hex = |s: &str| {
+        let s = s.trim();
+        let digits = s.strip_prefix("0x").or_else(|| s.strip_prefix("0X"));
+        u16::from_str_radix(digits.unwrap_or(s), 16).ok()
+    };
+    value
+        .split(',')
+        .filter_map(|pair| {
+            let (vendor, product) = pair.split_once('/')?;
+            Some((hex(vendor)?, hex(product)?))
+        })
+        .collect()
+}
+fn device_id(pad: &gilrs::Gamepad<'_>) -> Option<DeviceId> {
+    Some((pad.vendor_id()?, pad.product_id()?))
+}
+/// Whether another, virtual pad already stands in for this one.
+fn replaced(gilrs: &Gilrs, ignore: &IgnoreList, id: gilrs::GamepadId) -> bool {
+    device_id(&gilrs.gamepad(id)).is_some_and(|device| ignore.hides(device))
+        && gilrs
+            .gamepads()
+            .any(|(_, pad)| device_id(&pad) == Some(STEAM_VIRTUAL_PAD))
 }
 /// Retained by the main loop. Failing to open devices leaves keyboard navigation usable.
 pub struct Gamepads {
     gilrs: Option<Gilrs>,
+    ignore: IgnoreList,
     mapper: Mapper,
     epoch: std::time::Instant,
     last_poll: Duration,
@@ -287,8 +415,21 @@ impl Gamepads {
                 None
             }
         };
+        let ignore = IgnoreList::from_env(&|name| std::env::var(name).ok());
+        if let Some(g) = &gilrs {
+            for (id, pad) in g.gamepads() {
+                tracing::info!(
+                    name = pad.name(),
+                    vendor = pad.vendor_id(),
+                    product = pad.product_id(),
+                    replaced = replaced(g, &ignore, id),
+                    "controller found"
+                );
+            }
+        }
         Self {
             gilrs,
+            ignore,
             mapper: Mapper::default(),
             epoch: std::time::Instant::now(),
             last_poll: Duration::ZERO,
@@ -303,14 +444,23 @@ impl Gamepads {
         let mut connections = vec![];
         if let Some(g) = &mut self.gilrs {
             while let Some(event) = g.next_event() {
+                if replaced(g, &self.ignore, event.id) {
+                    // Also releases what it held before its virtual copy appeared.
+                    self.mapper.forget(event.id.into());
+                    continue;
+                }
                 match event.event {
                     EventType::Connected => connections.push(true),
                     EventType::Disconnected => connections.push(false),
                     _ => {}
                 }
+                let at = event
+                    .time
+                    .duration_since(std::time::UNIX_EPOCH)
+                    .unwrap_or_default();
                 if let Some(a) = self
                     .mapper
-                    .event(usize::from(event.id), event.event.into(), now)
+                    .event_at(event.id.into(), event.event.into(), at, now)
                     && active
                 {
                     actions.push(a);
@@ -367,13 +517,13 @@ mod tests {
             Some(Action::Right)
         );
         mapper.suspend();
-        assert!(mapper.repeat(CONFIG.delay).is_empty());
+        assert!(mapper.repeat(CONFIG.delay).is_none());
         assert_eq!(
             mapper.event(7, Signal::Button(Button::South, true), CONFIG.delay),
             None
         );
         mapper.event(7, Signal::Axis(Axis::LeftStickX, 0.), CONFIG.delay);
-        assert!(mapper.repeat(CONFIG.delay).is_empty());
+        assert!(mapper.repeat(CONFIG.delay).is_none());
         mapper.event(7, Signal::Button(Button::South, false), CONFIG.delay);
         assert_eq!(
             mapper.event(7, Signal::Button(Button::South, true), CONFIG.delay),
@@ -408,13 +558,13 @@ mod tests {
         m.event(0, Signal::Axis(Axis::RightStickY, -1.), Duration::ZERO);
         let fast = m.scroll(CONFIG.poll).1;
         assert!(slow > 0. && fast > slow);
-        assert!(m.repeat(CONFIG.delay).is_empty());
+        assert!(m.repeat(CONFIG.delay).is_none());
         m.event(0, Signal::Axis(Axis::LeftStickX, 1.), Duration::ZERO);
         assert_eq!(
             m.event(0, Signal::Axis(Axis::RightStickY, -1.), CONFIG.delay),
             None
         );
-        assert_eq!(m.repeat(CONFIG.delay), vec![Action::Right]);
+        assert_eq!(m.repeat(CONFIG.delay), Some(Action::Right));
         m.event(0, Signal::Axis(Axis::LeftStickX, 0.), CONFIG.delay);
         m.suspend();
         assert_eq!(m.scroll(CONFIG.poll), (0., 0.));
@@ -449,21 +599,22 @@ mod tests {
                 mapper.event(0, Signal::Button(button, true), Duration::ZERO),
                 Some(action)
             );
-            assert!(mapper.repeat(Duration::from_millis(499)).is_empty());
-            assert_eq!(mapper.repeat(Duration::from_millis(500)), vec![action]);
-            assert!(mapper.repeat(Duration::from_millis(599)).is_empty());
-            assert_eq!(mapper.repeat(Duration::from_millis(600)), vec![action]);
+            assert!(mapper.repeat(Duration::from_millis(499)).is_none());
+            assert_eq!(mapper.repeat(Duration::from_millis(500)), Some(action));
+            assert!(mapper.repeat(Duration::from_millis(599)).is_none());
+            assert_eq!(mapper.repeat(Duration::from_millis(600)), Some(action));
             mapper.event(0, Signal::Button(button, false), Duration::from_millis(650));
-            assert!(mapper.repeat(Duration::from_secs(1)).is_empty());
+            assert!(mapper.repeat(Duration::from_secs(1)).is_none());
             mapper.event(0, Signal::Button(button, true), Duration::from_secs(1));
             mapper.suspend();
-            assert!(mapper.repeat(Duration::from_secs(2)).is_empty());
+            assert!(mapper.repeat(Duration::from_secs(2)).is_none());
         }
     }
     #[test]
     fn missing_gamepad_backend_is_idle() {
         let mut devices = Gamepads {
             gilrs: None,
+            ignore: IgnoreList::default(),
             mapper: Mapper::default(),
             epoch: std::time::Instant::now(),
             last_poll: Duration::ZERO,
@@ -492,7 +643,7 @@ mod tests {
                 mapper.event(0, Signal::Button(Button::Select, true), CONFIG.delay),
                 None
             );
-            assert!(mapper.repeat(Duration::from_secs(10)).is_empty());
+            assert!(mapper.repeat(Duration::from_secs(10)).is_none());
             assert_eq!(mapper.event(0, Signal::Ignore, CONFIG.delay), None);
             assert_eq!(
                 mapper.event(0, Signal::Button(Button::Select, false), CONFIG.delay),
@@ -532,10 +683,137 @@ mod tests {
             m.event(0, Signal::Button(Button::DPadDown, true), Duration::ZERO),
             Some(Action::Down)
         );
-        assert_eq!(m.repeat(CONFIG.delay), vec![Action::Down]);
+        assert_eq!(m.repeat(CONFIG.delay), Some(Action::Down));
         m.event(0, Signal::Disconnected, CONFIG.delay);
-        assert!(m.repeat(CONFIG.delay + CONFIG.rate).is_empty());
+        assert!(m.repeat(CONFIG.delay + CONFIG.rate).is_none());
         m.event(0, Signal::Connected, CONFIG.delay + CONFIG.rate);
-        assert!(m.repeat(CONFIG.delay + CONFIG.rate).is_empty());
+        assert!(m.repeat(CONFIG.delay + CONFIG.rate).is_none());
+    }
+    const MS: fn(u64) -> Duration = Duration::from_millis;
+    /// One event per entry: pad, button, down, milliseconds.
+    fn replay(m: &mut Mapper, events: &[(usize, Button, bool, u64)]) -> Vec<Action> {
+        // Event times are wall-clock; the poll that reads them is a single instant.
+        let base = Duration::from_secs(1_700_000_000);
+        events
+            .iter()
+            .filter_map(|&(id, b, down, at)| {
+                m.event_at(id, Signal::Button(b, down), base + MS(at), MS(at))
+            })
+            .collect()
+    }
+    /// Spec 125, R1: the physical pad and its virtual copy act once.
+    #[test]
+    fn a_mirrored_press_acts_once_whatever_order_it_is_read_in() {
+        for (button, action) in [
+            (Button::East, Action::Back),
+            (Button::RightTrigger, Action::NextTab),
+            (Button::DPadRight, Action::Right),
+            (Button::RightTrigger2, Action::NextCategory),
+        ] {
+            let interleaved = [
+                (0, button, true, 0),
+                (1, button, true, 8),
+                (0, button, false, 80),
+                (1, button, false, 88),
+                (1, button, true, 180),
+                (0, button, true, 188),
+                (1, button, false, 260),
+                (0, button, false, 268),
+            ];
+            // A slow frame: gilrs drains one device completely, then the other.
+            let mut physical_first = interleaved;
+            physical_first.sort_by_key(|e| (e.3 / 170, e.0));
+            let mut virtual_first = interleaved;
+            virtual_first.sort_by_key(|e| (e.3 / 170, 1 - e.0));
+            for events in [interleaved, physical_first, virtual_first] {
+                assert_eq!(
+                    replay(&mut Mapper::default(), &events),
+                    vec![action, action],
+                    "two presses of {button:?}"
+                );
+            }
+        }
+    }
+    #[test]
+    fn a_batch_of_two_presses_is_not_doubled_by_its_copy() {
+        let b = Button::RightTrigger;
+        let taps = |id, lag: u64| {
+            [(true, 0), (false, 50), (true, 130), (false, 180)]
+                .map(|(down, at)| (id, b, down, at + lag))
+        };
+        let mut m = Mapper::default();
+        let mut actions = replay(&mut m, &taps(0, 0));
+        actions.extend(replay(&mut m, &taps(1, 8)));
+        assert_eq!(actions, vec![Action::NextTab; 2]);
+    }
+    #[test]
+    fn a_mirrored_hold_repeats_and_scrolls_once() {
+        let mut m = Mapper::default();
+        assert_eq!(
+            m.event(0, Signal::Axis(Axis::LeftStickX, 0.8), MS(0)),
+            Some(Action::Right)
+        );
+        assert_eq!(m.event(1, Signal::Axis(Axis::LeftStickX, 0.8), MS(8)), None);
+        assert_eq!(m.repeat(CONFIG.delay), Some(Action::Right));
+        assert_eq!(m.repeat(CONFIG.delay + MS(8)), None);
+        m.event(0, Signal::Axis(Axis::LeftStickX, 0.), MS(400));
+        assert_eq!(m.repeat(MS(900)), None, "the late copy never takes over");
+        m.event(1, Signal::Axis(Axis::LeftStickX, 0.), MS(901));
+
+        let mut single = Mapper::default();
+        single.event(0, Signal::Axis(Axis::RightStickY, -1.), MS(0));
+        let mut m = Mapper::default();
+        m.event(0, Signal::Axis(Axis::RightStickY, -1.), MS(0));
+        m.event(1, Signal::Axis(Axis::RightStickY, -1.), MS(8));
+        assert_eq!(m.scroll(CONFIG.poll), single.scroll(CONFIG.poll));
+    }
+    #[test]
+    fn another_controller_takes_over_once_the_first_is_released_or_unplugged() {
+        let (a, b) = (Button::South, Button::East);
+        let mut m = Mapper::default();
+        assert_eq!(
+            replay(
+                &mut m,
+                &[(0, a, true, 0), (0, a, false, 50), (1, b, true, 200)]
+            ),
+            vec![Action::Confirm, Action::Back]
+        );
+        // Pad 1 disappears while still holding B.
+        m.event(1, Signal::Disconnected, MS(250));
+        assert_eq!(replay(&mut m, &[(0, a, true, 260)]), vec![Action::Confirm]);
+        // The wall clock moving back an hour cannot lock a pad out.
+        let mut m = Mapper::default();
+        m.event(0, Signal::Button(a, true), Duration::from_secs(7200));
+        m.event(0, Signal::Button(a, false), Duration::from_secs(7200));
+        assert_eq!(
+            m.event(1, Signal::Button(b, true), Duration::from_secs(3600)),
+            Some(Action::Back)
+        );
+    }
+    /// Spec 125, R2: SDL's documented list format and precedence.
+    #[test]
+    fn sdl_ignore_lists_hide_physical_pads_but_never_the_virtual_one() {
+        const DUALSHOCK: DeviceId = (0x054c, 0x09cc);
+        const OTHER: DeviceId = (0x2dc8, 0x3106);
+        let list = |ignored: Option<&str>, except: Option<&str>| {
+            IgnoreList::from_env(&|name| {
+                match name {
+                    "SDL_GAMECONTROLLER_IGNORE_DEVICES" => ignored,
+                    "SDL_GAMECONTROLLER_IGNORE_DEVICES_EXCEPT" => except,
+                    _ => None,
+                }
+                .map(Into::into)
+            })
+        };
+        assert!(!list(None, None).hides(DUALSHOCK));
+        let ignored = list(Some("0x054C/0x09cc, junk,0x28de/0x11ff,0x1/zz"), None);
+        assert_eq!(ignored.ignored, vec![DUALSHOCK, STEAM_VIRTUAL_PAD]);
+        assert!(ignored.hides(DUALSHOCK));
+        assert!(!ignored.hides(OTHER));
+        assert!(!ignored.hides(STEAM_VIRTUAL_PAD));
+        let except = list(Some("0x2dc8/0x3106"), Some("0x2dc8/0x3106"));
+        assert!(except.hides(DUALSHOCK));
+        assert!(!except.hides(OTHER));
+        assert!(!except.hides(STEAM_VIRTUAL_PAD));
     }
 }
