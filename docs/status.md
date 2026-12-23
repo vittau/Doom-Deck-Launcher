@@ -1,8 +1,30 @@
 # Status
 
+## Release checkpoint — 2026-12-22
+
+- **Any screen, one controller (125, [v0.0.26-any-screen](https://github.com/vittau/Doom-Deck-Launcher/releases/tag/v0.0.26-any-screen), full release, Latest):**
+  the owner docked the Deck to a 1920×1080 TV with a DualShock 4 and found tabs and cards skipping
+  and B not going back. All pads now act as one controller, so a pad mirrored by Steam Input cannot
+  act twice; scrolling uses the design height, and the 1280×800 design sits centred on any window.
+  The doubled input is inferred, not reproduced on hardware; the scrolling fault was reproduced in
+  tests. An independent Opus 5.6 review ran before the release and its must-fix was applied.
+  Source `8fa9f19`: CI 51177722443, packaging metadata 51177722465, Release 51179207044 and signed
+  Flatpak 51179206922 succeeded; the site serves 0.0.26 and the tarball matches its SHA-256. The
+  owner asked for a full release before testing on the Deck, so TV1–TV3 are pending.
+  Report: [125](reports/125-any-screen-one-controller.md).
+
+## Release checkpoint — 2026-12-14
+
+- **Catalog covers and controller readability (123, 124, [v0.0.25-screenshots](https://github.com/vittau/Doom-Deck-Launcher/releases/tag/v0.0.25-screenshots), full release):**
+  new and replacement covers arrive through catalog updates and are cached for offline use; Discover
+  and Library show launch readiness; Y expands long descriptions. Source `f950698`: Release
+  49437065382 and signed Flatpak 49437065370 succeeded. Deck checks SC1–SC3 are pending. Recorded
+  here on 2026-12-23. Reports: [123](reports/123-controller-polish.md),
+  [124](reports/124-catalog-screenshots.md).
+
 ## Release checkpoint — 2026-12-12
 
-- **Official Expansions (122, [v0.0.24-official](https://github.com/vittau/Doom-Deck-Launcher/releases/tag/v0.0.24-official), full release, Latest):** Discover gains an Official
+- **Official Expansions (122, [v0.0.24-official](https://github.com/vittau/Doom-Deck-Launcher/releases/tag/v0.0.24-official), full release):** Discover gains an Official
   Expansions chip right after Cacowards (still first and default) for releases by id Software,
   a partner studio or one of Doom's original designers: No Rest for the Living, Tech Gone Bad,
   Phobos Mission Control, SIGIL, SIGIL II and the restored Legacy of Rust (player-imported

@@ -1537,3 +1537,23 @@
     At the owner's request, before Deck testing, v0.0.24-official was changed from pre-release to
     a full release and marked Latest on GitHub; OE1–OE3 remain pending.
   refs: [docs/status.md, docs/deck-testing.md]
+- date: 2026-12-14
+  type: release
+  summary: >-
+    v0.0.25-screenshots published as a full release (f950698; GitHub and signed Flatpak) with
+    catalog cover updates, launch readiness and expandable descriptions; Deck checks SC1–SC3
+    pending. Entry added on 2026-12-23.
+  refs: [docs/releases/v0.0.25-screenshots.md, docs/deck-testing.md]
+- date: 2026-12-22
+  type: change
+  summary: >-
+    Spec 125 — after the owner's 1920x1080 TV test with a DualShock 4, all pads are merged into one
+    controller and layout and scrolling no longer depend on the window size. Doubled input is
+    inferred, not reproduced on hardware.
+  refs: [docs/specs/125-any-screen-one-controller.md, docs/reports/125-any-screen-one-controller.md]
+- date: 2026-12-22
+  type: release
+  summary: >-
+    v0.0.26-any-screen published (8fa9f19; GitHub and signed Flatpak). At the owner's request it is
+    a full release before Deck testing, marked Latest on 2026-12-23; TV1–TV3 pending.
+  refs: [docs/releases/v0.0.26-any-screen.md, docs/deck-testing.md]

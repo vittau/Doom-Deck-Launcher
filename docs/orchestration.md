@@ -263,7 +263,10 @@ below are the ones most easily lost between sessions.
 
 ## Open follow-ups (keep this list current)
 
-- Published app: `v0.0.24-official` (`04cb0d9`, full release, Latest at the owner's request before Deck testing): Official Expansions category and Legacy of
+- Published app: `v0.0.26-any-screen` (`8fa9f19`, full release, Latest at the owner's request before Deck testing):
+  one controller from all pads and a layout independent of the window size (125); Deck checks TV1–TV3
+  pending. Before it, `v0.0.25-screenshots` (`f950698`, full release): catalog covers and readiness
+  (123, 124); SC1–SC3 pending. Before it, `v0.0.24-official` (`04cb0d9`, full release): Official Expansions category and Legacy of
   Rust (122); Deck checks OE1–OE3 pending. Before it, `v0.0.23-update-flow` (`6231974`, full release): engine update flow (119);
   the owner validated UF1–UF3 on the Deck (2026-12-02). Before it, `v0.0.22-engine-series` (`9fe8e3f`, also full): any DSDA-Doom v0.30.x is accepted
   (118, D-046); Deck checks ES1–ES3 pending. The site stays DNS-only on Cloudflare and the
