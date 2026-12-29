@@ -100,6 +100,8 @@ skills remain the authority on dispatch, recovery and cleanup.
    workflow, spec 001) and add the checks to `docs/deck-testing.md`. After tagging, a worker adds
    the tag's saved-state fixture tree (`tests/fixtures/state/generate.py <tag>`, spec 055) and
    its name to the release guard test, so the next release must still read it.
+   Then run `scripts/prune-target.py` in the main checkout (see Machine load): each version
+   bump strands the previous version's build artifacts.
 
 ## Verification
 
@@ -144,6 +146,14 @@ All workers share the owner's Mac. Cold Rust/Slint builds are heavy: five in par
 load average to ~170. Keep at most **four** code workers at once, and tell workers to iterate
 with `cargo test -p ddl-core` / `cargo clippy -p ddl-core` (no Slint), using workspace
 checks only when the affected behavior warrants them (see Verification).
+
+**Disk.** Cargo never deletes old artifacts: the main checkout's `target/` had reached 80 GB on
+2026-12-29, against under 4 GB for a fresh test build. `scripts/prune-target.py` (`--dry-run` to
+preview) removes only workspace-crate artifacts abandoned for 7 days and keeps everything the
+next build reuses. Run it after each release. After a Rust toolchain change or a large dependency
+update, old third-party artifacts are dead too: run `cargo clean --profile dev` once instead. Do
+not run a bare `cargo clean` for routine cleanup; it also deletes `target/headless` and
+`target/vector-frames`. Task worktrees need nothing: `orca worktree rm` removes their `target/`.
 
 ## Launching opencode
 

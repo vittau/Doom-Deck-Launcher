@@ -54,6 +54,9 @@ cargo clippy --workspace --all-targets -- -D warnings
 cargo test --workspace
 ```
 
+`target/` too big? Run `scripts/prune-target.py`: it deletes only abandoned artifacts. Avoid a
+bare `cargo clean`, which also discards the useful cache and the headless renders.
+
 The dev host is macOS arm64; releases are x86_64 Linux, built only in CI. Code must compile and
 test on both: put Linux-only behaviour behind `cfg` or traits, and test it with fakes.
 
