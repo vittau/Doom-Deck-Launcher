@@ -144,9 +144,9 @@ class DiscoveryTests(unittest.TestCase):
         block = re.search(r'<script type="application/ld\+json">(.*?)</script>', text,
                           re.DOTALL).group(1)
         self.assertNotIn("</script>", block)
-        # Only the four real script closures remain (Google tag loader, inline tag
-        # config, JSON-LD and the Donate click handler added by spec 085).
-        self.assertEqual(text.count("</script>"), 4)
+        # Only the five real script closures remain (Google tag loader, inline tag
+        # config, JSON-LD, the click handler of spec 085 and the motion file of spec 127).
+        self.assertEqual(text.count("</script>"), 5)
         self.assertIn("\\u003c/script\\u003e", text)
         # HTML attributes keep their entity escaping.
         self.assertIn('https://example.com/a&quot;quoted', text)
@@ -226,13 +226,13 @@ class DiscoveryTests(unittest.TestCase):
             self.assertIn(entry["source"], manifest["sources"])
             self.assertLessEqual(entry["width"], manifest["sources"][entry["source"]]["width"])
         self.assertEqual(set(manifest["derivatives"]),
-                         {f"{name}-{width}.webp" for name in ("hero", *SCREENSHOTS)
-                          for width in ((960, 1920, 2560) if name == "hero" else (640, 960, 1280))})
+                         {f"{name}-{width}.webp" for name in SCREENSHOTS
+                          for width in (640, 960, 1280)})
 
     def test_stale_derivative_manifest_is_rejected(self):
         manifest = json.loads(MANIFEST.read_text())
-        manifest["sources"]["hero.png"]["sha256"] = "0" * 64
-        manifest["derivatives"]["hero-960.webp"]["sha256"] = "1" * 64
+        manifest["sources"]["home.png"]["sha256"] = "0" * 64
+        manifest["derivatives"]["home-960.webp"]["sha256"] = "1" * 64
         with tempfile.TemporaryDirectory() as directory:
             stale = Path(directory) / "manifest.json"
             stale.write_text(json.dumps(manifest))
@@ -246,24 +246,29 @@ class DiscoveryTests(unittest.TestCase):
         text = self.render()
         doc = Document(text)
         manifest = json.loads(MANIFEST.read_text())
-        checked = set()
+        checked, scene = set(), set()
         for tag, attrs in doc.elements:
             srcset = attrs.get("srcset")
             if not srcset:
                 continue
-            self.assertEqual(tag, "source")
-            self.assertEqual(attrs.get("type"), "image/webp")
-            self.assertTrue(attrs.get("sizes"))
+            # Screenshots are <picture>; the scene layers and the Deck are plain <img>.
+            self.assertIn(tag, ("source", "img"))
+            if tag == "source":
+                self.assertEqual(attrs.get("type"), "image/webp")
+            phone = "-phone.webp" in srcset
+            self.assertTrue(phone or attrs.get("sizes"))
             for candidate in srcset.split(","):
-                url, descriptor = candidate.strip().split()
-                self.assertTrue(descriptor.endswith("w"))
+                url, _, descriptor = candidate.strip().partition(" ")
+                self.assertTrue(phone or descriptor.endswith("w"))
                 path, _, query = url.partition("?")
                 local = self.out / path
                 self.assertTrue(local.is_file(), path)
                 digest = hashlib.sha256(local.read_bytes()).hexdigest()[:16]
                 self.assertEqual(query, f"v={digest}", path)
-                checked.add(local.name)
+                (checked if tag == "source" and "-phone" not in path else scene).add(local.name)
         self.assertEqual(checked, set(manifest["derivatives"]))
+        self.assertEqual(scene - {"apse-phone.webp", "nave-phone.webp"}, {f"{name}-{width}.webp" for name, width in (
+            ("apse", 1280), ("apse", 2560), ("nave", 1280), ("nave", 2560), ("deck", 1100), ("deck", 1600), ("deck", 2200))})
         for tag, attrs in doc.elements:
             if tag != "img" or ".png?v=" not in attrs.get("src", ""):
                 continue
@@ -271,18 +276,18 @@ class DiscoveryTests(unittest.TestCase):
             self.assertEqual(attrs["width"], str(images.png_size(self.out / path)[0]))
             self.assertEqual(attrs["height"], str(images.png_size(self.out / path)[1]))
             self.assertTrue(attrs.get("alt", "").strip())
-        # Above the fold: the hero artwork and its launcher preview load eagerly
-        # with high priority; the four below-fold screenshots stay lazy.
+        # Above the fold: the apse and the Deck load first, its first screen right after; the four other screenshots and the closing scene stay lazy.
         eager = [(attrs["src"], attrs.get("fetchpriority")) for tag, attrs in doc.elements
                  if tag == "img" and attrs.get("fetchpriority") == "high"]
-        self.assertEqual(len(eager), 2, eager)
-        self.assertTrue(all(path.startswith("assets/hero.png") or path.startswith("assets/discover.png")
-                            for path, _ in eager))
+        self.assertEqual([path.partition("?")[0] for path, _ in eager],
+                         ["assets/apse-2560.webp", "assets/deck-2200.webp"])
         lazy = [attrs["src"] for tag, attrs in doc.elements
                 if tag == "img" and attrs.get("loading") == "lazy"]
-        self.assertEqual(len(lazy), 4)
+        self.assertEqual(len([path for path in lazy if ".png" in path]), 4)
+        self.assertEqual(len(lazy), 6)
         self.assertTrue(all(attrs.get("decoding") == "async" for tag, attrs in doc.elements
-                            if tag == "img" and attrs.get("loading") == "lazy"))
+                            if tag == "img" and attrs.get("loading") == "lazy"
+                            and ".png" in attrs["src"]))
         # Full-size anchors still open the untouched PNG originals.
         anchors = [attrs["href"].partition("?")[0] for tag, attrs in doc.elements
                    if tag == "a" and ".png?v=" in attrs.get("href", "")]
@@ -391,6 +396,24 @@ class DiscoveryTests(unittest.TestCase):
             visible = text_content((self.out / "guides" / slug / "index.html").read_text())
             self.assertEqual([title for title in titles if title in visible], [], slug)
 
+    def test_motion_is_decoration_only(self):
+        """Spec 127: content, screenshots and links never depend on the motion file."""
+        text = self.render()
+        without_scripts = re.sub(r"(?is)<script\b.*?</script>", "", text)
+        for name in SCREENSHOTS:
+            self.assertEqual(without_scripts.count(f'href="assets/{name}.png?v='), 1, name)
+        self.assertEqual(without_scripts.count('class="tour-step"'), 5)
+        self.assertEqual(len(re.findall(r'<script[^>]+src="assets/site\.js\?v=[0-9a-f]{16}" defer>', text)), 1)
+        script = (self.out / "assets/site.js").read_text()
+        for forbidden in ("http", "fetch(", "gtag", "cookie", "localStorage", "innerHTML", "eval("):
+            self.assertNotIn(forbidden, script)
+        self.assertIn("prefers-reduced-motion: reduce", script)
+        css = (renderer.SITE / "style.css").read_text()
+        reduced = css[css.index("@media (prefers-reduced-motion: reduce)"):]
+        self.assertIn("animation: none !important", reduced)
+        # Scroll-linked motion is an enhancement: nothing is hidden where it is unsupported.
+        self.assertGreater(css.index("animation: rise"), css.index("@supports (animation-timeline: view())"))
+
     def test_indexnow_sends_only_sitemap_urls_with_the_served_key(self):
         self.render()
         module_spec = importlib.util.spec_from_file_location(
@@ -438,7 +461,7 @@ class DiscoveryTests(unittest.TestCase):
         self.assertEqual(output.count("\n"), 1, "one minified line")
         self.assertLess(len(output.encode()), len(source.encode()))
         for kept in (":focus-visible", "prefers-reduced-motion", "@font-face",
-                     "calc(100% - 40px)", 'url("Barlow-Regular.ttf")',
+                     "calc(100% - 40px)", 'url("Barlow-Regular.woff2")',
                      'url("Cookie-Regular.woff2")', "@media (max-width: 720px)"):
             self.assertIn(kept, output)
 

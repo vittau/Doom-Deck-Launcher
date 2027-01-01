@@ -25,11 +25,6 @@ MANIFEST = IMAGES / "manifest.json"
 FORMAT = 1
 # Source asset name (as published by the renderer) -> website delivery plan.
 PLAN = {
-    "hero.png": {
-        "source": "docs/design/logo/steam/hero.png",
-        "widths": (960, 1920, 2560),
-        "quality": 80,
-    },
     **{
         f"{name}.png": {
             "source": f"docs/screenshots/{name}.png",

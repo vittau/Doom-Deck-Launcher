@@ -1570,3 +1570,10 @@
     "dsda doom launcher" at position 8. Its missing-title warning is the plain-text
     Barlow-OFL.txt, so no fix is needed. Page changes now notify IndexNow.
   refs: [docs/specs/126-site-linux-and-guides.md, docs/decisions.md]
+- date: 2027-01-01
+  type: change
+  summary: >-
+    Website redesign: layered cathedral with scroll-linked motion, Valve's Steam Deck render showing
+    the launcher, a five-step tour, and guides in the same style. GPT-6.3 Astra (high) scored it 8.0
+    and then 8.6; the second round's findings were fixed afterwards. The owner approved the preview.
+  refs: [docs/specs/127-site-cathedral-journey.md, docs/reports/127-site-cathedral-journey.md, docs/decisions.md]

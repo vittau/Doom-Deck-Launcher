@@ -1,13 +1,13 @@
 @font-face {
   font-family: Barlow;
-  src: url("Barlow-Regular.ttf") format("truetype");
+  src: url("Barlow-Regular.woff2") format("woff2");
   font-style: normal;
   font-weight: 400;
   font-display: swap;
 }
 @font-face {
   font-family: Pirata;
-  src: url("PirataOne-Regular.ttf") format("truetype");
+  src: url("PirataOne-Regular.woff2") format("woff2");
   font-style: normal;
   font-weight: 400;
   font-display: swap;
@@ -34,7 +34,7 @@
 }
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 24px;
+  scroll-padding-top: 96px;
 }
 body {
   margin: 0;
@@ -78,7 +78,7 @@ h2 {
   font-family: Pirata, Georgia, serif;
 }
 h1 {
-  font-size: clamp(56px, 5.8vw, 88px);
+  font-size: clamp(54px, 5.1vw, 76px);
   letter-spacing: -0.02em;
 }
 h1 em {
@@ -96,14 +96,6 @@ h3 {
 .wrap {
   width: min(1240px, calc(100% - 96px));
   margin-inline: auto;
-}
-.site-header {
-  min-height: 100px;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 24px;
-  border-bottom: 1px solid var(--line);
 }
 .brand {
   display: inline-flex;
@@ -125,16 +117,12 @@ h3 {
   display: block;
   width: 88px;
   height: 36px;
-  overflow: hidden;
 }
-/* Reuse the app's outlined DDL lettering from its 330×128 horizontal master. */
+/* The app's outlined DDL lettering, without the dark panel of its horizontal master. */
 .brand-wordmark img {
-  position: absolute;
-  width: 165px;
-  height: 64px;
-  max-width: none;
-  left: -75px;
-  top: -14px;
+  display: block;
+  width: 100%;
+  height: 100%;
 }
 .brand-subtitle {
   font-size: 11px;
@@ -159,46 +147,10 @@ nav a {
   padding: 12px;
   background: var(--bone);
   color: var(--bg);
-  z-index: 10;
+  z-index: 30;
 }
 .skip:focus {
   top: 12px;
-}
-.hero {
-  position: relative;
-  isolation: isolate;
-  overflow: hidden;
-}
-.hero-art {
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  opacity: 0.8;
-}
-.hero-art picture,
-.hero-art img {
-  display: block;
-  width: 100%;
-  height: 100%;
-}
-.hero-art img {
-  object-fit: cover;
-}
-/* Keep the approved Ember Cathedral tint over the responsive preview. */
-.hero-art::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background:
-    linear-gradient(90deg, #120c0df2, #120c0d70),
-    linear-gradient(0deg, #120c0d, transparent 70%);
-}
-.hero-grid {
-  display: grid;
-  grid-template-columns: 1fr 1.12fr;
-  gap: 54px;
-  align-items: center;
-  padding-block: 70px 64px;
 }
 .eyebrow {
   text-transform: uppercase;
@@ -273,56 +225,8 @@ nav a {
 figure {
   margin: 0;
 }
-.hero-screen {
-  margin-right: -30px;
-  transform: rotate(-1deg);
-}
-.hero-screen > a {
-  display: block;
-  border: 1px solid #c69a6b;
-  padding: 6px;
-  background: #251b18;
-  box-shadow: 0 18px 60px #000a;
-}
-.window-label {
-  font-size: 12px;
-  color: #dec3a3;
-  letter-spacing: 0.04em;
-  display: flex;
-  gap: 8px;
-  align-items: center;
-  padding-bottom: 12px;
-}
-.window-label > span:last-child {
-  margin-left: auto;
-  font-size: 10px;
-  letter-spacing: 0.12em;
-}
-.hero-screen figcaption {
-  color: var(--muted);
-  font-size: 12px;
-  margin-top: 14px;
-  text-align: center;
-}
-.promise-bar {
-  border-block: 1px solid var(--line);
-  background: #20171880;
-}
-.promise-bar .wrap {
-  display: flex;
-  justify-content: space-around;
-  gap: 20px;
-  padding-block: 19px;
-  color: #d9c4ad;
-  font-size: 16px;
-}
-.promise-bar span:before {
-  content: "✦";
-  color: var(--bronze);
-  margin-right: 16px;
-}
 .section {
-  padding-block: 76px;
+  padding-block: 84px;
 }
 .section-heading {
   display: flex;
@@ -359,30 +263,6 @@ figure {
 .features p,
 .details-grid p {
   color: var(--muted);
-}
-.screens {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 28px;
-}
-.screens img {
-  border: 1px solid #805c42;
-  padding: 4px;
-  background: #281b17;
-}
-.screens a {
-  display: block;
-}
-.screens figcaption {
-  margin-top: 12px;
-  font-size: 16px;
-  color: var(--muted);
-}
-.screens figcaption span {
-  color: #dfb987;
-  font-size: 11px;
-  letter-spacing: 0.12em;
-  margin-right: 12px;
 }
 .caption {
   font-size: 13px;
@@ -472,6 +352,18 @@ pre {
   line-height: 1.6;
   font-size: 15px;
 }
+.install-grid > *,
+.steps li {
+  min-width: 0;
+}
+.steps pre {
+  max-width: 100%;
+  margin: 0 0 16px;
+  padding: 12px 14px;
+}
+.steps pre code {
+  user-select: all;
+}
 pre code {
   overflow-wrap: normal;
   font-size: inherit;
@@ -481,22 +373,6 @@ pre code {
   grid-template-columns: 1fr 1fr;
   gap: 54px;
   margin-bottom: 24px;
-}
-.qa-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 30px 54px;
-}
-.qa-grid article {
-  border-top: 1px solid var(--line);
-  padding-top: 22px;
-}
-.qa-grid h3 {
-  color: #f1c88b;
-}
-.qa-grid p {
-  color: var(--muted);
-  margin-bottom: 0;
 }
 .text-link {
   min-height: 44px;
@@ -574,11 +450,21 @@ footer > p {
   max-width: 1080px;
   color: #bca699;
 }
-.guides {
-  padding-top: 0;
+/* Guides open on the same cathedral, dimmed to the right of the title. */
+.guide-page {
+  background:
+    linear-gradient(0deg, #120c0d 2%, #120c0d00 78%) 0 0 / 100% 640px no-repeat,
+    linear-gradient(90deg, #120c0d 34%, #120c0d59 78%, #120c0d8c) 0 0 / 100% 640px no-repeat,
+    url("apse-1280.webp") calc(76vw - 991px) 0 / 1982px 640px no-repeat,
+    var(--bg);
 }
 .guide > * {
   max-width: 760px;
+}
+h1,
+h2,
+h3 {
+  text-wrap: balance;
 }
 .guide h1 {
   font-size: clamp(42px, 4.6vw, 64px);
@@ -660,28 +546,775 @@ footer > nav {
 .footer-top nav a {
   font-size: 15px;
 }
-@media (min-width: 1500px) {
-  .hero-grid {
-    padding-block: 90px;
+/* --- Header: clear over the nave, then a thin bronze-edged bar ------------------ */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: var(--bg);
+  border-bottom: 1px solid var(--line);
+}
+.site-header > .wrap {
+  min-height: 76px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 24px;
+}
+.site-header nav a {
+  position: relative;
+}
+.site-header nav a::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 8px;
+  height: 2px;
+  background: var(--focus);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.25s ease;
+}
+.site-header nav a:hover::after {
+  transform: scaleX(1);
+}
+.compass {
+  position: relative;
+  width: 52px;
+  height: 52px;
+}
+.compass img {
+  position: absolute;
+  inset: 0;
+}
+/* --- The cathedral: three depths in one stage, centred on the apse -------------- */
+.journey {
+  --apse: 69%;
+  --deck: min(100vw - 622px, 860px);
+  position: relative;
+  margin-top: -77px;
+  overflow: clip;
+}
+.scene {
+  position: absolute;
+  top: 0;
+  left: var(--apse);
+  height: max(100vh, 700px);
+  width: max(145vw, 318vh, 2230px);
+  overflow: clip;
+  transform: translateX(-50%);
+  z-index: -2;
+}
+.depth-far,
+.depth-near {
+  position: absolute;
+  inset: auto 0 0;
+  aspect-ratio: 3840 / 1240;
+  transform-origin: 50% 62%;
+}
+.scene img.apse,
+.scene img.nave {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.rose {
+  position: absolute;
+  left: 46.31%;
+  top: 16.97%;
+  width: 7.38%;
+  height: auto;
+  animation: turn 150s linear infinite;
+}
+.rose-glow {
+  position: absolute;
+  left: 38%;
+  top: -6%;
+  width: 24%;
+  aspect-ratio: 1;
+  background: radial-gradient(closest-side, #ffb45a66, #e2703a2e 45%, transparent);
+  animation: breathe 7s ease-in-out infinite;
+}
+.fire-glow {
+  position: absolute;
+  top: 48%;
+  width: 17%;
+  aspect-ratio: 1;
+  translate: -50% 0;
+  background: radial-gradient(closest-side, #ff9a4570, #e2703a26 50%, transparent);
+  animation: flicker 2.7s steps(1, end) infinite;
+  transition: opacity 0.2s;
+}
+.fire-glow.left,
+.flame.left {
+  left: 33.85%;
+}
+.fire-glow.right,
+.flame.right {
+  left: 66.15%;
+  animation-delay: -1.1s;
+}
+.flame {
+  position: absolute;
+  top: 70.3%;
+  width: 2.49%;
+  translate: -50% 0;
+  overflow: visible;
+}
+.flame img {
+  display: block;
+  width: 100%;
+  transform-origin: 50% 94%;
+  animation: lick 0.85s ease-in-out infinite alternate;
+}
+.flame img + img {
+  position: absolute;
+  inset: 0;
+  animation-duration: 0.55s;
+  animation-delay: -0.2s;
+}
+.flame.right img {
+  animation-direction: alternate-reverse;
+}
+.embers {
+  position: absolute;
+  top: 0;
+  left: calc(var(--apse) - 50vw);
+  width: 100vw;
+  height: max(100vh, 700px);
+  z-index: -1;
+  pointer-events: none;
+}
+/* Shade for the lettering, and the floor dissolving into the page. */
+.journey::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: calc(max(100vh, 700px) + 1px);
+  z-index: -1;
+  background:
+    linear-gradient(90deg, #120c0dee, #120c0dcc 30%, #120c0d00 56%),
+    linear-gradient(0deg, #120c0d, #120c0d00 22%);
+}
+.journey-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 510px) 1fr;
+  column-gap: 40px;
+}
+.hero {
+  min-height: max(100vh, 700px);
+  padding-block: 100px 24px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+}
+.hero .download-note,
+.hero .release {
+  color: #d3bfae;
+}
+/* --- The Deck --------------------------------------------------------------- */
+.deck-column {
+  grid-column: 2;
+  grid-row: 1;
+}
+.tour {
+  grid-column: 1 / -1;
+}
+/* With the motion script the Deck stays beside the tour and shows each step's screen. */
+.live .deck-column {
+  grid-row: 1 / span 2;
+}
+.live .tour {
+  grid-column: 1;
+}
+/* The lettering stays above the Deck's shadow. */
+.hero,
+.tour {
+  position: relative;
+  z-index: 1;
+}
+.deck-stage {
+  position: sticky;
+  top: calc(61vh - var(--deck) * 0.2);
+  width: var(--deck);
+  margin: calc(61vh - var(--deck) * 0.2) 0 16vh calc((100% - var(--deck)) / 2 + 12px);
+}
+/* Darkness around the console: it separates the Deck from the busy stonework. */
+.deck-stage::before {
+  content: "";
+  position: absolute;
+  inset: -34% -16% -46%;
+  z-index: -1;
+  background: radial-gradient(closest-side, #0b0708f5 48%, #0b0708c9 66%, #0b070866 84%, transparent);
+}
+.deck {
+  position: relative;
+  aspect-ratio: 2288 / 912;
+}
+.deck-note {
+  position: relative;
+  margin: calc(var(--deck) * 0.035) 0 0;
+  text-align: center;
+  font-size: 13px;
+  color: #cbb5a4;
+  text-shadow: 0 1px 8px #120c0d, 0 0 3px #120c0d;
+}
+/* A faint rose window glows behind the Deck once the nave is out of sight. */
+html:not(.live) .halo {
+  display: none;
+}
+.halo {
+  position: sticky;
+  display: block;
+  top: calc(61vh - var(--deck) * 0.5);
+  width: var(--deck);
+  height: var(--deck);
+  margin: 0 0 calc(var(--deck) * -1) calc((100% - var(--deck)) / 2 + 12px);
+  z-index: -1;
+  background:
+    radial-gradient(closest-side, #e2703a3d, #b8402a1a 55%, transparent),
+    url("rose.svg") center / 92% no-repeat;
+  opacity: 0;
+}
+.deck-body,
+.deck-light {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+/* The image carries Valve's own soft shadow, so it is larger than the console. */
+.deck-body {
+  left: -15.56%;
+  top: -26.32%;
+  width: 131.12%;
+  height: 171.05%;
+  max-width: none;
+}
+/* Warm light from the rose window on the shell, never on the screen. */
+.deck-light {
+  background: linear-gradient(180deg, #ffa04d2b, #e2703a0a 16%, transparent 32%, transparent 86%, #e2703a1f);
+  mix-blend-mode: screen;
+  -webkit-mask: url("deck-shell-900.webp") 0 0 / 100% 100%;
+  mask: url("deck-shell-900.webp") 0 0 / 100% 100%;
+}
+/* The panel sits behind the shell and 1px under the bezel, so no seam can show. */
+.deck-screen {
+  position: absolute;
+  left: 24.07%;
+  top: 9.67%;
+  width: 51.86%;
+  height: 81.54%;
+  overflow: hidden;
+  background: #120c0d;
+}
+.deck-screen a {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  visibility: hidden;
+  transform: scale(1.035);
+  transition:
+    opacity 0.45s ease,
+    transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1),
+    visibility 0s 0.45s;
+}
+.deck-screen a.on {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  transition-delay: 0s;
+}
+.deck-screen img {
+  width: 100%;
+  height: 100%;
+}
+.cue {
+  position: absolute;
+  translate: -50% -50%;
+  width: 4.1%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  opacity: 0;
+  box-shadow:
+    0 0 0 2px var(--focus),
+    0 0 18px 4px #ffb45a99;
+  transition: opacity 0.35s;
+}
+.cue-pad {
+  left: 5.16%;
+  top: 16.45%;
+  width: 8.4%;
+  border-radius: 24%;
+}
+.cue-a {
+  left: 94.67%;
+  top: 23.90%;
+}
+.cue-b {
+  left: 97.64%;
+  top: 16.67%;
+}
+.deck[data-cue="pad"] .cue-pad,
+.deck[data-cue="a"] .cue-a,
+.deck[data-cue="b"] .cue-b {
+  opacity: 1;
+  animation: cue 1.8s ease-in-out infinite;
+}
+.deck-screen a:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: -4px;
+}
+/* --- The tour ------------------------------------------------------------------ */
+.tour-intro {
+  padding-top: 12vh;
+}
+.tour-intro h2 {
+  margin-bottom: 20px;
+}
+.tour-intro p:last-child,
+.tour-step p {
+  color: var(--muted);
+  font-size: 19px;
+}
+.tour-step {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.tour-step h3 {
+  font-family: Pirata, Georgia, serif;
+  font-size: clamp(32px, 3vw, 42px);
+  line-height: 1.1;
+}
+.live .tour-step {
+  min-height: clamp(300px, 46vh, 480px);
+  opacity: 0.72;
+  transition: opacity 0.5s;
+}
+.tour-intro p:last-child {
+  max-width: 620px;
+}
+.live .tour-intro p:last-child,
+.live .tour-step p {
+  max-width: 450px;
+}
+.live .tour .caption {
+  max-width: 450px;
+  margin-bottom: 44px;
+}
+.live .tour-step.on {
+  opacity: 1;
+}
+.live .tour-step .feature-number {
+  color: #dfb987;
+  transition: color 0.5s;
+}
+.live .tour-step.on .feature-number {
+  color: var(--focus);
+}
+.live .tour-shot {
+  display: none;
+}
+.tour-shot {
+  margin-top: 10px;
+}
+.tour-shot img {
+  border: 1px solid #805c42;
+  padding: 4px;
+  background: #281b17;
+}
+/* Without it, each step keeps its own screenshot. */
+@media (min-width: 1151px) {
+  html:not(.live) .tour-step {
+    display: grid;
+    grid-template-columns: 1fr 1.25fr;
+    column-gap: 56px;
+    align-content: center;
+    padding-block: 34px;
   }
-  .hero-screen {
-    margin-right: -40px;
+  html:not(.live) .tour-step > * {
+    grid-column: 1;
+    margin-block: 0 14px;
+  }
+  html:not(.live) .tour-shot {
+    grid-column: 2;
+    grid-row: 1 / span 4;
+  }
+}
+.feature-number {
+  display: block;
+  color: var(--bronze);
+  font-size: 12px;
+  letter-spacing: 0.15em;
+  margin-bottom: 18px;
+}
+/* --- Buttons: an ember crosses the brass ---------------------------------------- */
+.button {
+  position: relative;
+  overflow: hidden;
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+.button::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(105deg, transparent 38%, #fff6dcb3 50%, transparent 62%);
+  transform: translateX(-110%);
+}
+.button:hover {
+  transform: translateY(-2px);
+  box-shadow:
+    inset 0 0 0 3px #e5bf842e,
+    0 10px 34px #e2703a59;
+}
+.button:hover::after {
+  transform: translateX(110%);
+  transition: transform 0.65s ease;
+}
+/* Dogtooth moulding, as on the great arch. */
+.moulding {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 9px;
+  background: conic-gradient(from 135deg at 50% 0, #a97b52 90deg, transparent 0) 50% 0 / 18px 9px;
+  opacity: 0.75;
+}
+/* --- Install: carved wall, window light, and a fuse through the steps ------------ */
+.install-section {
+  position: relative;
+  overflow: clip;
+  isolation: isolate;
+  background: #1a1011;
+  border-block: 1px solid #6b4a37;
+}
+.install-section::before {
+  content: "";
+  position: absolute;
+  inset: -12% 0;
+  z-index: -2;
+  background:
+    linear-gradient(#1a1011e0, #1a1011b8 50%, #1a1011eb),
+    url("wall.webp") center / 900px;
+}
+.install-section::after {
+  content: "";
+  position: absolute;
+  inset: 0 -20%;
+  z-index: -1;
+  background:
+    linear-gradient(104deg, transparent 20%, #f08a3c1f 26%, #f08a3c12 33%, transparent 37%),
+    linear-gradient(104deg, transparent 42%, #c8452b2b 47%, #c8452b17 55%, transparent 59%),
+    linear-gradient(104deg, transparent 64%, #ffd0781a 69%, #ffd07810 75%, transparent 79%);
+}
+.steps {
+  position: relative;
+}
+.steps li::before {
+  background: #1a1011;
+}
+.steps li:not(:last-child)::after {
+  background: linear-gradient(#ffd078, #e2703a);
+  box-shadow: 0 0 10px #e2703a;
+  transform-origin: top;
+}
+/* --- Guides: the launcher's own cards and focus ring ------------------------------ */
+.guide-cards {
+  gap: 28px;
+  margin-bottom: 0;
+}
+.guide-cards article {
+  position: relative;
+  padding: 30px 28px 18px;
+  border: 1px solid #805c42;
+  background: linear-gradient(160deg, #2a1c1a, #1b1213);
+  box-shadow:
+    inset 0 0 0 5px #1b1213,
+    inset 0 0 0 6px #574034;
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease;
+}
+.guide-cards a {
+  text-decoration: none;
+}
+.guide-cards a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+.guide-cards article:hover,
+.guide-cards article:focus-within {
+  transform: translateY(-4px);
+  box-shadow:
+    inset 0 0 0 5px #1b1213,
+    inset 0 0 0 6px #574034,
+    0 0 0 3px var(--focus),
+    0 16px 40px #0009;
+}
+/* --- Questions ------------------------------------------------------------------- */
+.qa-list details {
+  border-block: 0;
+  border-top: 1px solid var(--line);
+  interpolate-size: allow-keywords;
+}
+.qa-list details:last-child {
+  border-bottom: 1px solid var(--line);
+}
+.qa-list summary {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 24px;
+  list-style: none;
+}
+.qa-list summary::-webkit-details-marker {
+  display: none;
+}
+.qa-list summary h3 {
+  margin: 0;
+  font-size: 22px;
+}
+.qa-list summary::after {
+  content: "✦";
+  color: var(--bronze);
+  transition: rotate 0.35s ease, color 0.35s;
+}
+.qa-list details[open] summary::after {
+  rotate: 135deg;
+  color: var(--focus);
+}
+.qa-list summary:hover {
+  color: var(--focus);
+}
+.qa-list details p {
+  max-width: 760px;
+  color: var(--muted);
+  padding-bottom: 12px;
+}
+.qa-list details::details-content {
+  height: 0;
+  overflow: clip;
+  transition:
+    height 0.35s ease,
+    content-visibility 0.35s allow-discrete;
+}
+.qa-list details[open]::details-content {
+  height: auto;
+}
+/* --- Closing: back in the nave -------------------------------------------------- */
+.closing {
+  --apse: 50%;
+  position: relative;
+  overflow: clip;
+  isolation: isolate;
+  min-height: 720px;
+  display: grid;
+  align-items: end;
+  text-align: center;
+  padding-bottom: 76px;
+}
+.closing .scene,
+.closing .embers {
+  height: 720px;
+}
+.closing .scene {
+  width: max(100vw, 2230px);
+}
+.closing::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(#120c0d, #120c0d00 24%),
+    linear-gradient(0deg, #120c0d 3%, #120c0dcc 26%, #120c0d00 52%);
+}
+.closing h2 {
+  font-size: clamp(44px, 5vw, 68px);
+  margin-bottom: 12px;
+}
+footer {
+  border-top: 0;
+}
+/* --- Motion ------------------------------------------------------------------- */
+@keyframes turn {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes breathe {
+  50% {
+    opacity: 0.55;
+    transform: scale(1.07);
+  }
+}
+@keyframes flicker {
+  0%, 100% { opacity: 0.9; }
+  12% { opacity: 0.68; }
+  21% { opacity: 1; }
+  38% { opacity: 0.78; }
+  47% { opacity: 0.95; }
+  61% { opacity: 0.62; }
+  74% { opacity: 1; }
+  88% { opacity: 0.8; }
+}
+@keyframes lick {
+  from {
+    transform: scale(1.04, 0.86) skewX(3deg);
+  }
+  to {
+    transform: scale(0.95, 1.14) skewX(-4deg);
+  }
+}
+@keyframes cue {
+  50% {
+    opacity: 0.45;
+  }
+}
+@keyframes kindle {
+  from {
+    opacity: 0.2;
+  }
+}
+@keyframes walk-near {
+  to {
+    transform: scale(1.34);
+  }
+}
+@keyframes walk-far {
+  to {
+    transform: scale(1.1);
+  }
+}
+@keyframes rise {
+  from {
+    opacity: 0;
+    translate: 0 34px;
+  }
+}
+@keyframes burn {
+  from {
+    transform: scaleY(0);
+  }
+}
+@keyframes ignite {
+  from {
+    color: #8a6a4c;
+    border-color: #4a3528;
+    box-shadow: none;
+  }
+  to {
+    color: #fff3d2;
+    border-color: #ffd078;
+    box-shadow: 0 0 22px #e2703a8c;
+  }
+}
+@keyframes drift {
+  from {
+    transform: translateX(-9%);
+  }
+  to {
+    transform: translateX(9%);
+  }
+}
+@keyframes wall {
+  from {
+    transform: translateY(-5%);
+  }
+  to {
+    transform: translateY(5%);
+  }
+}
+@keyframes dawn {
+  to {
+    opacity: 0.13;
+  }
+}
+@keyframes bar {
+  from {
+    background: transparent;
+    border-color: transparent;
+  }
+  60%,
+  to {
+    background: #120c0d;
+    border-color: var(--line);
+  }
+}
+.scene {
+  animation: kindle 1.8s cubic-bezier(0.3, 0, 0.3, 1) both;
+}
+/* Scroll-driven parts run off the main thread; without support the page is simply still. */
+@supports (animation-timeline: view()) {
+  .site-header:not(.plain) {
+    animation: bar linear both;
+    animation-timeline: scroll(root);
+    animation-range: 4px 110px;
+  }
+  .compass-star {
+    animation: turn linear both;
+    animation-timeline: scroll(root);
+  }
+  .journey .depth-near {
+    animation: walk-near linear both;
+    animation-timeline: scroll(root);
+    animation-range: 0 100vh;
+  }
+  .journey .depth-far {
+    animation: walk-far linear both;
+    animation-timeline: scroll(root);
+    animation-range: 0 100vh;
+  }
+  .halo {
+    animation: dawn linear both;
+    animation-timeline: scroll(root);
+    animation-range: 60vh 130vh;
+  }
+  .section-heading,
+  .install-intro,
+  .guide-cards article,
+  .details-grid article,
+  .closing .wrap {
+    animation: rise linear both;
+    animation-timeline: view();
+    animation-range: entry 5% entry 75%;
+  }
+  .guide-cards article:nth-child(2) {
+    animation-range: entry 15% entry 90%;
+  }
+  .guide-cards article:nth-child(3) {
+    animation-range: entry 25% entry 105%;
+  }
+  .steps li::before {
+    animation: ignite linear both;
+    animation-timeline: view();
+    animation-range: cover 28% cover 42%;
+  }
+  .steps li:not(:last-child)::after {
+    animation: burn linear both;
+    animation-timeline: view();
+    animation-range: cover 34% cover 62%;
+  }
+  .install-section::before {
+    animation: wall linear both;
+    animation-timeline: view();
+  }
+  .install-section::after {
+    animation: drift linear both;
+    animation-timeline: view();
   }
 }
 @media (max-width: 1050px) {
+  .guide-page {
+    background: linear-gradient(0deg, #120c0d, #120c0dc7) 0 0 / 100% 420px no-repeat,
+      url("apse-1280.webp") calc(50vw - 650px) 0 / 1300px 420px no-repeat,
+      var(--bg);
+  }
   .wrap {
     width: calc(100% - 56px);
-  }
-  .hero-grid {
-    gap: 30px;
-    grid-template-columns: 1fr 1fr;
-  }
-  h1 {
-    font-size: 62px;
-  }
-  .hero-screen {
-    margin-right: 0;
-    transform: none;
   }
   .lead {
     font-size: 19px;
@@ -695,9 +1328,6 @@ footer > nav {
   .features {
     gap: 24px;
   }
-  .window-label > span:last-child {
-    display: none;
-  }
   .footer-top {
     align-items: start;
   }
@@ -707,15 +1337,86 @@ footer > nav {
     justify-content: end;
   }
 }
+@media (max-width: 1150px) {
+  .journey {
+    --apse: 50%;
+    --deck: min(96vw, 760px);
+  }
+  .scene,
+  .embers {
+    height: 560px;
+  }
+  .scene {
+    width: 1734px;
+  }
+  .journey::before {
+    height: 561px;
+    background: linear-gradient(0deg, #120c0d, #120c0d00 46%);
+  }
+  .journey-grid {
+    display: flex;
+    flex-direction: column;
+  }
+  .deck-column {
+    order: -1;
+    padding-top: clamp(184px, 26vw, 225px);
+  }
+  .deck-stage {
+    position: relative;
+    top: 0;
+    margin: 0;
+    left: 50%;
+    translate: -50% 0;
+  }
+  .deck-note {
+    margin-top: 8px;
+  }
+  .halo {
+    display: none;
+  }
+  .hero {
+    min-height: 0;
+    padding-block: 34px 20px;
+  }
+  .tour-intro {
+    padding-top: 40px;
+  }
+  .tour-step {
+    padding-block: 34px;
+  }
+}
 @media (max-width: 720px) {
+  html {
+    scroll-padding-top: 80px;
+  }
+  .site-header > .wrap {
+    min-height: 64px;
+    gap: 12px;
+  }
+  .site-header nav a[href="#inside"],
+  .site-header nav span {
+    display: none;
+  }
+  .compass,
+  .compass img {
+    width: 44px;
+    height: 44px;
+  }
+  .journey {
+    margin-top: -65px;
+  }
+  .hero {
+    padding-top: 26px;
+  }
+  .hero .eyebrow {
+    display: none;
+  }
+  .hero .lead {
+    font-size: 18px;
+    margin-block: 16px 22px;
+  }
   .wrap {
     width: calc(100% - 40px);
-  }
-  .site-header {
-    min-height: 86px;
-    gap: 12px;
-    flex-wrap: wrap;
-    padding-block: 16px;
   }
   .site-header nav {
     gap: 4px 12px;
@@ -724,33 +1425,11 @@ footer > nav {
   .site-header nav a {
     font-size: 16px;
   }
-  .hero-grid {
-    grid-template-columns: 1fr;
-    padding-block: 42px;
-    gap: 32px;
-  }
-  .hero-copy {
-    max-width: 540px;
-  }
   h1 {
-    font-size: 64px;
+    font-size: clamp(46px, 14vw, 64px);
   }
   .lead {
     font-size: 20px;
-  }
-  .hero-screen {
-    max-width: 600px;
-  }
-  .hero-screen figcaption {
-    text-align: left;
-  }
-  .promise-bar .wrap {
-    flex-direction: column;
-    gap: 10px;
-    padding-block: 20px;
-  }
-  .promise-bar span:before {
-    margin-right: 12px;
   }
   .section {
     padding-block: 48px;
@@ -766,11 +1445,9 @@ footer > nav {
     margin-top: 20px;
   }
   .features,
-  .screens,
   .install-grid,
-  .details-grid,
-  .qa-grid {
-    grid-template-columns: 1fr;
+  .details-grid {
+    grid-template-columns: minmax(0, 1fr);
     gap: 26px;
   }
   .features {
@@ -808,9 +1485,6 @@ footer > nav {
   }
 }
 @media (max-width: 370px) {
-  h1 {
-    font-size: 54px;
-  }
   .button {
     font-size: 19px;
     padding-inline: 18px;
@@ -819,8 +1493,32 @@ footer > nav {
     width: calc(100% - 32px);
   }
 }
+@media (max-width: 1150px) and (max-height: 500px) {
+  .deck-column {
+    padding-top: 84px;
+  }
+}
+@media (max-width: 600px) {
+  .scene img.apse,
+  .scene img.nave {
+    left: 30%;
+    width: 40%;
+  }
+}
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+  .qa-list details::details-content {
+    transition: none !important;
+  }
+  .halo {
+    display: none;
   }
 }
