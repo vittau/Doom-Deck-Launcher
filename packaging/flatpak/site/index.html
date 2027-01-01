@@ -66,7 +66,7 @@
           ><span class="compass" aria-hidden="true"><img src="assets/compass-frame.svg" alt="DoomDeckLauncher emblem" width="52" height="52"
          ><img class="compass-star" src="assets/compass-star.svg" alt="Compass star" width="52" height="52"></span
           ><span class="brand-copy"><span class="brand-wordmark" aria-hidden="true"><img
-          src="assets/horizontal.svg" alt="DoomDeckLauncher wordmark" width="165" height="64"
+          src="assets/wordmark.svg" alt="DoomDeckLauncher wordmark" width="88" height="36"
        ></span><span class="brand-subtitle">DoomDeckLauncher</span></span></a
         >
         <nav aria-label="Main navigation">
@@ -120,6 +120,9 @@
               Downloads a .flatpakref · Steam Deck: open it with Discover in
               Desktop Mode
             </p>
+            <a class="quiet-link" href="#install"
+              >See the setup steps <span aria-hidden="true">↓</span></a
+            >
             <p class="release">
               <span class="status-dot" aria-hidden="true"></span> Experimental ·
               v@@VERSION@@ · Published <time datetime="@@DATE@@">@@DATE@@</time>
@@ -142,9 +145,6 @@
                ><span class="bmc-btn-text">Donate</span></a
               >
             </div>
-            <a class="quiet-link" href="#install"
-              >See the setup steps <span aria-hidden="true">↓</span></a
-            >
           </div>
           </section>
           <div class="deck-column">
@@ -156,11 +156,11 @@
                 ><source
                   type="image/webp"
                   srcset="assets/discover-640.webp?v=@@DISCOVER_640_HASH@@ 640w, assets/discover-960.webp?v=@@DISCOVER_960_HASH@@ 960w, assets/discover-1280.webp?v=@@DISCOVER_1280_HASH@@ 1280w"
-                  sizes="(max-width: 720px) calc(100vw - 40px), (max-width: 1050px) 640px, 500px"
-               ><img src="assets/discover.png?v=@@DISCOVER_HASH@@" width="1280" height="800" fetchpriority="high"
+                  sizes="(max-width: 1150px) 50vw, 440px"
+               ><img src="assets/discover.png?v=@@DISCOVER_HASH@@" width="1280" height="800"
                 alt="The launcher’s Discover view, with community mapset cards, the category strip, the catalog source date and controller prompts."
              ></picture></a></div>
-              <img class="deck-body" srcset="assets/deck-1100.webp?v=@@DECK_1100_HASH@@ 1100w, assets/deck-2200.webp?v=@@DECK_2200_HASH@@ 2200w" sizes="(max-width: 1150px) 126vw, 75vw"
+              <img class="deck-body" srcset="assets/deck-1100.webp?v=@@DECK_1100_HASH@@ 1100w, assets/deck-1600.webp?v=@@DECK_1600_HASH@@ 1600w, assets/deck-2200.webp?v=@@DECK_2200_HASH@@ 2200w" sizes="(max-width: 1150px) 126vw, 75vw"
                 src="assets/deck-2200.webp?v=@@DECK_2200_HASH@@" width="3000" height="1560" alt="Steam Deck running DoomDeckLauncher" fetchpriority="high">
               <span class="deck-light" aria-hidden="true"></span>
               <span class="cue cue-pad" aria-hidden="true"></span><span class="cue cue-a" aria-hidden="true"></span><span class="cue cue-b" aria-hidden="true"></span>
@@ -174,8 +174,8 @@
               <h2 id="inside-title">Find your next obsession.</h2>
               <p>
                 DoomDeckLauncher collects community DOOM mapsets in one library.
-                Browse the catalog, choose a setup and keep your adventures
-                together.
+                Browse and install WADs and megawads, review their load order
+                and play them with DSDA-Doom, all from your controller.
               </p>
             </div>
             <article class="tour-step" data-cue="pad">
@@ -192,7 +192,7 @@
                 ><source
                   type="image/webp"
                   srcset="assets/mapset-detail-640.webp?v=@@MAPSET_DETAIL_640_HASH@@ 640w, assets/mapset-detail-960.webp?v=@@MAPSET_DETAIL_960_HASH@@ 960w, assets/mapset-detail-1280.webp?v=@@MAPSET_DETAIL_1280_HASH@@ 1280w"
-                  sizes="(max-width: 720px) calc(100vw - 40px), (max-width: 1050px) 640px, 500px"
+                  sizes="(max-width: 1150px) calc(100vw - 40px), 640px"
                ><img src="assets/mapset-detail.png?v=@@MAPSET_DETAIL_HASH@@" width="1280" height="800" loading="lazy" decoding="async"
                 alt="Mapset detail with author, description, base game requirement, tags and favorite."
              ></picture></a></figure>
@@ -206,7 +206,7 @@
                 ><source
                   type="image/webp"
                   srcset="assets/play-setup-640.webp?v=@@PLAY_SETUP_640_HASH@@ 640w, assets/play-setup-960.webp?v=@@PLAY_SETUP_960_HASH@@ 960w, assets/play-setup-1280.webp?v=@@PLAY_SETUP_1280_HASH@@ 1280w"
-                  sizes="(max-width: 720px) calc(100vw - 40px), (max-width: 1050px) 640px, 500px"
+                  sizes="(max-width: 1150px) calc(100vw - 40px), 640px"
                ><img src="assets/play-setup.png?v=@@PLAY_SETUP_HASH@@" width="1280" height="800" loading="lazy" decoding="async"
                 alt="Play setup with optional components, skill, pistol start and content load order."
              ></picture></a></figure>
@@ -220,7 +220,7 @@
                 ><source
                   type="image/webp"
                   srcset="assets/audio-settings-640.webp?v=@@AUDIO_SETTINGS_640_HASH@@ 640w, assets/audio-settings-960.webp?v=@@AUDIO_SETTINGS_960_HASH@@ 960w, assets/audio-settings-1280.webp?v=@@AUDIO_SETTINGS_1280_HASH@@ 1280w"
-                  sizes="(max-width: 720px) calc(100vw - 40px), (max-width: 1050px) 640px, 500px"
+                  sizes="(max-width: 1150px) calc(100vw - 40px), 640px"
                ><img src="assets/audio-settings.png?v=@@AUDIO_SETTINGS_HASH@@" width="1280" height="800" loading="lazy" decoding="async"
                 alt="Audio settings with the default MIDI soundfont selected and an optional Arachno download."
              ></picture></a></figure>
@@ -234,7 +234,7 @@
                 ><source
                   type="image/webp"
                   srcset="assets/home-640.webp?v=@@HOME_640_HASH@@ 640w, assets/home-960.webp?v=@@HOME_960_HASH@@ 960w, assets/home-1280.webp?v=@@HOME_1280_HASH@@ 1280w"
-                  sizes="(max-width: 720px) calc(100vw - 40px), (max-width: 1050px) 640px, 500px"
+                  sizes="(max-width: 1150px) calc(100vw - 40px), 640px"
                ><img src="assets/home.png?v=@@HOME_HASH@@" width="1280" height="800" loading="lazy" decoding="async"
                 alt="Home view with recently played mapsets and controller navigation."
              ></picture></a></figure>
@@ -274,7 +274,7 @@
               ><span aria-hidden="true">↓</span> Install on Deck or Linux</a
             >
             <p class="download-note">
-              Signed Flatpak · Experimental channel
+              Signed Flatpak · Experimental channel · Needs Flatpak 1.16 or newer
             </p>
           </div>
           <ol class="steps">
@@ -294,10 +294,10 @@
               <p>
                 In Steam, choose <strong>Games → Add a Non-Steam Game</strong>.
                 Select DoomDeckLauncher if listed. Otherwise browse to
-                <code>/usr/bin/flatpak</code> and set launch options to
-                <code>run @@APP_ID@@</code>. Rename the shortcut to
-                DoomDeckLauncher.
+                <code>/usr/bin/flatpak</code>, rename the shortcut to
+                DoomDeckLauncher and set its launch options to:
               </p>
+              <pre tabindex="0"><code>run @@APP_ID@@</code></pre>
               <p>
                 In Properties → Compatibility, leave
                 <strong>Force a compatibility tool</strong> off (tool: none).

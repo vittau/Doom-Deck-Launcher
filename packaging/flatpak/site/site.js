@@ -1,13 +1,14 @@
 /* Website motion (spec 127). Everything here is decoration: without this file, or with
    reduced motion, every word, screenshot and link is still on the page. */
 (function () {
-  var still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var still = matchMedia('(prefers-reduced-motion: reduce)');
 
   /* The Deck follows the tour: each step lends its screenshot to the Deck's screen. */
   var deck = document.querySelector('.deck');
   var screen = document.querySelector('.deck-screen');
   var steps = Array.prototype.slice.call(document.querySelectorAll('.tour-step'));
   var wide = matchMedia('(min-width: 1151px)');
+  function live() { return wide.matches && !still.matches; }
   var shots = steps.map(function (step) {
     return { step: step, home: step.querySelector('.tour-shot'), link: step.querySelector('.tour-shot a') };
   });
@@ -20,15 +21,17 @@
   }
   function place() {
     shots.forEach(function (shot) {
-      if (shot.link) (wide.matches ? screen : shot.home).appendChild(shot.link);
+      if (shot.link) (live() ? screen : shot.home).appendChild(shot.link);
     });
-    document.documentElement.classList.toggle('tour', wide.matches);
+    document.documentElement.classList.toggle('live', live());
     show(-1);
   }
   place();
   wide.addEventListener('change', place);
+  still.addEventListener('change', place);
   /* The last step whose top passed the middle of the window, so jumps land right too. */
   var seen = new IntersectionObserver(function () {
+    if (!live()) return;
     var index = -1;
     steps.forEach(function (step, i) {
       if (step.getBoundingClientRect().top <= innerHeight / 2) index = i;
@@ -38,7 +41,6 @@
   steps.forEach(function (step) { seen.observe(step); });
 
   /* Embers rise from the braziers: a few sparks, only while the scene is on screen. */
-  if (still) return;
   Array.prototype.forEach.call(document.querySelectorAll('canvas.embers'), function (canvas) {
     var pen = canvas.getContext('2d'), sparks = [], running = false, last = 0, w, h;
     function size() {
@@ -55,6 +57,7 @@
     }
     function frame(now) {
       if (!running) return;
+      if (still.matches) { running = false; pen.clearRect(0, 0, w, h); return; }
       requestAnimationFrame(frame);
       if (now - last < 30) return;
       var dt = Math.min((now - last) / 1000, 0.1); last = now;
@@ -76,8 +79,8 @@
     addEventListener('resize', size);
     new IntersectionObserver(function (entries) {
       var on = entries[entries.length - 1].isIntersecting;
-      if (on && !running) { running = true; last = performance.now(); requestAnimationFrame(frame); }
-      running = on;
+      if (on && !running && !still.matches) { running = true; last = performance.now(); requestAnimationFrame(frame); }
+      running = on && !still.matches;
     }).observe(canvas);
   });
 })();

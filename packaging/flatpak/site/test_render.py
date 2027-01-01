@@ -200,7 +200,8 @@ class RenderTests(unittest.TestCase):
         self.assertEqual(text.count('class="coffee-widget"'), 1)
         self.assertEqual(text.count("https://buymeacoffee.com/vittau"), 1)
         self.assertLess(text.index('<p class="release">'), text.index('class="coffee-widget"'))
-        self.assertLess(text.index('class="coffee-widget"'), text.index('class="quiet-link"'))
+        # Spec 127: the setup steps sit next to the download, before the donation.
+        self.assertLess(text.index('class="quiet-link"'), text.index('class="coffee-widget"'))
         self.assertLess(text.index('class="button primary"'), text.index('class="coffee-widget"'))
         # A plain link: the donation CTA works with every script blocked.
         without_scripts = re.sub(r"(?is)<script\b.*?</script>", "", text)
@@ -350,10 +351,11 @@ class RenderTests(unittest.TestCase):
         text = self.render()
         brand = re.search(r'<a class="brand".*?</a', text, re.DOTALL).group()
         self.assertIn('aria-label="DoomDeckLauncher home"', brand)
-        self.assertIn('src="assets/horizontal.svg"', brand)
+        self.assertIn('src="assets/wordmark.svg"', brand)
         self.assertIn('class="brand-subtitle">DoomDeckLauncher</span>', brand)
-        self.assertEqual((self.out / "assets/horizontal.svg").read_bytes(),
-                         (ROOT / "crates/ddl/ui/assets/logo/horizontal.svg").read_bytes())
+        master = (ROOT / "crates/ddl/ui/assets/logo/horizontal.svg").read_text()
+        letters = re.search(r'<g transform="translate\(152 30\)".*</g>', master, re.DOTALL).group()
+        self.assertIn(letters, (self.out / "assets/wordmark.svg").read_text())
 
     def test_url_attribute_is_escaped(self):
         text = self.render(site_base='https://example.com/a"quoted')

@@ -45,7 +45,7 @@ def main(source):
     light[GLASS[1]:GLASS[3], GLASS[0]:GLASS[2], 3] = 0
     light = light[BODY[1]:BODY[3], BODY[0]:BODY[2]]
     with tempfile.TemporaryDirectory() as tmp:
-        for name, pixels, widths in (("deck", body.round().astype("uint8"), (2200, 1100)),
+        for name, pixels, widths in (("deck", body.round().astype("uint8"), (2200, 1600, 1100)),
                                      ("deck-shell", light, (900,))):
             png = Path(tmp) / f"{name}.png"
             Image.fromarray(pixels).save(png)

@@ -190,6 +190,13 @@ def emblem():
     return head + "".join(paths[:first]) + "</svg>", head + "".join(paths[first:]) + "</svg>"
 
 
+def wordmark():
+    """The DDL lettering of the horizontal logo without its dark panel, for use over the scene."""
+    text = (ROOT / "crates/ddl/ui/assets/logo/horizontal.svg").read_text()
+    letters = re.search(r'<g transform="translate\(152 30\)".*</g>', text, re.S).group()
+    return f'<svg {NS} viewBox="150 28 176 72">{letters}</svg>'
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--chrome", required=True)
@@ -198,6 +205,7 @@ def main():
     frame, star = emblem()
     (OUT / "compass-frame.svg").write_text(frame)
     (OUT / "compass-star.svg").write_text(star)
+    (OUT / "wordmark.svg").write_text(wordmark())
     (OUT / "rose.svg").write_text(rose())
     (OUT / "flame-outer.svg").write_text(flame((0, 1)))
     (OUT / "flame-inner.svg").write_text(flame((2, 3, 4)))

@@ -34,7 +34,7 @@
 }
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 24px;
+  scroll-padding-top: 96px;
 }
 body {
   margin: 0;
@@ -117,16 +117,12 @@ h3 {
   display: block;
   width: 88px;
   height: 36px;
-  overflow: hidden;
 }
-/* Reuse the app's outlined DDL lettering from its 330×128 horizontal master. */
+/* The app's outlined DDL lettering, without the dark panel of its horizontal master. */
 .brand-wordmark img {
-  position: absolute;
-  width: 165px;
-  height: 64px;
-  max-width: none;
-  left: -75px;
-  top: -14px;
+  display: block;
+  width: 100%;
+  height: 100%;
 }
 .brand-subtitle {
   font-size: 11px;
@@ -151,7 +147,7 @@ nav a {
   padding: 12px;
   background: var(--bone);
   color: var(--bg);
-  z-index: 10;
+  z-index: 30;
 }
 .skip:focus {
   top: 12px;
@@ -230,7 +226,7 @@ figure {
   margin: 0;
 }
 .section {
-  padding-block: 110px;
+  padding-block: 84px;
 }
 .section-heading {
   display: flex;
@@ -356,6 +352,13 @@ pre {
   line-height: 1.6;
   font-size: 15px;
 }
+.steps pre {
+  margin: 0 0 16px;
+  padding: 12px 14px;
+}
+.steps pre code {
+  user-select: all;
+}
 pre code {
   overflow-wrap: normal;
   font-size: inherit;
@@ -442,8 +445,21 @@ footer > p {
   max-width: 1080px;
   color: #bca699;
 }
+/* Guides open on the same cathedral, dimmed to the right of the title. */
+.guide-page {
+  background:
+    linear-gradient(0deg, #120c0d 2%, #120c0d00 78%) 0 0 / 100% 640px no-repeat,
+    linear-gradient(90deg, #120c0d 34%, #120c0d59 78%, #120c0d8c) 0 0 / 100% 640px no-repeat,
+    url("apse-1280.webp") calc(76vw - 991px) 0 / 1982px 640px no-repeat,
+    var(--bg);
+}
 .guide > * {
   max-width: 760px;
+}
+h1,
+h2,
+h3 {
+  text-wrap: balance;
 }
 .guide h1 {
   font-size: clamp(42px, 4.6vw, 64px);
@@ -530,7 +546,8 @@ footer > nav {
   position: sticky;
   top: 0;
   z-index: 20;
-  border-bottom: 1px solid transparent;
+  background: var(--bg);
+  border-bottom: 1px solid var(--line);
 }
 .site-header > .wrap {
   min-height: 76px;
@@ -538,11 +555,6 @@ footer > nav {
   justify-content: space-between;
   align-items: center;
   gap: 24px;
-}
-.guide-page .site-header,
-.site-header.plain {
-  background: var(--bg);
-  border-color: var(--line);
 }
 .site-header nav a {
   position: relative;
@@ -699,9 +711,16 @@ footer > nav {
 /* --- The Deck --------------------------------------------------------------- */
 .deck-column {
   grid-column: 2;
-  grid-row: 1 / span 2;
+  grid-row: 1;
 }
 .tour {
+  grid-column: 1 / -1;
+}
+/* With the motion script the Deck stays beside the tour and shows each step's screen. */
+.live .deck-column {
+  grid-row: 1 / span 2;
+}
+.live .tour {
   grid-column: 1;
 }
 /* The lettering stays above the Deck's shadow. */
@@ -737,6 +756,9 @@ footer > nav {
   text-shadow: 0 1px 8px #120c0d, 0 0 3px #120c0d;
 }
 /* A faint rose window glows behind the Deck once the nave is out of sight. */
+html:not(.live) .halo {
+  display: none;
+}
 .halo {
   position: sticky;
   display: block;
@@ -856,16 +878,59 @@ footer > nav {
   font-size: clamp(32px, 3vw, 42px);
   line-height: 1.1;
 }
-.tour .tour-step {
-  min-height: 62vh;
-  opacity: 0.4;
+.live .tour-step {
+  min-height: clamp(300px, 46vh, 480px);
+  opacity: 0.72;
   transition: opacity 0.5s;
 }
-.tour .tour-step.on {
+.tour-intro p:last-child {
+  max-width: 620px;
+}
+.live .tour-step p {
+  max-width: 450px;
+}
+.live .tour .caption {
+  max-width: 450px;
+  margin-bottom: 44px;
+}
+.live .tour-step.on {
   opacity: 1;
 }
-.tour .tour-shot {
+.live .tour-step .feature-number {
+  color: #a88a72;
+  transition: color 0.5s;
+}
+.live .tour-step.on .feature-number {
+  color: var(--focus);
+}
+.live .tour-shot {
   display: none;
+}
+.tour-shot {
+  margin-top: 10px;
+}
+.tour-shot img {
+  border: 1px solid #805c42;
+  padding: 4px;
+  background: #281b17;
+}
+/* Without it, each step keeps its own screenshot. */
+@media (min-width: 1151px) {
+  html:not(.live) .tour-step {
+    display: grid;
+    grid-template-columns: 1fr 1.25fr;
+    column-gap: 56px;
+    align-content: center;
+    padding-block: 34px;
+  }
+  html:not(.live) .tour-step > * {
+    grid-column: 1;
+    margin-block: 0 14px;
+  }
+  html:not(.live) .tour-shot {
+    grid-column: 2;
+    grid-row: 1 / span 4;
+  }
 }
 .feature-number {
   display: block;
@@ -1104,11 +1169,6 @@ footer {
     opacity: 0.2;
   }
 }
-@keyframes hover-deck {
-  50% {
-    translate: 0 -7px;
-  }
-}
 @keyframes walk-near {
   to {
     transform: scale(1.34);
@@ -1164,6 +1224,10 @@ footer {
   }
 }
 @keyframes bar {
+  from {
+    background: transparent;
+    border-color: transparent;
+  }
   60%,
   to {
     background: #120c0d;
@@ -1172,9 +1236,6 @@ footer {
 }
 .scene {
   animation: kindle 1.8s cubic-bezier(0.3, 0, 0.3, 1) both;
-}
-.deck {
-  animation: hover-deck 7s ease-in-out infinite;
 }
 /* Scroll-driven parts run off the main thread; without support the page is simply still. */
 @supports (animation-timeline: view()) {
@@ -1237,6 +1298,11 @@ footer {
   }
 }
 @media (max-width: 1050px) {
+  .guide-page {
+    background: linear-gradient(0deg, #120c0d, #120c0dc7) 0 0 / 100% 420px no-repeat,
+      url("apse-1280.webp") calc(50vw - 650px) 0 / 1300px 420px no-repeat,
+      var(--bg);
+  }
   .wrap {
     width: calc(100% - 56px);
   }
@@ -1283,7 +1349,7 @@ footer {
   }
   .deck-column {
     order: -1;
-    padding-top: clamp(196px, 34vw, 270px);
+    padding-top: clamp(184px, 26vw, 225px);
   }
   .deck-stage {
     position: relative;
@@ -1291,9 +1357,6 @@ footer {
     margin: 0;
     left: 50%;
     translate: -50% 0;
-  }
-  .deck {
-    animation: none;
   }
   .deck-note {
     margin-top: 8px;
@@ -1308,25 +1371,14 @@ footer {
   .tour-intro {
     padding-top: 40px;
   }
-  .tour .tour-step {
-    min-height: 0;
-    opacity: 1;
+  .tour-step {
     padding-block: 34px;
-  }
-  .tour .tour-shot {
-    display: block;
-    margin-top: 10px;
-  }
-  .tour-shot img {
-    border: 1px solid #805c42;
-    padding: 4px;
-    background: #281b17;
-  }
-  .tour-step:not([data-cue=""]) .tour-shot:empty {
-    display: none;
   }
 }
 @media (max-width: 720px) {
+  html {
+    scroll-padding-top: 80px;
+  }
   .site-header > .wrap {
     min-height: 64px;
     gap: 12px;
@@ -1453,7 +1505,7 @@ footer {
     animation: none !important;
     transition: none !important;
   }
-  .tour .tour-step {
-    opacity: 1;
+  .halo {
+    display: none;
   }
 }

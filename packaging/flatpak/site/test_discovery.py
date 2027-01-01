@@ -268,7 +268,7 @@ class DiscoveryTests(unittest.TestCase):
                 (checked if tag == "source" and "-phone" not in path else scene).add(local.name)
         self.assertEqual(checked, set(manifest["derivatives"]))
         self.assertEqual(scene - {"apse-phone.webp", "nave-phone.webp"}, {f"{name}-{width}.webp" for name, width in (
-            ("apse", 1280), ("apse", 2560), ("nave", 1280), ("nave", 2560), ("deck", 1100), ("deck", 2200))})
+            ("apse", 1280), ("apse", 2560), ("nave", 1280), ("nave", 2560), ("deck", 1100), ("deck", 1600), ("deck", 2200))})
         for tag, attrs in doc.elements:
             if tag != "img" or ".png?v=" not in attrs.get("src", ""):
                 continue
@@ -276,12 +276,11 @@ class DiscoveryTests(unittest.TestCase):
             self.assertEqual(attrs["width"], str(images.png_size(self.out / path)[0]))
             self.assertEqual(attrs["height"], str(images.png_size(self.out / path)[1]))
             self.assertTrue(attrs.get("alt", "").strip())
-        # Above the fold: the apse, the Deck and its first screen load eagerly with high
-        # priority; the four other screenshots and the closing scene stay lazy.
+        # Above the fold: the apse and the Deck load first, its first screen right after; the four other screenshots and the closing scene stay lazy.
         eager = [(attrs["src"], attrs.get("fetchpriority")) for tag, attrs in doc.elements
                  if tag == "img" and attrs.get("fetchpriority") == "high"]
         self.assertEqual([path.partition("?")[0] for path, _ in eager],
-                         ["assets/apse-2560.webp", "assets/discover.png", "assets/deck-2200.webp"])
+                         ["assets/apse-2560.webp", "assets/deck-2200.webp"])
         lazy = [attrs["src"] for tag, attrs in doc.elements
                 if tag == "img" and attrs.get("loading") == "lazy"]
         self.assertEqual(len([path for path in lazy if ".png" in path]), 4)
