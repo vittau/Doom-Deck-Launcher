@@ -38,6 +38,10 @@ GitHub metadata.
 - **R5 — Publication.** Both publishers keep the guides; the page-only publisher accepts
   `guides/*` and still rejects signed repository files.
 - **R6 — GitHub.** Description and topics name SteamOS, Linux handhelds and megawads.
+- **R7 — IndexNow (after Bing Webmaster Tools recommended it).** When the page publisher changes the
+  site, it sends the sitemap's URLs to [IndexNow](https://www.indexnow.org/documentation) after
+  verifying the deployment. The key is public by design. A failure is a warning, never a failed
+  publication.
 
 ## Acceptance
 

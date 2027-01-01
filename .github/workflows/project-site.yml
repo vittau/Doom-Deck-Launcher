@@ -7,6 +7,7 @@ on:
     paths:
       - packaging/flatpak/site/**
       - scripts/flatpak/render-site.py
+      - scripts/flatpak/indexnow.py
       - scripts/flatpak/served_urls.sh
       - docs/screenshots/**
       - docs/design/logo/**
@@ -72,12 +73,13 @@ jobs:
           git -C published add --all
           while IFS= read -r path; do
             case "$path" in
-              index.html|robots.txt|sitemap.xml|llms.txt|404.html|assets/*|guides/*|CNAME) ;;
+              index.html|robots.txt|sitemap.xml|llms.txt|404.html|assets/*|guides/*|indexnow-*.txt|CNAME) ;;
               *) echo "::error::Unexpected publication change: $path"; exit 1 ;;
             esac
           done < <(git -C published diff --cached --name-only)
 
       - name: Publish page assets
+        id: push
         if: steps.publication.outputs.ready == 'true'
         run: |
           set -euo pipefail
@@ -87,6 +89,7 @@ jobs:
               -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
               commit -m "Refresh project website"
             git -C published push origin HEAD:gh-pages
+            echo "changed=true" >> "$GITHUB_OUTPUT"
           fi
 
       - name: Request a Pages build
@@ -188,3 +191,9 @@ jobs:
           grep -q '^GPGKey=' "$RUNNER_TEMP/published.flatpakref"
           echo "Published page, descriptor and summary are served and consistent"
 
+      - name: Notify IndexNow search engines
+        if: steps.push.outputs.changed == 'true'
+        run: |
+          # Best effort: the site is already published and verified.
+          python3 scripts/flatpak/indexnow.py "$GITHUB_WORKSPACE/published" \
+            || echo "::warning::IndexNow was not notified"

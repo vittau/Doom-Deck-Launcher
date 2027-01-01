@@ -42,6 +42,8 @@ ASSETS = {
 }
 
 
+# Public IndexNow ownership key, served at the site root (spec 126 R7).
+INDEXNOW_KEY = "indexnow-4e220f6e4d85af7dca056c25de2da28c"
 # Guide pages (spec 126): slug -> title, description. Bodies are guides/<slug>.html
 # fragments in the shared guide-layout.html. Never a page about a mapset (D-048).
 GUIDES = {
@@ -310,6 +312,7 @@ def render(output, version, published, app_id, site_base):
     (output / "robots.txt").write_text(robots_txt(site_base))
     (output / "sitemap.xml").write_text(sitemap_xml(site_base))
     (output / "llms.txt").write_text(llms_txt(site_base))
+    (output / f"{INDEXNOW_KEY}.txt").write_text(INDEXNOW_KEY)
     assets = output / "assets"
     assets.mkdir(exist_ok=True)
     for name, source in ASSETS.items():

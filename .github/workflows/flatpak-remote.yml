@@ -349,6 +349,7 @@ jobs:
           find "$site" -maxdepth 1 -type f \
             ! -name "index.html" ! -name ".nojekyll" ! -name "CNAME" \
             ! -name "robots.txt" ! -name "sitemap.xml" ! -name "llms.txt" ! -name "404.html" \
+            ! -name "indexnow-*.txt" \
             ! -name "${APP_ID}.flatpakref" ! -name "ddl.flatpakrepo" -delete
 
           echo "SITE_VERSION=$version" >> "$GITHUB_ENV"

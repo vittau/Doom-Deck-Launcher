@@ -391,6 +391,24 @@ class DiscoveryTests(unittest.TestCase):
             visible = text_content((self.out / "guides" / slug / "index.html").read_text())
             self.assertEqual([title for title in titles if title in visible], [], slug)
 
+    def test_indexnow_sends_only_sitemap_urls_with_the_served_key(self):
+        self.render()
+        module_spec = importlib.util.spec_from_file_location(
+            "indexnow", ROOT / "scripts/flatpak/indexnow.py")
+        indexnow = importlib.util.module_from_spec(module_spec)
+        module_spec.loader.exec_module(indexnow)
+        key = renderer.INDEXNOW_KEY
+        self.assertRegex(key, r"^[A-Za-z0-9-]{8,128}$")
+        data = indexnow.payload(self.out)
+        self.assertEqual(data["host"], "doomdecklauncher.com")
+        self.assertEqual(data["key"], key)
+        self.assertEqual(data["keyLocation"], f"{BASE}/{key}.txt")
+        self.assertEqual(len(data["urlList"]), 2 + len(renderer.GUIDES))
+        sitemap = self.out / "sitemap.xml"
+        sitemap.write_text(sitemap.read_text().replace(f"{BASE}/assets", "https://example.com/assets"))
+        with self.assertRaises(ValueError):
+            indexnow.payload(self.out)
+
     def test_a_removed_guide_leaves_the_published_site(self):
         self.render()
         stale = self.out / "guides/old/index.html"
