@@ -255,19 +255,20 @@ class DiscoveryTests(unittest.TestCase):
             self.assertIn(tag, ("source", "img"))
             if tag == "source":
                 self.assertEqual(attrs.get("type"), "image/webp")
-            self.assertTrue(attrs.get("sizes"))
+            phone = "-phone.webp" in srcset
+            self.assertTrue(phone or attrs.get("sizes"))
             for candidate in srcset.split(","):
-                url, descriptor = candidate.strip().split()
-                self.assertTrue(descriptor.endswith("w"))
+                url, _, descriptor = candidate.strip().partition(" ")
+                self.assertTrue(phone or descriptor.endswith("w"))
                 path, _, query = url.partition("?")
                 local = self.out / path
                 self.assertTrue(local.is_file(), path)
                 digest = hashlib.sha256(local.read_bytes()).hexdigest()[:16]
                 self.assertEqual(query, f"v={digest}", path)
-                (checked if tag == "source" else scene).add(local.name)
+                (checked if tag == "source" and "-phone" not in path else scene).add(local.name)
         self.assertEqual(checked, set(manifest["derivatives"]))
-        self.assertEqual(scene, {f"{name}-{width}.webp" for name, width in (
-            ("apse", 1280), ("apse", 2560), ("nave", 1280), ("nave", 2560), ("deck", 900), ("deck", 1800))})
+        self.assertEqual(scene - {"apse-phone.webp", "nave-phone.webp"}, {f"{name}-{width}.webp" for name, width in (
+            ("apse", 1280), ("apse", 2560), ("nave", 1280), ("nave", 2560), ("deck", 1100), ("deck", 2200))})
         for tag, attrs in doc.elements:
             if tag != "img" or ".png?v=" not in attrs.get("src", ""):
                 continue
@@ -280,7 +281,7 @@ class DiscoveryTests(unittest.TestCase):
         eager = [(attrs["src"], attrs.get("fetchpriority")) for tag, attrs in doc.elements
                  if tag == "img" and attrs.get("fetchpriority") == "high"]
         self.assertEqual([path.partition("?")[0] for path, _ in eager],
-                         ["assets/apse-2560.webp", "assets/discover.png", "assets/deck-1800.webp"])
+                         ["assets/apse-2560.webp", "assets/discover.png", "assets/deck-2200.webp"])
         lazy = [attrs["src"] for tag, attrs in doc.elements
                 if tag == "img" and attrs.get("loading") == "lazy"]
         self.assertEqual(len([path for path in lazy if ".png" in path]), 4)
@@ -461,7 +462,7 @@ class DiscoveryTests(unittest.TestCase):
         self.assertEqual(output.count("\n"), 1, "one minified line")
         self.assertLess(len(output.encode()), len(source.encode()))
         for kept in (":focus-visible", "prefers-reduced-motion", "@font-face",
-                     "calc(100% - 40px)", 'url("Barlow-Regular.ttf")',
+                     "calc(100% - 40px)", 'url("Barlow-Regular.woff2")',
                      'url("Cookie-Regular.woff2")', "@media (max-width: 720px)"):
             self.assertIn(kept, output)
 

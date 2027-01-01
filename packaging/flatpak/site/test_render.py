@@ -60,7 +60,7 @@ class RenderTests(unittest.TestCase):
         accessibility tree instead of being announced twice."""
         text = self.render()
         imgs = re.findall(r"<img\b[^>]*>", text)
-        self.assertEqual(len(imgs), 17)
+        self.assertEqual(len(imgs), 25)
         for img in imgs:
             alt = re.search(r'\balt="([^"]*)"', img)
             self.assertIsNotNone(alt, f"missing alt: {img}")

@@ -27,8 +27,9 @@ ASSETS = {
     "horizontal.svg": ROOT / "crates/ddl/ui/assets/logo/horizontal.svg",
     "icon.png": ROOT / "crates/ddl/ui/assets/logo/icon.png",
     "social-preview.png": ROOT / "docs/design/logo/social-preview.png",
-    "Barlow-Regular.ttf": ROOT / "crates/ddl/ui/assets/Barlow-Regular.ttf",
-    "PirataOne-Regular.ttf": ROOT / "crates/ddl/ui/assets/PirataOne-Regular.ttf",
+    # The app's fonts, compressed as WOFF2 without other changes.
+    "Barlow-Regular.woff2": SITE / "fonts/Barlow-Regular.woff2",
+    "PirataOne-Regular.woff2": SITE / "fonts/PirataOne-Regular.woff2",
     "Barlow-OFL.txt": ROOT / "crates/ddl/ui/assets/Barlow-OFL.txt",
     "PirataOne-OFL.txt": ROOT / "crates/ddl/ui/assets/PirataOne-OFL.txt",
     # Local donation button: official cup glyph and the Cookie typeface, so the
@@ -38,7 +39,6 @@ ASSETS = {
     "Cookie-OFL.txt": SITE / "fonts/Cookie-OFL.txt",
     # Moving layers of the home page (spec 127), made by generate-site-scene.py.
     "site.js": SITE / "site.js",
-    "wall.jpg": ROOT / "crates/ddl/ui/assets/ember/wall.jpg",
     **{path.name: path for path in sorted((SITE / "scene").iterdir())
        if path.suffix in (".svg", ".webp")},
     **{f"{name}.png": ROOT / f"docs/screenshots/{name}.png"

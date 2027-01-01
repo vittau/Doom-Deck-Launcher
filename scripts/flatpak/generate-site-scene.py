@@ -169,6 +169,17 @@ def rose():
     return document(d.svg(), body, (x - r * 1.2, y - r * 1.2, r * 2.4, r * 2.4))
 
 
+def flame(layers):
+    """Two flame images, so the page can move them on the compositor."""
+    size, out = 88, ""
+    for i in layers:
+        k = 1 - i * .17
+        shape = "".join(s.flame(50 + dx * size, 150, size * .2 * k, size * h * k, size * lean)
+                        for dx, h, lean in ((-.3, .9, -.12), (0, 1.35, .05), (.28, 1, .14), (-.12, .7, .2)))
+        out += s.path(shape, s.FIRE[i + 1])
+    return f'<svg {NS} viewBox="0 0 100 160">{out}</svg>'
+
+
 def emblem():
     """The small-tier emblem in two parts, so the compass star can turn in its frame."""
     text = (LOGO / "emblem-small.svg").read_text()
@@ -188,6 +199,8 @@ def main():
     (OUT / "compass-frame.svg").write_text(frame)
     (OUT / "compass-star.svg").write_text(star)
     (OUT / "rose.svg").write_text(rose())
+    (OUT / "flame-outer.svg").write_text(flame((0, 1)))
+    (OUT / "flame-inner.svg").write_text(flame((2, 3, 4)))
     with tempfile.TemporaryDirectory() as tmp:
         for name, (defs, body), widths in (("apse", apse(), (2560, 1280)), ("nave", nave(), (2560, 1280))):
             page = Path(tmp) / f"{name}.html"
@@ -198,9 +211,13 @@ def main():
                             "--default-background-color=00000000", f"--user-data-dir={tmp}/profile",
                             f"--window-size={W},{H}", f"--screenshot={png}", page.as_uri()],
                            check=True, capture_output=True)
+            encode = ["cwebp", "-quiet", "-q", "82", "-alpha_q", "90", "-m", "6"]
             for width in widths:
-                subprocess.run(["cwebp", "-quiet", "-q", "82", "-alpha_q", "90", "-m", "6", "-resize", str(width), "0",
-                                str(png), "-o", str(OUT / f"{name}-{width}.webp")], check=True)
+                subprocess.run([*encode, "-resize", str(width), "0", str(png),
+                                "-o", str(OUT / f"{name}-{width}.webp")], check=True)
+            # Phones see only the apse: the middle 40% of the stage, sharper and lighter.
+            subprocess.run([*encode, "-crop", str(int(W * .3)), "0", str(int(W * .4)), str(H),
+                            "-resize", "1000", "0", str(png), "-o", str(OUT / f"{name}-phone.webp")], check=True)
 
 
 if __name__ == "__main__":

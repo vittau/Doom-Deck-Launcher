@@ -1,13 +1,13 @@
 @font-face {
   font-family: Barlow;
-  src: url("Barlow-Regular.ttf") format("truetype");
+  src: url("Barlow-Regular.woff2") format("woff2");
   font-style: normal;
   font-weight: 400;
   font-display: swap;
 }
 @font-face {
   font-family: Pirata;
-  src: url("PirataOne-Regular.ttf") format("truetype");
+  src: url("PirataOne-Regular.woff2") format("woff2");
   font-style: normal;
   font-weight: 400;
   font-display: swap;
@@ -644,23 +644,19 @@ footer > nav {
   translate: -50% 0;
   overflow: visible;
 }
-.flame path {
-  transform-box: view-box;
+.flame img {
+  display: block;
+  width: 100%;
   transform-origin: 50% 94%;
-  animation: lick 0.9s ease-in-out infinite alternate;
+  animation: lick 0.85s ease-in-out infinite alternate;
 }
-.flame .f2 {
-  animation-duration: 0.7s;
-  animation-delay: -0.3s;
-}
-.flame .f3 {
+.flame img + img {
+  position: absolute;
+  inset: 0;
   animation-duration: 0.55s;
   animation-delay: -0.2s;
 }
-.flame .f4 {
-  animation-duration: 0.45s;
-}
-.flame.right path {
+.flame.right img {
   animation-direction: alternate-reverse;
 }
 .embers {
@@ -708,25 +704,36 @@ footer > nav {
 .tour {
   grid-column: 1;
 }
-.deck,
-.deck-note {
+/* The lettering stays above the Deck's shadow. */
+.hero,
+.tour {
+  position: relative;
+  z-index: 1;
+}
+.deck-stage {
   position: sticky;
+  top: calc(61vh - var(--deck) * 0.2);
   width: var(--deck);
-  left: 0;
-  margin-left: calc((100% - var(--deck)) / 2 + 12px);
+  margin: calc(61vh - var(--deck) * 0.2) 0 16vh calc((100% - var(--deck)) / 2 + 12px);
+}
+/* Darkness around the console: it separates the Deck from the busy stonework. */
+.deck-stage::before {
+  content: "";
+  position: absolute;
+  inset: -34% -16% -46%;
+  z-index: -1;
+  background: radial-gradient(closest-side, #0b0708f5 48%, #0b0708c9 66%, #0b070866 84%, transparent);
 }
 .deck {
-  top: calc(61vh - var(--deck) * 0.2);
-  margin-top: calc(61vh - var(--deck) * 0.2);
-  aspect-ratio: 1905 / 775;
-  filter: drop-shadow(0 30px 34px #000b);
+  position: relative;
+  aspect-ratio: 2288 / 912;
 }
 .deck-note {
-  top: calc(61vh + var(--deck) * 0.235);
+  position: relative;
+  margin: calc(var(--deck) * 0.035) 0 0;
   text-align: center;
   font-size: 13px;
   color: #cbb5a4;
-  margin-bottom: 22vh;
   text-shadow: 0 1px 8px #120c0d, 0 0 3px #120c0d;
 }
 /* A faint rose window glows behind the Deck once the nave is out of sight. */
@@ -747,13 +754,19 @@ footer > nav {
 .deck-light {
   position: absolute;
   inset: 0;
-  width: 100%;
-  height: 100%;
   pointer-events: none;
+}
+/* The image carries Valve's own soft shadow, so it is larger than the console. */
+.deck-body {
+  left: -15.56%;
+  top: -26.32%;
+  width: 131.12%;
+  height: 171.05%;
+  max-width: none;
 }
 /* Warm light from the rose window on the shell, never on the screen. */
 .deck-light {
-  background: linear-gradient(180deg, #ffa04d40, #e2703a12 22%, transparent 45%, transparent 78%, #e2703a26);
+  background: linear-gradient(180deg, #ffa04d2b, #e2703a0a 16%, transparent 32%, transparent 86%, #e2703a1f);
   mix-blend-mode: screen;
   -webkit-mask: url("deck-shell-900.webp") 0 0 / 100% 100%;
   mask: url("deck-shell-900.webp") 0 0 / 100% 100%;
@@ -761,10 +774,10 @@ footer > nav {
 /* The panel sits behind the shell and 1px under the bezel, so no seam can show. */
 .deck-screen {
   position: absolute;
-  left: 24.1%;
-  top: 8.85%;
-  width: 51.75%;
-  height: 79.6%;
+  left: 24.07%;
+  top: 9.67%;
+  width: 51.86%;
+  height: 81.54%;
   overflow: hidden;
   background: #120c0d;
 }
@@ -792,7 +805,7 @@ footer > nav {
 .cue {
   position: absolute;
   translate: -50% -50%;
-  width: 3.6%;
+  width: 4.1%;
   aspect-ratio: 1;
   border-radius: 50%;
   opacity: 0;
@@ -802,18 +815,18 @@ footer > nav {
   transition: opacity 0.35s;
 }
 .cue-pad {
-  left: 7.4%;
-  top: 17.2%;
-  width: 7%;
+  left: 5.16%;
+  top: 16.45%;
+  width: 8.4%;
   border-radius: 24%;
 }
 .cue-a {
-  left: 92.6%;
-  top: 24.1%;
+  left: 94.67%;
+  top: 23.90%;
 }
 .cue-b {
-  left: 95.4%;
-  top: 17%;
+  left: 97.64%;
+  top: 16.67%;
 }
 .deck[data-cue="pad"] .cue-pad,
 .deck[data-cue="a"] .cue-a,
@@ -909,7 +922,7 @@ footer > nav {
   z-index: -2;
   background:
     linear-gradient(#1a1011e0, #1a1011b8 50%, #1a1011eb),
-    url("wall.jpg") center / 900px;
+    url("wall.webp") center / 900px;
 }
 .install-section::after {
   content: "";
@@ -1088,7 +1101,7 @@ footer {
 }
 @keyframes kindle {
   from {
-    filter: brightness(0.25);
+    opacity: 0.2;
   }
 }
 @keyframes hover-deck {
@@ -1272,13 +1285,14 @@ footer {
     order: -1;
     padding-top: clamp(196px, 34vw, 270px);
   }
-  .deck,
-  .deck-note {
+  .deck-stage {
     position: relative;
     top: 0;
-    margin: 0 auto;
+    margin: 0;
     left: 50%;
     translate: -50% 0;
+  }
+  .deck {
     animation: none;
   }
   .deck-note {
@@ -1420,6 +1434,13 @@ footer {
 @media (max-width: 1150px) and (max-height: 500px) {
   .deck-column {
     padding-top: 84px;
+  }
+}
+@media (max-width: 600px) {
+  .scene img.apse,
+  .scene img.nave {
+    left: 30%;
+    width: 40%;
   }
 }
 @media (prefers-reduced-motion: reduce) {
