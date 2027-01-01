@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <!-- Google tag (gtag.js) — website analytics only, configured once in this document. -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-BTYE5G8WCM"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-BTYE5G8WCM');
+    </script>
+    <title>Find DOOM.WAD and DOOM2.WAD on Steam Deck and Linux — DoomDeckLauncher</title>
+    <meta name="description" content="Where Steam keeps DOOM.WAD, DOOM2.WAD, TNT.WAD and PLUTONIA.WAD on Steam Deck and Linux, which copy to use for community maps, and what to do if they are not found.">
+    <link rel="canonical" href="https://doomdecklauncher.com/guides/find-doom-iwads-linux/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Find DOOM.WAD and DOOM2.WAD on Steam Deck and Linux">
+    <meta property="og:description" content="Where Steam keeps DOOM.WAD, DOOM2.WAD, TNT.WAD and PLUTONIA.WAD on Steam Deck and Linux, which copy to use for community maps, and what to do if they are not found.">
+    <meta property="og:url" content="https://doomdecklauncher.com/guides/find-doom-iwads-linux/">
+    <meta property="og:image" content="https://doomdecklauncher.com/assets/social-preview.png">
+    <meta property="og:site_name" content="DoomDeckLauncher">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="theme-color" content="#120c0d">
+    <link rel="icon" href="../../assets/icon.png?v=e3992435bcefde15" type="image/png" sizes="256x256">
+    <link rel="stylesheet" href="../../assets/style.css?v=44210dcfeccc6023">
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="site-header wrap">
+      <a class="brand" href="../../"
+        ><img src="../../assets/emblem-small.svg" alt="DoomDeckLauncher emblem" aria-hidden="true" width="48" height="48"
+       ><span>DoomDeckLauncher</span></a
+      >
+      <nav aria-label="Main navigation">
+        <a href="../../#install">Install</a><a href="../../#guides">Guides</a
+        ><a href="https://github.com/vittau/Doom-Deck-Launcher"
+          >Source <span aria-hidden="true">↗</span></a
+        >
+      </nav>
+    </header>
+    <main id="main" class="wrap section guide">
+      <h1>Where to find DOOM.WAD and DOOM2.WAD on Steam Deck and Linux</h1>
+      <p class="lead">
+        With the current Steam release of DOOM + DOOM II, the original files are in
+        <code>steamapps/common/Ultimate Doom/base/</code>. DoomDeckLauncher (DDL)
+        looks there by itself, so you rarely need to copy anything.
+      </p>
+
+      <h2>File locations on Steam</h2>
+      <p>
+        Steam’s main library is normally <code>~/.local/share/Steam</code>. These
+        paths are inside <code>steamapps/common/</code>, as found on a Steam Deck:
+      </p>
+      <div class="table-scroll" tabindex="0" role="region" aria-label="IWAD locations on Steam">
+        <table>
+          <thead><tr><th scope="col">Game</th><th scope="col">Original file</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">The Ultimate DOOM</th><td><code>Ultimate Doom/base/DOOM.WAD</code></td></tr>
+            <tr><th scope="row">DOOM II</th><td><code>Ultimate Doom/base/doom2/DOOM2.WAD</code></td></tr>
+            <tr><th scope="row">TNT: Evilution</th><td><code>Ultimate Doom/base/tnt/TNT.WAD</code></td></tr>
+            <tr><th scope="row">The Plutonia Experiment</th><td><code>Ultimate Doom/base/plutonia/PLUTONIA.WAD</code></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>
+        Linux file names are case-sensitive. To open the folder in Desktop Mode,
+        right-click the game in Steam and choose
+        <strong>Manage → Browse local files</strong>. Older, separate Steam releases
+        may use other folders, such as <code>Doom 2/base</code> or
+        <code>Final Doom/base</code>.
+      </p>
+
+      <h2>Which copy should I use?</h2>
+      <p>
+        The same install has a second set in <code>Ultimate Doom/rerelease/</code>,
+        with lower-case names. Those belong to the 2024 version and include map
+        fixes and widescreen art. For community WADs, prefer the originals in
+        <code>base/</code>: most classic maps were made for them.
+      </p>
+
+      <h2>What is an IWAD?</h2>
+      <p>
+        An IWAD is the main data file of a game, such as <code>DOOM2.WAD</code>. A
+        community map usually comes as a PWAD, an add-on that only works together
+        with the right IWAD. That is why you need to own the game. DDL never
+        includes or downloads commercial IWADs.
+      </p>
+
+      <h2 id="not-found">If DDL does not find your games</h2>
+      <ol>
+        <li>Make sure the game is installed in Steam, not only in your library.</li>
+        <li>In DDL, open <strong>Settings → IWAD folders</strong> and choose
+          <strong>Rescan</strong>.</li>
+        <li>For files kept elsewhere, add that folder in the same screen.</li>
+        <li>If DDL says a folder is <em>not visible to the Flatpak</em>, give it
+          read access, then rescan:</li>
+      </ol>
+      <pre tabindex="0"><code>flatpak override --user --filesystem=/path/to/folder:ro com.doomdecklauncher.DoomDeckLauncher</code></pre>
+      <p>
+        DDL also looks in GOG and Heroic install folders, Steam libraries on SD
+        cards, and the Flatpak versions of Steam and Heroic.
+      </p>
+      <p>
+        Files ready? Continue with
+        <a href="../play-doom-wads-steam-deck/">how to play DOOM WADs on Steam Deck</a>.
+      </p>
+      <p class="guide-install">
+        <a class="button primary" href="../../#install">Install DoomDeckLauncher</a>
+      </p>
+    </main>
+    <footer class="wrap">
+      <nav aria-label="Guides">
+        <a href="../play-doom-wads-steam-deck/">How to play DOOM WADs on Steam Deck</a>
+        <a href="../doom-wads-steamos-linux/">DOOM WADs on SteamOS, Bazzite and Linux</a>
+      </nav>
+      <p class="legal">
+        Independent project; not affiliated with or endorsed by id Software,
+        Bethesda Softworks, ZeniMax, Microsoft, Valve or the DSDA-Doom
+        maintainers. DOOM is a trademark of id Software LLC; Steam and Steam
+        Deck are trademarks of Valve Corporation. Other names belong to their
+        owners. <a href="../../assets/credits.html">Asset credits</a>.
+      </p>
+    </footer>
+  </body>
+</html>

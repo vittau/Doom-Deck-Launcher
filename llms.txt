@@ -1,7 +1,8 @@
 # DoomDeckLauncher (DDL)
 
 > DoomDeckLauncher is a free, open-source, controller-first launcher for
-> community DOOM mapsets on Steam Deck, powered by DSDA-Doom. It never
+> community DOOM mapsets on Steam Deck and other x86-64 Linux handhelds
+> and PCs (SteamOS, Bazzite, desktop Linux), powered by DSDA-Doom. It never
 > bundles or downloads commercial base games; you bring your own legally
 > owned DOOM base-game files (IWADs).
 
@@ -11,6 +12,12 @@
   steps, requirements and questions answered.
 - [Asset credits](https://doomdecklauncher.com/assets/credits.html): artwork, font and
   community screenshot provenance.
+
+## Guides
+
+- [How to play DOOM WADs on Steam Deck](https://doomdecklauncher.com/guides/play-doom-wads-steam-deck/): Play DOOM WADs and megawads on Steam Deck in Gaming Mode: install the launcher, find your DOOM games, pick a community map or add your own WAD files.
+- [DOOM WADs on SteamOS, Bazzite and Linux](https://doomdecklauncher.com/guides/doom-wads-steamos-linux/): Play classic DOOM WADs with a controller on Legion Go S, ROG Ally and other SteamOS or Bazzite handhelds and Linux PCs: requirements, install steps and test status.
+- [Find DOOM.WAD and DOOM2.WAD on Steam Deck and Linux](https://doomdecklauncher.com/guides/find-doom-iwads-linux/): Where Steam keeps DOOM.WAD, DOOM2.WAD, TNT.WAD and PLUTONIA.WAD on Steam Deck and Linux, which copy to use for community maps, and what to do if they are not found.
 
 ## Project documentation
 
@@ -25,8 +32,11 @@
 
 - The signed Flatpak is an experimental, self-hosted channel, not a
   Flathub listing.
-- Requirements: a Steam Deck and legally owned DOOM base-game files
-  (IWADs). DSDA-Doom is downloaded separately from its official upstream
+- Requirements: an x86-64 Linux device and legally owned DOOM base-game
+  files (IWADs). The Flatpak needs Flatpak 1.16 or newer. DSDA-Doom is downloaded separately from its official upstream
   release inside the launcher.
-- No Windows or macOS builds are published.
+- Test status: installing, updating, playing and returning to the launcher
+  work on a Steam Deck LCD in Gaming Mode. Other Linux devices are
+  supported but not tested by the project yet.
+- No Windows or macOS builds are published. There is no ARM build.
 - License: GPL-3.0-or-later.

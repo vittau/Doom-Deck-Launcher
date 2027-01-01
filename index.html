@@ -11,10 +11,10 @@
       gtag('js', new Date());
       gtag('config', 'G-BTYE5G8WCM');
     </script>
-    <title>DoomDeckLauncher — Community DOOM maps on Steam Deck</title>
+    <title>DoomDeckLauncher — DOOM WAD launcher for Steam Deck &amp; Linux</title>
     <meta
       name="description"
-      content="Own DOOM on Steam? Discover, install and play community mapsets on Steam Deck with DoomDeckLauncher. Download the experimental signed Flatpak."
+      content="Discover, install and play community DOOM WADs and megawads with a controller. Free launcher for Steam Deck, SteamOS, Bazzite and other Linux handhelds and PCs."
    >
     <link rel="canonical" href="https://doomdecklauncher.com/">
     <meta property="og:type" content="website">
@@ -24,7 +24,7 @@
    >
     <meta
       property="og:description"
-      content="Your DOOM library. A world of community maps. A controller-first launcher for Steam Deck."
+      content="Your DOOM library. A world of community maps. A controller-first launcher for Steam Deck and other Linux devices."
    >
     <meta property="og:url" content="https://doomdecklauncher.com/">
     <meta
@@ -43,11 +43,11 @@
     <meta name="twitter:card" content="summary_large_image">
     <meta
       name="twitter:title"
-      content="DoomDeckLauncher — Community DOOM maps on Steam Deck"
+      content="DoomDeckLauncher — DOOM WAD launcher for Steam Deck &amp; Linux"
    >
     <meta
       name="twitter:description"
-      content="A free, open-source, controller-first launcher for community DOOM mapsets on Steam Deck, powered by DSDA-Doom. Bring your own legally owned game files."
+      content="A free, open-source, controller-first launcher for community DOOM mapsets on Steam Deck and other Linux devices, powered by DSDA-Doom. Bring your own legally owned game files."
    >
     <meta name="theme-color" content="#120c0d">
     <script type="application/ld+json">
@@ -58,7 +58,10 @@
       "@type": "WebSite",
       "@id": "https://doomdecklauncher.com/#website",
       "name": "DoomDeckLauncher",
-      "alternateName": "DDL",
+      "alternateName": [
+        "DDL",
+        "Doom Deck Launcher"
+      ],
       "url": "https://doomdecklauncher.com/",
       "inLanguage": "en"
     },
@@ -77,13 +80,13 @@
         "priceCurrency": "USD"
       },
       "downloadUrl": "https://doomdecklauncher.com/com.doomdecklauncher.DoomDeckLauncher.flatpakref",
-      "softwareRequirements": "A Steam Deck and legally owned DOOM base-game files (IWADs). DoomDeckLauncher never bundles or downloads commercial base games."
+      "softwareRequirements": "An x86-64 Linux device, such as a Steam Deck, and legally owned DOOM base-game files (IWADs). DoomDeckLauncher never bundles or downloads commercial base games."
     }
   ]
 }
     </script>
     <link rel="icon" href="assets/icon.png?v=e3992435bcefde15" type="image/png" sizes="256x256">
-    <link rel="stylesheet" href="assets/style.css?v=72fcfc4eb0784cde">
+    <link rel="stylesheet" href="assets/style.css?v=44210dcfeccc6023">
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>
@@ -96,6 +99,7 @@
       >
       <nav aria-label="Main navigation">
         <a href="#install">Install</a><a href="#inside">The launcher</a
+        ><a href="#guides">Guides</a
         ><a href="https://github.com/vittau/Doom-Deck-Launcher"
           >Source <span aria-hidden="true">↗</span></a
         >
@@ -128,19 +132,21 @@
             <h1 id="hero-title">Your DOOM.<br>A whole new <em>world.</em></h1>
             <p class="lead">
               DoomDeckLauncher is a free, open-source, controller-first launcher
-              for Steam Deck. Turn your Steam-owned DOOM games into a doorway to
-              community maps — discover, install and play.
+              for Steam Deck and other Linux handhelds and PCs. Turn your
+              Steam-owned DOOM games into a doorway to community maps —
+              discover, install and play.
             </p>
             <a
               class="button primary"
               href="https://doomdecklauncher.com/com.doomdecklauncher.DoomDeckLauncher.flatpakref"
               download
               data-ga-event="install_click"
-              ><span aria-hidden="true">↓</span> Install on Steam Deck</a
+              ><span aria-hidden="true">↓</span> Install on Deck or Linux</a
             >
 
             <p class="download-note">
-              Downloads a .flatpakref · Open with Discover in Desktop Mode
+              Downloads a .flatpakref · Steam Deck: open it with Discover in
+              Desktop Mode
             </p>
             <p class="release">
               <span class="status-dot" aria-hidden="true"></span> Experimental ·
@@ -324,15 +330,20 @@
             <p class="eyebrow">Your first launch</p>
             <h2 id="install-title">From Desktop Mode<br>to your next map.</h2>
             <p>
-              You’ll need a Steam Deck and legally owned DOOM base-game files
-              (IWADs). DDL never bundles or downloads commercial base games.
+              You’ll need an x86-64 Linux device, such as a Steam Deck, and
+              legally owned DOOM base-game files (IWADs). DDL never bundles or
+              downloads commercial base games.
+            </p>
+            <p>
+              These are the Steam Deck steps. On another handheld or a PC, see
+              <a href="guides/doom-wads-steamos-linux/">other Linux devices</a>.
             </p>
             <a
               class="button primary"
               href="https://doomdecklauncher.com/com.doomdecklauncher.DoomDeckLauncher.flatpakref"
               download
               data-ga-event="install_click"
-              ><span aria-hidden="true">↓</span> Install on Steam Deck</a
+              ><span aria-hidden="true">↓</span> Install on Deck or Linux</a
             >
             <p class="download-note">
               Signed Flatpak · Experimental channel
@@ -435,9 +446,9 @@
           <div class="disclosure">
             <aside class="validation">
               <strong>Still experimental</strong>
-              <p>These Discover instructions describe the expected install flow.
-                Installation, controls and gameplay still need testing on a physical
-                Steam Deck. See the Deck checklist below for what remains.</p>
+              <p>Installing from Discover, updating, finding owned games, playing and
+                returning to DDL work on a Steam Deck LCD in Gaming Mode. Newer features
+                may still wait for a hardware check; the Deck checklist below tracks them.</p>
             </aside>
             <p>
               If the downloaded file does not open in Discover, install it from
@@ -467,11 +478,33 @@
                 href="https://github.com/vittau/Doom-Deck-Launcher/blob/main/docs/deck-testing.md"
                 >Deck checklist</a
               >
-              tracks hardware validation. The guide’s Flathub section describes
-              a future channel; use this page for the current signed remote.
+              tracks hardware validation.
             </p>
           </div>
         </details>
+      </section>
+
+      <section id="guides" class="wrap section guides" aria-labelledby="guides-title">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Step by step</p>
+            <h2 id="guides-title">Guides.</h2>
+          </div>
+        </div>
+        <div class="features">
+          <article>
+            <h3><a href="guides/play-doom-wads-steam-deck/">Play DOOM WADs on Steam Deck</a></h3>
+            <p>From a fresh Deck to a community map in Gaming Mode, including your own WAD files.</p>
+          </article>
+          <article>
+            <h3><a href="guides/doom-wads-steamos-linux/">SteamOS, Bazzite and Linux PCs</a></h3>
+            <p>What DDL needs on other handhelds and desktops, and how to install it there.</p>
+          </article>
+          <article>
+            <h3><a href="guides/find-doom-iwads-linux/">Find your DOOM IWADs</a></h3>
+            <p>Where Steam keeps DOOM.WAD and DOOM2.WAD on Linux, and which copy to use.</p>
+          </article>
+        </div>
       </section>
 
       <section
@@ -493,8 +526,8 @@
           <article>
             <h3>What is DoomDeckLauncher?</h3>
             <p>
-              DoomDeckLauncher (DDL) is a free, open-source launcher for Steam
-              Deck that keeps community DOOM mapsets, curated load order, engine
+              DoomDeckLauncher (DDL) is a free, open-source launcher for
+              Steam Deck and other Linux devices that keeps community DOOM mapsets, curated load order, engine
               settings, profiles and saves in one controller-first library. It
               starts mapsets with DSDA-Doom. It is an independent project, not a
               DOOM re-release and not a game download service.
@@ -540,12 +573,30 @@
           <article>
             <h3>Is it made for Steam Deck?</h3>
             <p>
-              DDL is designed controller-first for Steam Deck, with a Linux
-              Flatpak build; no Windows or macOS builds are published.
-              Installation happens in Desktop Mode, then you add the launcher to
-              Steam and return to Gaming Mode. Hardware validation is still in
-              progress: the install flow, controls and gameplay still need
-              testing on a physical Deck.
+              Yes. DDL is designed controller-first for the Deck and its
+              1280×800 screen. Installing, updating, finding your games, playing
+              and returning to DDL work on a Steam Deck LCD in Gaming Mode. You
+              install it once in Desktop Mode, add it to Steam and play from
+              Gaming Mode.
+            </p>
+          </article>
+          <article>
+            <h3>Does it work on other Linux handhelds and PCs?</h3>
+            <p>
+              Yes, on any x86-64 Linux device: SteamOS and Bazzite handhelds
+              such as the Legion Go S or ROG Ally, and desktop PCs. The Steam
+              Deck LCD is the only device we have tested so far. There are no
+              ARM, Windows or macOS builds.
+              <a href="guides/doom-wads-steamos-linux/">See requirements and setup</a>.
+            </p>
+          </article>
+          <article>
+            <h3>Can I play WADs that are not in the catalog?</h3>
+            <p>
+              Yes. Add your own WAD, ZIP, DEH or BEX files as a local mapset,
+              pick the base game and set the file order. They must work with
+              DSDA-Doom.
+              <a href="guides/play-doom-wads-steam-deck/#your-own-wad">How to add a WAD</a>.
             </p>
           </article>
         </div>

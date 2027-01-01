@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <!-- Google tag (gtag.js) — website analytics only, configured once in this document. -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-BTYE5G8WCM"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-BTYE5G8WCM');
+    </script>
+    <title>How to play DOOM WADs on Steam Deck — DoomDeckLauncher</title>
+    <meta name="description" content="Play DOOM WADs and megawads on Steam Deck in Gaming Mode: install the launcher, find your DOOM games, pick a community map or add your own WAD files.">
+    <link rel="canonical" href="https://doomdecklauncher.com/guides/play-doom-wads-steam-deck/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="How to play DOOM WADs on Steam Deck">
+    <meta property="og:description" content="Play DOOM WADs and megawads on Steam Deck in Gaming Mode: install the launcher, find your DOOM games, pick a community map or add your own WAD files.">
+    <meta property="og:url" content="https://doomdecklauncher.com/guides/play-doom-wads-steam-deck/">
+    <meta property="og:image" content="https://doomdecklauncher.com/assets/social-preview.png">
+    <meta property="og:site_name" content="DoomDeckLauncher">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="theme-color" content="#120c0d">
+    <link rel="icon" href="../../assets/icon.png?v=e3992435bcefde15" type="image/png" sizes="256x256">
+    <link rel="stylesheet" href="../../assets/style.css?v=44210dcfeccc6023">
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="site-header wrap">
+      <a class="brand" href="../../"
+        ><img src="../../assets/emblem-small.svg" alt="DoomDeckLauncher emblem" aria-hidden="true" width="48" height="48"
+       ><span>DoomDeckLauncher</span></a
+      >
+      <nav aria-label="Main navigation">
+        <a href="../../#install">Install</a><a href="../../#guides">Guides</a
+        ><a href="https://github.com/vittau/Doom-Deck-Launcher"
+          >Source <span aria-hidden="true">↗</span></a
+        >
+      </nav>
+    </header>
+    <main id="main" class="wrap section guide">
+      <h1>How to play DOOM WADs on Steam Deck</h1>
+      <p class="lead">
+        Install DoomDeckLauncher (DDL) once in Desktop Mode and add it to Steam.
+        From then on you can browse, install and play community WADs in Gaming
+        Mode with the Deck’s own controls.
+      </p>
+
+      <h2>What you need</h2>
+      <ul>
+        <li>A Steam Deck. We test on the LCD model. Other Linux handhelds and PCs
+          work too; see <a href="../doom-wads-steamos-linux/">the Linux guide</a>.</li>
+        <li>Your own copy of DOOM or DOOM II. Most WADs are add-ons that need the
+          original game file, called an IWAD. If you own the games on Steam,
+          install them and DDL finds the files.</li>
+        <li>DDL, which is free and open source. It installs the DSDA-Doom engine
+          for you from the official release.</li>
+      </ul>
+
+      <h2>Set it up</h2>
+      <ol class="steps">
+        <li>
+          <h3>Install DDL</h3>
+          <p>Press <strong>Steam → Power → Switch to Desktop</strong>. Open
+            <a href="../../#install">doomdecklauncher.com</a> in a browser,
+            download the <code>.flatpakref</code> file, open it in
+            <strong>Discover</strong> and select <strong>Install</strong>.</p>
+        </li>
+        <li>
+          <h3>Add it to Steam</h3>
+          <p>In desktop Steam, choose <strong>Games → Add a Non-Steam Game</strong>
+            and pick DoomDeckLauncher. In the shortcut’s Properties, leave
+            <strong>Force a compatibility tool</strong> off.</p>
+        </li>
+        <li>
+          <h3>Start it in Gaming Mode</h3>
+          <p>Launch DDL from your library. Install DSDA-Doom when asked and check
+            that your DOOM games were found. If not, add their folder under
+            <strong>Settings → IWAD folders</strong>, or read
+            <a href="../find-doom-iwads-linux/">where Steam keeps the IWADs</a>.</p>
+        </li>
+        <li>
+          <h3>Pick a map and play</h3>
+          <p>Open <strong>Discover</strong>, choose a mapset and install it. DDL
+            downloads it from its published source, checks the file and sets the
+            load order and compatibility level. Press <strong>Play</strong>; quit
+            the game to return to DDL.</p>
+        </li>
+      </ol>
+      <figure>
+        <picture>
+          <source type="image/webp"
+            srcset="../../assets/discover-640.webp?v=c777d1f642cd93a2 640w, ../../assets/discover-960.webp?v=2566a72eb5e3490a 960w, ../../assets/discover-1280.webp?v=b03418f38de81cee 1280w"
+            sizes="(max-width: 840px) calc(100vw - 40px), 760px">
+          <img src="../../assets/discover.png?v=8d9f7cd6d760feda" width="1280" height="800" loading="lazy" decoding="async"
+            alt="The Discover view with mapset cards, categories and controller prompts.">
+        </picture>
+        <figcaption>Discover, rendered off-screen from the real interface with sample data.</figcaption>
+      </figure>
+
+      <h2 id="your-own-wad">Play a WAD you downloaded yourself</h2>
+      <ol>
+        <li>Put the files in a folder that will not move, such as one in your
+          home folder. DDL uses them where they are.</li>
+        <li>In <strong>Library</strong>, choose <strong>Add local mapset</strong>
+          (or press <strong>Y</strong>).</li>
+        <li>Choose the <strong>Base IWAD</strong> the WAD was made for. Its text
+          file normally says DOOM or DOOM II.</li>
+        <li>Open <strong>File order → Add files</strong>, select the WAD or ZIP and
+          any DEH or BEX patch, and confirm.</li>
+        <li>Follow the author’s load order if there is one, then choose
+          <strong>Play</strong>.</li>
+      </ol>
+
+      <h2>Will a WAD work?</h2>
+      <p>
+        DDL uses <a href="https://github.com/dsda-org/dsda-doom">DSDA-Doom</a>, which
+        is built for classic maps: vanilla, limit-removing, Boom, MBF and MBF21.
+        Mods made specifically for GZDoom or UZDoom, usually <code>.pk3</code>
+        files, need those engines instead.
+      </p>
+      <p>
+        If you only want the official campaigns and the mods offered inside the
+        game, the Steam release of
+        <a href="https://store.steampowered.com/app/2280/DOOM__DOOM_II/">DOOM + DOOM II</a>
+        has its own in-game mod browser. DDL suits you when you want its curated
+        catalog, your own WAD files or DSDA-Doom’s compatibility settings.
+      </p>
+
+      <h2>Common problems</h2>
+      <h3>“GLIBC_2.34 not found”</h3>
+      <p>Steam is forcing a compatibility tool on the shortcut. Open its
+        Properties → Compatibility and turn it off.</p>
+      <h3>DDL does not find my DOOM games</h3>
+      <p>Install the game in Steam first, then choose <strong>Rescan</strong> in
+        Settings → IWAD folders. For games on another drive, see
+        <a href="../find-doom-iwads-linux/#not-found">games that are not found</a>.</p>
+      <h3>I used GZDeck or UZDeck before</h3>
+      <p>Both projects’ pages say they are no longer in development. DDL can play the
+        classic WADs in your collection, but not mods that need GZDoom or UZDoom.</p>
+      <p>
+        Controller layouts, artwork and more fixes are in the
+        <a href="https://github.com/vittau/Doom-Deck-Launcher/blob/main/docs/steam-deck-guide.md">full Steam Deck guide</a>.
+      </p>
+      <p class="guide-install">
+        <a class="button primary" href="../../#install">Install DoomDeckLauncher</a>
+      </p>
+    </main>
+    <footer class="wrap">
+      <nav aria-label="Guides">
+        <a href="../doom-wads-steamos-linux/">DOOM WADs on SteamOS, Bazzite and Linux</a>
+        <a href="../find-doom-iwads-linux/">Find DOOM.WAD and DOOM2.WAD on Steam Deck and Linux</a>
+      </nav>
+      <p class="legal">
+        Independent project; not affiliated with or endorsed by id Software,
+        Bethesda Softworks, ZeniMax, Microsoft, Valve or the DSDA-Doom
+        maintainers. DOOM is a trademark of id Software LLC; Steam and Steam
+        Deck are trademarks of Valve Corporation. Other names belong to their
+        owners. <a href="../../assets/credits.html">Asset credits</a>.
+      </p>
+    </footer>
+  </body>
+</html>

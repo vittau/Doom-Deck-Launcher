@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <!-- Google tag (gtag.js) — website analytics only, configured once in this document. -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-BTYE5G8WCM"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-BTYE5G8WCM');
+    </script>
+    <title>DOOM WADs on SteamOS, Bazzite and Linux — DoomDeckLauncher</title>
+    <meta name="description" content="Play classic DOOM WADs with a controller on Legion Go S, ROG Ally and other SteamOS or Bazzite handhelds and Linux PCs: requirements, install steps and test status.">
+    <link rel="canonical" href="https://doomdecklauncher.com/guides/doom-wads-steamos-linux/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="DOOM WADs on SteamOS, Bazzite and Linux">
+    <meta property="og:description" content="Play classic DOOM WADs with a controller on Legion Go S, ROG Ally and other SteamOS or Bazzite handhelds and Linux PCs: requirements, install steps and test status.">
+    <meta property="og:url" content="https://doomdecklauncher.com/guides/doom-wads-steamos-linux/">
+    <meta property="og:image" content="https://doomdecklauncher.com/assets/social-preview.png">
+    <meta property="og:site_name" content="DoomDeckLauncher">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="theme-color" content="#120c0d">
+    <link rel="icon" href="../../assets/icon.png?v=e3992435bcefde15" type="image/png" sizes="256x256">
+    <link rel="stylesheet" href="../../assets/style.css?v=44210dcfeccc6023">
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="site-header wrap">
+      <a class="brand" href="../../"
+        ><img src="../../assets/emblem-small.svg" alt="DoomDeckLauncher emblem" aria-hidden="true" width="48" height="48"
+       ><span>DoomDeckLauncher</span></a
+      >
+      <nav aria-label="Main navigation">
+        <a href="../../#install">Install</a><a href="../../#guides">Guides</a
+        ><a href="https://github.com/vittau/Doom-Deck-Launcher"
+          >Source <span aria-hidden="true">↗</span></a
+        >
+      </nav>
+    </header>
+    <main id="main" class="wrap section guide">
+      <h1>DOOM WADs on SteamOS, Bazzite and other Linux devices</h1>
+      <p class="lead">
+        DoomDeckLauncher (DDL) is not limited to the Steam Deck. It works on any
+        x86-64 Linux handheld or PC that meets the requirements below, with a
+        controller or a keyboard.
+      </p>
+
+      <h2>Which devices?</h2>
+      <div class="table-scroll" tabindex="0" role="region" aria-label="Device support">
+        <table>
+          <thead><tr><th scope="col">Device</th><th scope="col">Status</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Steam Deck LCD</th><td>Works. This is our test device.</td></tr>
+            <tr><th scope="row">Steam Deck OLED</th><td>Supported, not tested by us yet</td></tr>
+            <tr><th scope="row">Legion Go S and other handhelds with SteamOS</th><td>Supported, not tested by us yet</td></tr>
+            <tr><th scope="row">ROG Ally, Legion Go and others with Bazzite</th><td>Supported, not tested by us yet</td></tr>
+            <tr><th scope="row">Linux desktops, laptops and living-room PCs</th><td>Supported, not tested by us yet</td></tr>
+            <tr><th scope="row">ARM devices, Windows, macOS</th><td>No build available</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>
+        Every supported device runs the same Linux build, and our automated checks
+        install each Flatpak release on Ubuntu 26.04 before it is published. If you try DDL on another device,
+        <a href="https://github.com/vittau/Doom-Deck-Launcher/issues">tell us how it went</a>.
+      </p>
+
+      <h2>Requirements</h2>
+      <ul>
+        <li>A 64-bit Intel or AMD processor (x86-64).</li>
+        <li>For the Flatpak: Flatpak 1.16 or newer. Ubuntu 24.04 ships 1.14, so use
+          the portable archive there.</li>
+        <li>For the portable archive: a distribution with glibc 2.34 or newer,
+          which the DSDA-Doom engine needs.</li>
+        <li>Working OpenGL graphics drivers.</li>
+        <li>Your own DOOM or DOOM II game files. DDL never includes them.</li>
+      </ul>
+
+      <h2>Install with Flatpak</h2>
+      <p>
+        Check that <code>flatpak --version</code> says 1.16 or newer. Then
+        download the install file from <a href="../../#install">the home page</a>
+        and open it in your software center, such as Discover. If nothing opens
+        it, run this in a terminal:
+      </p>
+      <pre tabindex="0"><code>flatpak install --user --from https://doomdecklauncher.com/com.doomdecklauncher.DoomDeckLauncher.flatpakref</code></pre>
+      <p>Then start DoomDeckLauncher from your application menu, or with:</p>
+      <pre tabindex="0"><code>flatpak run com.doomdecklauncher.DoomDeckLauncher</code></pre>
+
+      <h2>Install without Flatpak</h2>
+      <p>
+        Download <code>ddl-linux-x86_64.tar.gz</code> from
+        <a href="https://github.com/vittau/Doom-Deck-Launcher/releases">GitHub Releases</a>,
+        extract it, keep the folder together and run the <code>ddl</code> file
+        inside. Updates are manual with this version.
+      </p>
+
+      <h2>Use it from Steam’s Gaming Mode</h2>
+      <p>
+        On a SteamOS or Bazzite handheld, add DDL to Steam as on the Deck:
+        <strong>Games → Add a Non-Steam Game</strong>, pick DoomDeckLauncher and
+        leave the compatibility tool off. It then opens from Gaming Mode like any
+        other game. <a href="../play-doom-wads-steam-deck/">The Steam Deck guide</a>
+        covers the rest, and the steps are the same.
+      </p>
+
+      <h2>Screens and controllers</h2>
+      <p>
+        The interface was designed for 1280×800 and scales to other sizes and
+        shapes. Our automated checks cover 1280×720 to 3840×2160, including 5:4
+        and ultrawide screens. Use the built-in controls through Steam Input, a
+        gamepad your Linux system recognizes, or a keyboard: arrow keys, Enter
+        and Escape.
+      </p>
+      <p class="guide-install">
+        <a class="button primary" href="../../#install">Install DoomDeckLauncher</a>
+      </p>
+    </main>
+    <footer class="wrap">
+      <nav aria-label="Guides">
+        <a href="../play-doom-wads-steam-deck/">How to play DOOM WADs on Steam Deck</a>
+        <a href="../find-doom-iwads-linux/">Find DOOM.WAD and DOOM2.WAD on Steam Deck and Linux</a>
+      </nav>
+      <p class="legal">
+        Independent project; not affiliated with or endorsed by id Software,
+        Bethesda Softworks, ZeniMax, Microsoft, Valve or the DSDA-Doom
+        maintainers. DOOM is a trademark of id Software LLC; Steam and Steam
+        Deck are trademarks of Valve Corporation. Other names belong to their
+        owners. <a href="../../assets/credits.html">Asset credits</a>.
+      </p>
+    </footer>
+  </body>
+</html>
