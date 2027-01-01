@@ -1584,3 +1584,9 @@
     removed by D-044, under a caption that called them current; the redesign had missed it. Home,
     Discover and detail now come from one curated sample library (spec 127 R9).
   refs: [docs/specs/127-site-cathedral-journey.md, scripts/readme-screenshots.py]
+- date: 2027-01-01
+  type: change
+  summary: >-
+    DoomDeckLauncher submitted to AlternativeTo from the owner's account, at the owner's request. It waits in the
+    free review queue and is not public yet.
+  refs: [docs/outreach.md]
