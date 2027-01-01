@@ -1557,3 +1557,12 @@
     v0.0.26-any-screen published (8fa9f19; GitHub and signed Flatpak). At the owner's request it is
     a full release before Deck testing, marked Latest on 2026-12-23; TV1–TV3 pending.
   refs: [docs/releases/v0.0.26-any-screen.md, docs/deck-testing.md]
+- date: 2027-01-01
+  type: change
+  summary: >-
+    Spec 126 — the website states the validated Deck flow and support for other x86-64 Linux
+    devices, and gains three guides (WADs on Steam Deck, other Linux devices, finding IWADs).
+    Baseline before the change: Search Console showed four queries in three months, all names
+    (doomdecklauncher.com, doomdeck, uzdeck, rusted doom launcher; 37 impressions, 0 clicks); DDL
+    appeared in three of six neutral questions through OpenAI's web search.
+  refs: [docs/specs/126-site-linux-and-guides.md, docs/decisions.md]

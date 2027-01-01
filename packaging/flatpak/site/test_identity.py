@@ -51,7 +51,7 @@ class IdentityTests(unittest.TestCase):
             self.assertIn("cancel-in-progress: false", workflow)
             self.assertIn("scripts/flatpak/render-site.py", workflow)
         page = (ROOT / ".github/workflows/project-site.yml").read_text()
-        self.assertIn("index.html|robots.txt|sitemap.xml|llms.txt|404.html|assets/*|CNAME)", page)
+        self.assertIn("index.html|robots.txt|sitemap.xml|llms.txt|404.html|assets/*|guides/*|CNAME)", page)
 
     def test_signed_cleanup_retains_cname_and_new_descriptor(self):
         workflow = (ROOT / ".github/workflows/flatpak-remote.yml").read_text()

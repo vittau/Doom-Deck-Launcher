@@ -127,7 +127,7 @@ AppImage; test unchanged since 2026-10-16) and passed on rerun (attempt 2). The 
 - **Upgrade guards:** real tagged-serializer state fixtures cover releases through
   `v0.0.15-local`, including audio, Cards/List and the optional local-picker preferences.
   This is automated evidence, not a substitute for upgrading the owner's actual Deck setup.
-- **Website:** canonical domain and signed Flatpak identity are D-039. The owner confirmed
+- **Website:** guides and other-Linux support text are spec 126 (2027-01-01, D-048). Canonical domain and signed Flatpak identity are D-039. The owner confirmed
   Analytics reception of `donate_click` and `install_click`; D-040 limits them to intent.
   Owner reports Google search visibility; the live favicon is a reachable 256×256 PNG with
   an explicit home-page icon link and no observed robots block. Search-result icon display

@@ -73,7 +73,7 @@ class DiscoveryTests(unittest.TestCase):
         self.assertIn("Sitemap: https://example.com/project/sitemap.xml\n", moved)
         self.assertNotIn(BASE, moved)
 
-    def test_sitemap_lists_the_homepage_and_credits_without_invented_lastmod(self):
+    def test_sitemap_lists_every_page_without_invented_lastmod(self):
         self.render()
         text = (self.out / "sitemap.xml").read_text()
         self.assertTrue(text.startswith('<?xml version="1.0" encoding="UTF-8"?>\n'))
@@ -81,13 +81,16 @@ class DiscoveryTests(unittest.TestCase):
         self.assertEqual(root.tag, f"{{{SITEMAP_NS['s']}}}urlset")
         urls = root.findall("s:url", SITEMAP_NS)
         locs = [url.findtext("s:loc", namespaces=SITEMAP_NS) for url in urls]
-        self.assertEqual(locs, [f"{BASE}/", f"{BASE}/assets/credits.html"])
+        self.assertEqual(locs, [f"{BASE}/", *(f"{BASE}/guides/{slug}/" for slug in renderer.GUIDES),
+                                f"{BASE}/assets/credits.html"])
         for url in urls:
             self.assertEqual(len(list(url)), 1, "only <loc>; no optional lastmod is invented")
             self.assertIsNone(url.find("s:lastmod", SITEMAP_NS))
-        # Each listed URL is a real rendered page, and both stay indexable.
+        # Each listed URL is a real rendered page, and all stay indexable.
         for loc in locs:
-            relative = urlsplit(loc).path.lstrip("/") or "index.html"
+            relative = urlsplit(loc).path.lstrip("/")
+            if not relative or relative.endswith("/"):
+                relative += "index.html"
             page = self.out / relative
             self.assertTrue(page.is_file(), loc)
             self.assertNotRegex(page.read_text(), r'(?i)<meta[^>]+name="robots"[^>]+noindex')
@@ -99,7 +102,7 @@ class DiscoveryTests(unittest.TestCase):
         self.assertEqual(set(nodes), {"WebSite", "SoftwareApplication"})
         site = nodes["WebSite"]
         self.assertEqual(site["name"], "DoomDeckLauncher")
-        self.assertEqual(site["alternateName"], "DDL")
+        self.assertEqual(site["alternateName"], ["DDL", "Doom Deck Launcher"])
         self.assertEqual(site["url"], f"{BASE}/")
         app = nodes["SoftwareApplication"]
         self.assertEqual(app["name"], "DoomDeckLauncher")
@@ -111,15 +114,16 @@ class DiscoveryTests(unittest.TestCase):
         self.assertEqual(app["license"], "https://spdx.org/licenses/GPL-3.0-or-later.html")
         self.assertEqual(app["downloadUrl"], f"{BASE}/{APP_ID}.flatpakref")
         visible = text_content(text)
-        for claim in ("a Steam Deck and legally owned DOOM base-game files (IWADs)",
+        for claim in ("an x86-64 Linux device, such as a Steam Deck, and legally owned DOOM "
+                      "base-game files (IWADs)",
                       "never bundles or downloads commercial base games",
                       "GPL-3.0-or-later", "DSDA-Doom", "free, open-source"):
             self.assertIn(claim, visible)
-        # The requirement sentence stays centered on Steam Deck and owned IWADs.
+        # Spec 126: any x86-64 Linux device, with owned IWADs.
         self.assertEqual(app["softwareRequirements"],
-                         "A Steam Deck and legally owned DOOM base-game files (IWADs). "
+                         "An x86-64 Linux device, such as a Steam Deck, and legally owned DOOM "
+                         "base-game files (IWADs). "
                          "DoomDeckLauncher never bundles or downloads commercial base games.")
-        self.assertNotIn("other Linux", json.dumps(data))
         # Truth guard: no ratings, reviews, author, publisher or organization.
         for node in data["@graph"]:
             for forbidden in ("aggregateRating", "ratingValue", "review", "author",
@@ -295,7 +299,8 @@ class DiscoveryTests(unittest.TestCase):
                   '  esac\n'
                   'done\n')
         accepted = ("index.html\nrobots.txt\nsitemap.xml\nllms.txt\n404.html\nCNAME\n"
-                    "assets/home.webp\nassets/hero-1920.webp\n")
+                    "assets/home.webp\nassets/hero-1920.webp\n"
+                    "guides/play-doom-wads-steam-deck/index.html\n")
         result = subprocess.run(["bash", "-c", script], input=accepted, text=True,
                                 capture_output=True)
         self.assertEqual(result.returncode, 0, result.stdout)
@@ -311,6 +316,7 @@ class DiscoveryTests(unittest.TestCase):
         for phrase in ("Questions, answered.", "What is DoomDeckLauncher?",
                        "Is it free, and what is the license?", "Which source port does it use?",
                        "How do installation and updates work?", "Is it made for Steam Deck?",
+                       "Does it work on other Linux handhelds and PCs?",
                        "No commercial base game is bundled or downloaded"):
             self.assertIn(phrase, without_scripts)
 
@@ -325,11 +331,12 @@ class DiscoveryTests(unittest.TestCase):
                       "never\n> bundles or downloads commercial base games",
                       "legally\n> owned DOOM base-game files (IWADs)",
                       "not a\n  Flathub listing",
-                      "No Windows or macOS builds are published.",
+                      "No Windows or macOS builds are published. There is no ARM build.",
+                      "other x86-64 Linux handhelds",
+                      "supported but not tested by the project yet",
                       "GPL-3.0-or-later",
                       "https://github.com/vittau/Doom-Deck-Launcher"):
             self.assertIn(claim, text)
-        self.assertNotIn("other Linux", text)
         self.assertNotIn("rank", text.lower())
         # The local links are real rendered pages, and the file follows SITE_BASE.
         for url in (f"{BASE}/", f"{BASE}/assets/credits.html"):
@@ -339,6 +346,58 @@ class DiscoveryTests(unittest.TestCase):
         moved = (self.out / "llms.txt").read_text()
         self.assertIn("https://example.com/project/", moved)
         self.assertNotIn(BASE, moved)
+
+    def test_guides_are_self_canonical_linked_and_described(self):
+        home = self.render()
+        llms = (self.out / "llms.txt").read_text()
+        self.assertEqual({path.stem for path in (renderer.SITE / "guides").glob("*.html")},
+                         set(renderer.GUIDES))
+        for slug, (title, description) in renderer.GUIDES.items():
+            with self.subTest(slug=slug):
+                text = (self.out / "guides" / slug / "index.html").read_text()
+                url = f"{BASE}/guides/{slug}/"
+                doc = Document(text)
+                self.assertEqual([a["href"] for tag, a in doc.elements
+                                  if tag == "link" and a.get("rel") == "canonical"], [url])
+                self.assertEqual(len([1 for tag, _ in doc.elements if tag == "h1"]), 1)
+                meta = {a.get("name"): a.get("content") for tag, a in doc.elements if tag == "meta"}
+                self.assertEqual(meta["description"], description)
+                self.assertTrue(80 <= len(description) <= 170, len(description))
+                self.assertLessEqual(len(title), 60)
+                self.assertIn(f'href="guides/{slug}/"', home)
+                self.assertIn(url, llms)
+
+    def test_no_page_says_the_deck_is_untested_or_claims_other_hardware_tests(self):
+        """Spec 126 R1/R2: one device tested, others supported."""
+        self.render()
+        for page in self.out.rglob("*.html"):
+            visible = text_content(page.read_text())
+            self.assertNotIn("still need testing", visible, page)
+            self.assertNotIn("validation is still in progress", visible, page)
+        linux = text_content((self.out / "guides/doom-wads-steamos-linux/index.html").read_text())
+        for claim in ("any x86-64 Linux handheld or PC", "Supported, not tested by us yet",
+                      "Flatpak 1.16 or newer", "glibc 2.34 or newer", "No build available"):
+            self.assertIn(claim, linux)
+
+    def test_guides_never_cover_catalog_mapsets(self):
+        """D-048: no third-party content pages; guides do not name a catalog mapset."""
+        self.render()
+        titles = {match.group(1) for path in (ROOT / "catalog").glob("*.toml")
+                  if (match := re.search(r'^title = "(.+)"$', path.read_text(), re.M))}
+        self.assertGreater(len(titles), 100)
+        # Short or common-word titles would match ordinary prose.
+        titles = {title for title in titles if len(title) > 9}
+        for slug in renderer.GUIDES:
+            visible = text_content((self.out / "guides" / slug / "index.html").read_text())
+            self.assertEqual([title for title in titles if title in visible], [], slug)
+
+    def test_a_removed_guide_leaves_the_published_site(self):
+        self.render()
+        stale = self.out / "guides/old/index.html"
+        stale.parent.mkdir()
+        stale.write_text("old")
+        renderer.refresh(self.out, APP_ID, BASE)
+        self.assertFalse(stale.exists())
 
     def test_css_minifier_preserves_strings_calculations_and_selectors(self):
         css = """

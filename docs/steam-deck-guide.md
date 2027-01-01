@@ -9,6 +9,7 @@ Flatpak. Newer features may still be **Needs Deck Validation**; see the
 - [Local WADs and extra files](#local-wads-and-extra-files)
 - [Steam artwork](#make-it-look-native-in-steam)
 - [Flatpak (Discover)](#flatpak-discover)
+- [Other Linux devices](#other-linux-devices)
 - [Controller layouts](#recommended-steam-deck-controller-setup)
 - [Build from source](#build-from-source)
 - [Konsole troubleshooting](#troubleshooting-from-konsole)
@@ -197,7 +198,7 @@ and updates through Discover work on the owner's Deck; moving an existing tarbal
 Flatpak remains **Needs Deck Validation**. Publication and signed installation checks pass in CI.
 
 **Install.** In Desktop Mode open the [DDL download page](https://doomdecklauncher.com/),
-choose **Install on Steam Deck**, and open the downloaded `.flatpakref` in Discover to install.
+choose **Install on Deck or Linux**, and open the downloaded `.flatpakref` in Discover to install.
 It adds the signed DDL repository, so later launcher updates come through Discover; DDL has no
 self-update of its own. You do not need to download the `.flatpakref` again for each update.
 DSDA-Doom engine updates and the mapset catalog still update inside DDL (Settings → Engine).
@@ -258,6 +259,18 @@ tarball ran as an AppImage is not copied: DDL installs it again for the Flatpak.
 again** is remembered (B closes the question until the next start). To be asked again, delete
 `~/.var/app/com.doomdecklauncher.DoomDeckLauncher/.local/state/ddl/legacy-import.json` while DDL
 still has no data of its own.
+
+## Other Linux devices
+
+DDL works on other x86-64 Linux handhelds and PCs, not only the Steam Deck: SteamOS and Bazzite
+handhelds, and desktop distributions. Only the Steam Deck LCD has been tested on hardware; CI also
+installs each signed Flatpak on Ubuntu 26.04 and checks its version. There is no ARM, Windows or macOS build.
+
+- **Flatpak:** needs Flatpak 1.16 or newer. Ubuntu 24.04 ships 1.14; use the tarball there.
+- **Tarball:** DSDA-Doom then runs on the host and needs glibc 2.34 or newer.
+
+Installation steps are on the [website](https://doomdecklauncher.com/guides/doom-wads-steamos-linux/).
+Adding DDL to Steam and the Compatibility tool advice are the same as on the Deck.
 
 ## Recommended Steam Deck Controller Setup
 

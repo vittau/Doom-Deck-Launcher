@@ -51,6 +51,13 @@ upstream downloads and unrelated state-schema/release compatibility checks stay 
 before. README recommends the signed Flatpak and points to the website for installation.
 Spec 079.
 
+**D-048 — Other Linux devices are supported; the site never covers mapsets (Accepted, owner,
+2027-01-01).** Public text says DDL also works on x86-64 Linux devices other than the Steam Deck
+("deixe claro que vai funcionar tb em outros dispositivos que não sejam Steam Deck, desde que sejam
+Linux") and states that the Deck LCD is the only device tested so far. The Deck stays the design
+and validation target; Windows and macOS order is unchanged. The website may have guide pages but
+no page about a mapset: the owner does not want the site to discuss third-party content. Spec 126.
+
 **D-040 — Website events measure intent, never outcomes (Accepted, owner, 2026-10-22).**
 The website reports `page_view` automatically and exactly two custom events, `donate_click` and
 `install_click` (specs 085–086), both parameter-free and declared in markup. They record a click,

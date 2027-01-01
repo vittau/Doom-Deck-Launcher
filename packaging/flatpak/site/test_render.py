@@ -85,7 +85,8 @@ class RenderTests(unittest.TestCase):
         # never created or rewritten by the page renderer.
         (self.out / "ddl.flatpakrepo").touch()
         (self.out / f"{APP_ID}.flatpakref").touch()
-        for page in (self.out / "index.html", self.out / "assets/credits.html"):
+        for page in (self.out / "index.html", self.out / "assets/credits.html",
+                     *(self.out / f"guides/{slug}/index.html" for slug in renderer.GUIDES)):
             text = page.read_text()
             doc = Document(text)
             ids = [a["id"] for _, a in doc.elements if "id" in a]
@@ -108,6 +109,8 @@ class RenderTests(unittest.TestCase):
                         if resolved.path.endswith("/"):
                             local /= "index.html"
                         self.assertTrue(local.is_file(), resolved.path)
+                        if resolved.fragment:
+                            self.assertIn(f'id="{resolved.fragment}"', local.read_text())
                         continue
                     elif url.fragment:
                         self.assertIn(url.fragment, ids)
@@ -216,8 +219,10 @@ class RenderTests(unittest.TestCase):
         self.render()
         tag_id = "G-BTYE5G8WCM"
         tag_url = f"https://www.googletagmanager.com/gtag/js?id={tag_id}"
-        for page, marker in (("index.html", "Install on Steam Deck"),
-                             ("assets/credits.html", "Asset credits")):
+        for page, marker in (("index.html", "Install on Deck or Linux"),
+                             ("assets/credits.html", "Asset credits"),
+                             *((f"guides/{slug}/index.html", "Install DoomDeckLauncher")
+                               for slug in renderer.GUIDES)):
             with self.subTest(page=page):
                 text = (self.out / page).read_text()
                 scripts = [attrs for tag, attrs in Document(text).elements if tag == "script"]
@@ -284,7 +289,8 @@ class RenderTests(unittest.TestCase):
         # Only the landing page measures actions, and it still works without scripts.
         without_scripts = re.sub(r"(?is)<script\b.*?</script>", "", text)
         self.assertEqual(without_scripts.count('data-ga-event="install_click"'), 2)
-        for page in ("assets/credits.html", "404.html"):
+        for page in ("assets/credits.html", "404.html",
+                     *(f"guides/{slug}/index.html" for slug in renderer.GUIDES)):
             with self.subTest(page=page):
                 other = (self.out / page).read_text()
                 self.assertNotIn("gtag('event'", other)

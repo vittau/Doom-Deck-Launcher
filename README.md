@@ -6,13 +6,15 @@
 > This project is developed and maintained with the help of AI agents, under the direction and
 > review of its human maintainer.
 
-**A native, controller-first DOOM mapset launcher for Steam Deck, powered by the official [DSDA-Doom](https://github.com/dsda-org/dsda-doom) AppImage.**
+**A native, controller-first DOOM mapset launcher for Steam Deck and other Linux handhelds and PCs, powered by the official [DSDA-Doom](https://github.com/dsda-org/dsda-doom) AppImage.**
 
 Discover community maps, choose your setup, and play from Gaming Mode.
 Built in Rust and [Slint](https://slint.dev).
 
 **Experimental:** updates may reset launcher data; expect rough edges.
 Tested on a Steam Deck LCD in Gaming Mode; newer features may still await a Deck pass ([checklist](docs/deck-testing.md)).
+It also works on other x86-64 Linux devices, such as SteamOS and Bazzite handhelds and desktop PCs,
+which we have not tested ourselves yet ([requirements and setup](https://doomdecklauncher.com/guides/doom-wads-steamos-linux/)).
 
 | Home | Discover |
 | --- | --- |

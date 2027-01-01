@@ -42,6 +42,24 @@ ASSETS = {
 }
 
 
+# Guide pages (spec 126): slug -> title, description. Bodies are guides/<slug>.html
+# fragments in the shared guide-layout.html. Never a page about a mapset (D-048).
+GUIDES = {
+    "play-doom-wads-steam-deck": (
+        "How to play DOOM WADs on Steam Deck",
+        "Play DOOM WADs and megawads on Steam Deck in Gaming Mode: install the launcher, "
+        "find your DOOM games, pick a community map or add your own WAD files."),
+    "doom-wads-steamos-linux": (
+        "DOOM WADs on SteamOS, Bazzite and Linux",
+        "Play classic DOOM WADs with a controller on Legion Go S, ROG Ally and other SteamOS "
+        "or Bazzite handhelds and Linux PCs: requirements, install steps and test status."),
+    "find-doom-iwads-linux": (
+        "Find DOOM.WAD and DOOM2.WAD on Steam Deck and Linux",
+        "Where Steam keeps DOOM.WAD, DOOM2.WAD, TNT.WAD and PLUTONIA.WAD on Steam Deck and "
+        "Linux, which copy to use for community maps, and what to do if they are not found."),
+}
+
+
 def structured_data(site_base, app_id):
     """Machine-readable product facts, all of them also visible on the page.
 
@@ -55,7 +73,7 @@ def structured_data(site_base, app_id):
                 "@type": "WebSite",
                 "@id": f"{site_base}/#website",
                 "name": "DoomDeckLauncher",
-                "alternateName": "DDL",
+                "alternateName": ["DDL", "Doom Deck Launcher"],
                 "url": f"{site_base}/",
                 "inLanguage": "en",
             },
@@ -71,7 +89,8 @@ def structured_data(site_base, app_id):
                 "offers": {"@type": "Offer", "price": 0, "priceCurrency": "USD"},
                 "downloadUrl": f"{site_base}/{app_id}.flatpakref",
                 "softwareRequirements": (
-                    "A Steam Deck and legally owned DOOM base-game files (IWADs). "
+                    "An x86-64 Linux device, such as a Steam Deck, and legally owned DOOM "
+                    "base-game files (IWADs). "
                     "DoomDeckLauncher never bundles or downloads commercial base games."
                 ),
             },
@@ -96,8 +115,9 @@ def robots_txt(site_base):
 
 
 def sitemap_xml(site_base):
-    """The two indexable pages; no lastmod without real modification provenance."""
-    urls = (f"{site_base}/", f"{site_base}/assets/credits.html")
+    """Every indexable page; no lastmod without real modification provenance."""
+    urls = (f"{site_base}/", *(f"{site_base}/guides/{slug}/" for slug in GUIDES),
+            f"{site_base}/assets/credits.html")
     entries = "".join(f"  <url>\n    <loc>{xml_escape(url)}</loc>\n  </url>\n" for url in urls)
     return ('<?xml version="1.0" encoding="UTF-8"?>\n'
             '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
@@ -123,11 +143,14 @@ def image_derivatives():
 
 def llms_txt(site_base):
     """Short, accurate site summary for LLM agents; no ranking promise implied."""
+    guides = "".join(f"- [{title}]({site_base}/guides/{slug}/): {description}\n"
+                     for slug, (title, description) in GUIDES.items())
     return (
         "# DoomDeckLauncher (DDL)\n"
         "\n"
         "> DoomDeckLauncher is a free, open-source, controller-first launcher for\n"
-        "> community DOOM mapsets on Steam Deck, powered by DSDA-Doom. It never\n"
+        "> community DOOM mapsets on Steam Deck and other x86-64 Linux handhelds\n"
+        "> and PCs (SteamOS, Bazzite, desktop Linux), powered by DSDA-Doom. It never\n"
         "> bundles or downloads commercial base games; you bring your own legally\n"
         "> owned DOOM base-game files (IWADs).\n"
         "\n"
@@ -137,6 +160,10 @@ def llms_txt(site_base):
         "  steps, requirements and questions answered.\n"
         f"- [Asset credits]({site_base}/assets/credits.html): artwork, font and\n"
         "  community screenshot provenance.\n"
+        "\n"
+        "## Guides\n"
+        "\n"
+        f"{guides}"
         "\n"
         "## Project documentation\n"
         "\n"
@@ -151,10 +178,13 @@ def llms_txt(site_base):
         "\n"
         "- The signed Flatpak is an experimental, self-hosted channel, not a\n"
         "  Flathub listing.\n"
-        "- Requirements: a Steam Deck and legally owned DOOM base-game files\n"
-        "  (IWADs). DSDA-Doom is downloaded separately from its official upstream\n"
+        "- Requirements: an x86-64 Linux device and legally owned DOOM base-game\n"
+        "  files (IWADs). The Flatpak needs Flatpak 1.16 or newer. DSDA-Doom is downloaded separately from its official upstream\n"
         "  release inside the launcher.\n"
-        "- No Windows or macOS builds are published.\n"
+        "- Test status: installing, updating, playing and returning to the launcher\n"
+        "  work on a Steam Deck LCD in Gaming Mode. Other Linux devices are\n"
+        "  supported but not tested by the project yet.\n"
+        "- No Windows or macOS builds are published. There is no ARM build.\n"
         "- License: GPL-3.0-or-later.\n"
     )
 
@@ -220,6 +250,21 @@ def minify_css(text):
     return "".join(out).strip() + "\n"
 
 
+def guide_page(slug):
+    """Place one guide body in the shared layout; template tokens stay unresolved."""
+    title, description = GUIDES[slug]
+    links = "\n".join(f'        <a href="../{other}/">{escape(GUIDES[other][0])}</a>'
+                      for other in GUIDES if other != slug)
+    page = (SITE / "guide-layout.html").read_text()
+    for key, value in {"GUIDE_TITLE": escape(title, quote=True),
+                       "GUIDE_DESCRIPTION": escape(description, quote=True),
+                       "GUIDE_SLUG": slug, "GUIDE_LINKS": links,
+                       "GUIDE_BODY": (SITE / f"guides/{slug}.html").read_text().rstrip("\n"),
+                       }.items():
+        page = page.replace(f"@@{key}@@", value)
+    return page
+
+
 def render(output, version, published, app_id, site_base):
     """Copy only page-owned assets; leave ref, key, repo and Git state intact."""
     if not re.fullmatch(r"[0-9]+\.[0-9]+\.[0-9]+(?:[-+][A-Za-z0-9.-]+)?", version):
@@ -246,15 +291,16 @@ def render(output, version, published, app_id, site_base):
                    for name in derivatives})
     raw = {"STRUCTURED_DATA": json_ld(site_base, app_id)}
     pages = {}
-    for target, source in {"index.html": SITE / "index.html",
-                           "assets/credits.html": SITE / "credits.html",
-                           "404.html": SITE / "404.html"}.items():
-        html = source.read_text()
+    templates = {"index.html": (SITE / "index.html").read_text(),
+                 "assets/credits.html": (SITE / "credits.html").read_text(),
+                 "404.html": (SITE / "404.html").read_text(),
+                 **{f"guides/{slug}/index.html": guide_page(slug) for slug in GUIDES}}
+    for target, html in templates.items():
         for key, value in values.items():
             html = html.replace(f"@@{key}@@", escape(value, quote=True))
         for key, value in raw.items():
             html = html.replace(f"@@{key}@@", value)
-        if re.search(r"@@[A-Z_]+@@", html):
+        if re.search(r"@@[A-Z0-9_]+@@", html):
             raise ValueError("unresolved page template token")
         pages[target] = html
     output = Path(output)
@@ -272,7 +318,10 @@ def render(output, version, published, app_id, site_base):
     for name in derivatives:
         shutil.copyfile(IMAGES / name, assets / name)
     (assets / "style.css").write_text(stylesheet)
+    # The renderer owns guides/: a guide removed here also leaves the site.
+    shutil.rmtree(output / "guides", ignore_errors=True)
     for target, html in pages.items():
+        (output / target).parent.mkdir(parents=True, exist_ok=True)
         (output / target).write_text(html)
 
 
