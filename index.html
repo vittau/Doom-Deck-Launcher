@@ -86,44 +86,48 @@
 }
     </script>
     <link rel="icon" href="assets/icon.png?v=e3992435bcefde15" type="image/png" sizes="256x256">
-    <link rel="stylesheet" href="assets/style.css?v=44210dcfeccc6023">
+    <link rel="preload" href="assets/Barlow-Regular.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="assets/PirataOne-Regular.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="assets/style.css?v=de6854cfd29d64dd">
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>
-    <header class="site-header wrap">
-      <a class="brand" href="https://doomdecklauncher.com/" aria-label="DoomDeckLauncher home"
-        ><img class="brand-emblem" src="assets/emblem-small.svg" alt="DoomDeckLauncher emblem" width="64" height="64"
-       ><span class="brand-copy"><span class="brand-wordmark" aria-hidden="true"><img
-          src="assets/horizontal.svg" alt="DoomDeckLauncher wordmark" width="165" height="64"
+    <header class="site-header">
+      <div class="wrap">
+        <a class="brand" href="https://doomdecklauncher.com/" aria-label="DoomDeckLauncher home"
+          ><span class="compass" aria-hidden="true"><img src="assets/compass-frame.svg" alt="DoomDeckLauncher emblem" width="52" height="52"
+         ><img class="compass-star" src="assets/compass-star.svg" alt="Compass star" width="52" height="52"></span
+          ><span class="brand-copy"><span class="brand-wordmark" aria-hidden="true"><img
+          src="assets/wordmark.svg" alt="DoomDeckLauncher wordmark" width="88" height="36"
        ></span><span class="brand-subtitle">DoomDeckLauncher</span></span></a
-      >
-      <nav aria-label="Main navigation">
-        <a href="#install">Install</a><a href="#inside">The launcher</a
-        ><a href="#guides">Guides</a
-        ><a href="https://github.com/vittau/Doom-Deck-Launcher"
-          >Source <span aria-hidden="true">↗</span></a
         >
-      </nav>
+        <nav aria-label="Main navigation">
+          <a href="#inside">The launcher</a><a href="#install">Install</a
+          ><a href="#guides">Guides</a
+          ><a href="https://github.com/vittau/Doom-Deck-Launcher"
+            >Source <span aria-hidden="true">↗</span></a
+          >
+        </nav>
+      </div>
     </header>
     <main id="main">
-      <section class="hero" aria-labelledby="hero-title">
-        <div class="hero-art" aria-hidden="true">
-          <picture>
-            <source
-              type="image/webp"
-              srcset="assets/hero-960.webp?v=486b881477b192a5 960w, assets/hero-1920.webp?v=ae0c09071b2645d5 1920w, assets/hero-2560.webp?v=b3b39c83ed4d37d2 2560w"
-              sizes="100vw"
-           >
-            <img
-              src="assets/hero.png?v=67f3ae56e21c2b78"
-              width="3840"
-              height="1240"
-              alt="DoomDeckLauncher’s Rose Compass emblem in the window of an Ember Cathedral interior"
-              fetchpriority="high"
-           >
-          </picture>
+      <div class="journey">
+        <div class="scene" aria-hidden="true">
+          <div class="depth-far">
+            <picture><source media="(max-width: 600px)" type="image/webp" srcset="assets/apse-phone.webp?v=757b212d5d61058e"><img class="apse" srcset="assets/apse-1280.webp?v=5a64b1e338521247 1280w, assets/apse-2560.webp?v=e8c914067026ad61 2560w" sizes="max(145vw, 318vh)" src="assets/apse-2560.webp?v=e8c914067026ad61" width="3840" height="1240" alt="Ember Cathedral artwork, apse" fetchpriority="high"></picture>
+            <span class="rose-glow"></span>
+            <img class="rose" src="assets/rose.svg?v=06d3c690b76e8e05" width="283" height="283" alt="Rose window">
+          </div>
+          <div class="depth-near">
+            <picture><source media="(max-width: 600px)" type="image/webp" srcset="assets/nave-phone.webp?v=d9727aa42e0dc4fc"><img class="nave" srcset="assets/nave-1280.webp?v=d6ec4d7900c63359 1280w, assets/nave-2560.webp?v=ae7508c39de7be6c 2560w" sizes="max(145vw, 318vh)" src="assets/nave-2560.webp?v=ae7508c39de7be6c" width="3840" height="1240" alt="Ember Cathedral artwork, nave" ></picture>
+            <span class="fire-glow left"></span><span class="fire-glow right"></span>
+            <span class="flame left"><img src="assets/flame-outer.svg?v=0ffb0a867f5d0cd8" alt="Brazier flame" width="100" height="160"><img src="assets/flame-inner.svg?v=9be78e9cef540855" alt="Brazier flame core" width="100" height="160"></span>
+            <span class="flame right"><img src="assets/flame-outer.svg?v=0ffb0a867f5d0cd8" alt="Brazier flame" width="100" height="160"><img src="assets/flame-inner.svg?v=9be78e9cef540855" alt="Brazier flame core" width="100" height="160"></span>
+          </div>
         </div>
-        <div class="wrap hero-grid">
+        <canvas class="embers" aria-hidden="true"></canvas>
+        <div class="wrap journey-grid">
+          <section class="hero" aria-labelledby="hero-title">
           <div class="hero-copy">
             <p class="eyebrow">
               <span class="spark" aria-hidden="true">✦</span> Made for your next
@@ -148,6 +152,9 @@
               Downloads a .flatpakref · Steam Deck: open it with Discover in
               Desktop Mode
             </p>
+            <a class="quiet-link" href="#install"
+              >See the setup steps <span aria-hidden="true">↓</span></a
+            >
             <p class="release">
               <span class="status-dot" aria-hidden="true"></span> Experimental ·
               v0.0.26 · Published <time datetime="2026-12-22">2026-12-22</time>
@@ -170,161 +177,114 @@
                ><span class="bmc-btn-text">Donate</span></a
               >
             </div>
-            <a class="quiet-link" href="#install"
-              >See the setup steps <span aria-hidden="true">↓</span></a
-            >
           </div>
-          <figure class="hero-screen">
-            <div class="window-label">
-              <span aria-hidden="true">✦</span> A library beyond the originals
-              <span>DDL / DISCOVER</span>
-            </div>
-            <a
-              href="assets/discover.png?v=8d9f7cd6d760feda"
-              aria-label="View full-size Discover screenshot"
+          </section>
+          <div class="deck-column">
+            <span class="halo" aria-hidden="true"></span>
+            <div class="deck-stage">
+            <div class="deck" data-cue="">
+              <div class="deck-screen"><a class="on" href="assets/discover.png?v=8d9f7cd6d760feda" aria-label="View full-size Discover screenshot"
               ><picture
                 ><source
                   type="image/webp"
                   srcset="assets/discover-640.webp?v=c777d1f642cd93a2 640w, assets/discover-960.webp?v=2566a72eb5e3490a 960w, assets/discover-1280.webp?v=b03418f38de81cee 1280w"
-                  sizes="(max-width: 720px) calc(100vw - 40px), (max-width: 1050px) calc(50vw - 25px), 626px"
-               ><img
-                  src="assets/discover.png?v=8d9f7cd6d760feda"
-                  width="1280"
-                  height="800"
-                  alt="The launcher’s Discover view, with community mapset cards, the category strip, the catalog source date and controller prompts."
-                  fetchpriority="high"
-             ></picture></a>
-            <figcaption>
-              Launcher preview with sample data.<br>Published builds may differ.
-            </figcaption>
-          </figure>
-        </div>
-      </section>
-      <div class="promise-bar">
-        <div class="wrap">
-          <span>Controller-first navigation</span
-          ><span>Curated mapsets &amp; load order</span
-          ><span>Powered by DSDA-Doom</span>
-        </div>
-      </div>
-
-      <section id="inside" class="wrap section" aria-labelledby="inside-title">
-        <div class="section-heading">
-          <div>
-            <p class="eyebrow">Less setup. More discovery.</p>
-            <h2 id="inside-title">Find your next obsession.</h2>
+                  sizes="(max-width: 1150px) 50vw, 440px"
+               ><img src="assets/discover.png?v=8d9f7cd6d760feda" width="1280" height="800"
+                alt="The launcher’s Discover view, with community mapset cards, the category strip, the catalog source date and controller prompts."
+             ></picture></a></div>
+              <img class="deck-body" srcset="assets/deck-1100.webp?v=5912dad9bcfa653b 1100w, assets/deck-1600.webp?v=dfac06f4227e7f0c 1600w, assets/deck-2200.webp?v=606de67249c2a619 2200w" sizes="(max-width: 1150px) 126vw, 75vw"
+                src="assets/deck-2200.webp?v=606de67249c2a619" width="3000" height="1560" alt="Steam Deck running DoomDeckLauncher" fetchpriority="high">
+              <span class="deck-light" aria-hidden="true"></span>
+              <span class="cue cue-pad" aria-hidden="true"></span><span class="cue cue-a" aria-hidden="true"></span><span class="cue cue-b" aria-hidden="true"></span>
+            </div>
+            <p class="deck-note">Launcher preview with sample data. Published builds may differ.</p>
+            </div>
           </div>
-          <p>
-            DoomDeckLauncher collects community DOOM mapsets in one library.
-            Browse the catalog, choose a setup and keep your adventures
-            together.
-          </p>
-        </div>
-        <div class="features">
-          <article>
-            <span class="feature-number">01 / DISCOVER</span>
-            <h3>A world of mapsets</h3>
-            <p>
-              Explore categories and tags, save favorites and find a new reason
-              to return to DOOM.
-            </p>
-          </article>
-          <article>
-            <span class="feature-number">02 / PREPARE</span>
-            <h3>The details, in order</h3>
-            <p>
-              Curated recipes define components and load order. Review your
-              setup before you play.
-            </p>
-          </article>
-          <article>
-            <span class="feature-number">03 / PLAY</span>
-            <h3>Your own corner of hell</h3>
-            <p>
-              Bring your legally owned base games. Keep engine settings,
-              profiles and saves organized.
-            </p>
-          </article>
-        </div>
-        <div class="screens">
-          <figure>
-            <a
-              href="assets/home.png?v=ddacfae1aa2f0f4d"
-              aria-label="View full-size Home screenshot"
-              ><picture
-                ><source
-                  type="image/webp"
-                  srcset="assets/home-640.webp?v=ddde763b303488b8 640w, assets/home-960.webp?v=b29a6eee65fd4ad1 960w, assets/home-1280.webp?v=36e79b94f751eefc 1280w"
-                  sizes="(max-width: 720px) calc(100vw - 40px), (max-width: 1050px) calc(50vw - 42px), 606px"
-               ><img
-                  src="assets/home.png?v=ddacfae1aa2f0f4d"
-                  width="1280"
-                  height="800"
-                  loading="lazy"
-                  decoding="async"
-                  alt="Home view with recently played mapsets and controller navigation."
-             ></picture></a>
-            <figcaption>
-              <span>HOME</span> Pick up your next adventure.
-            </figcaption>
-          </figure>
-          <figure>
-            <a
-              href="assets/play-setup.png?v=3afbdc95a3465233"
-              aria-label="View full-size Play setup screenshot"
-              ><picture
-                ><source
-                  type="image/webp"
-                  srcset="assets/play-setup-640.webp?v=a9c1dfdda62b4e89 640w, assets/play-setup-960.webp?v=d3bf676ce63ca75e 960w, assets/play-setup-1280.webp?v=3b92cce7504cfd32 1280w"
-                  sizes="(max-width: 720px) calc(100vw - 40px), (max-width: 1050px) calc(50vw - 42px), 606px"
-               ><img
-                  src="assets/play-setup.png?v=3afbdc95a3465233"
-                  width="1280"
-                  height="800"
-                  loading="lazy"
-                  decoding="async"
-                  alt="Play setup with optional components, skill, pistol start and content load order."
-             ></picture></a>
-            <figcaption>
-              <span>PLAY SETUP</span> Make the run your own.
-            </figcaption>
-          </figure>
-          <figure>
-            <a href="assets/mapset-detail.png?v=a4498256f2732976" aria-label="View full-size mapset detail screenshot"
+          <section id="inside" class="tour" aria-labelledby="inside-title">
+            <div class="tour-intro">
+              <p class="eyebrow">Less setup. More discovery.</p>
+              <h2 id="inside-title">Find your next obsession.</h2>
+              <p>
+                DoomDeckLauncher collects community DOOM mapsets in one library.
+                Browse and install WADs and megawads, review their load order
+                and play them with DSDA-Doom, all from your controller.
+              </p>
+            </div>
+            <article class="tour-step" data-cue="pad">
+              <span class="feature-number">01 / DISCOVER</span>
+              <h3>A world of mapsets</h3>
+              <p>Explore categories and tags, save favorites and find a new reason to return to DOOM.</p>
+            </article>
+            <article class="tour-step" data-cue="a">
+              <span class="feature-number">02 / CHOOSE</span>
+              <h3>Know what you are about to play</h3>
+              <p>See who made it, which game it needs and how it looks before you install it.</p>
+              <figure class="tour-shot"><a href="assets/mapset-detail.png?v=a4498256f2732976" aria-label="View full-size mapset detail screenshot"
               ><picture
                 ><source
                   type="image/webp"
                   srcset="assets/mapset-detail-640.webp?v=4bac33e0966bc6ed 640w, assets/mapset-detail-960.webp?v=07a8efd9db3cd073 960w, assets/mapset-detail-1280.webp?v=62c1a677bbd09bb2 1280w"
-                  sizes="(max-width: 720px) calc(100vw - 40px), (max-width: 1050px) calc(50vw - 42px), 606px"
+                  sizes="(max-width: 1150px) calc(100vw - 40px), 640px"
                ><img src="assets/mapset-detail.png?v=a4498256f2732976" width="1280" height="800" loading="lazy" decoding="async"
                 alt="Mapset detail with author, description, base game requirement, tags and favorite."
-             ></picture></a>
-            <figcaption><span>MAPSET DETAIL</span> Know what you are about to play.</figcaption>
-          </figure>
-          <figure>
-            <a href="assets/audio-settings.png?v=fc7f7016095d2f49" aria-label="View full-size Audio settings screenshot"
+             ></picture></a></figure>
+            </article>
+            <article class="tour-step" data-cue="a">
+              <span class="feature-number">03 / PREPARE</span>
+              <h3>The details, in order</h3>
+              <p>Curated recipes define components and load order. Review your setup before you play.</p>
+              <figure class="tour-shot"><a href="assets/play-setup.png?v=3afbdc95a3465233" aria-label="View full-size Play setup screenshot"
+              ><picture
+                ><source
+                  type="image/webp"
+                  srcset="assets/play-setup-640.webp?v=a9c1dfdda62b4e89 640w, assets/play-setup-960.webp?v=d3bf676ce63ca75e 960w, assets/play-setup-1280.webp?v=3b92cce7504cfd32 1280w"
+                  sizes="(max-width: 1150px) calc(100vw - 40px), 640px"
+               ><img src="assets/play-setup.png?v=3afbdc95a3465233" width="1280" height="800" loading="lazy" decoding="async"
+                alt="Play setup with optional components, skill, pistol start and content load order."
+             ></picture></a></figure>
+            </article>
+            <article class="tour-step" data-cue="pad">
+              <span class="feature-number">04 / TUNE</span>
+              <h3>Hear it your way</h3>
+              <p>Keep the default MIDI soundfont or download another one from the audio settings.</p>
+              <figure class="tour-shot"><a href="assets/audio-settings.png?v=fc7f7016095d2f49" aria-label="View full-size Audio settings screenshot"
               ><picture
                 ><source
                   type="image/webp"
                   srcset="assets/audio-settings-640.webp?v=9029f636476a5b77 640w, assets/audio-settings-960.webp?v=44b43d5312d9f051 960w, assets/audio-settings-1280.webp?v=07da1ace0c14fccf 1280w"
-                  sizes="(max-width: 720px) calc(100vw - 40px), (max-width: 1050px) calc(50vw - 42px), 606px"
+                  sizes="(max-width: 1150px) calc(100vw - 40px), 640px"
                ><img src="assets/audio-settings.png?v=fc7f7016095d2f49" width="1280" height="800" loading="lazy" decoding="async"
                 alt="Audio settings with the default MIDI soundfont selected and an optional Arachno download."
-             ></picture></a>
-            <figcaption><span>AUDIO</span> Choose your MIDI soundfont.</figcaption>
-          </figure>
+             ></picture></a></figure>
+            </article>
+            <article class="tour-step" data-cue="a">
+              <span class="feature-number">05 / RETURN</span>
+              <h3>Your own corner of hell</h3>
+              <p>Bring your legally owned base games. Keep engine settings, profiles and saves organized, and continue where you left off.</p>
+              <figure class="tour-shot"><a href="assets/home.png?v=ddacfae1aa2f0f4d" aria-label="View full-size Home screenshot"
+              ><picture
+                ><source
+                  type="image/webp"
+                  srcset="assets/home-640.webp?v=ddde763b303488b8 640w, assets/home-960.webp?v=b29a6eee65fd4ad1 960w, assets/home-1280.webp?v=36e79b94f751eefc 1280w"
+                  sizes="(max-width: 1150px) calc(100vw - 40px), 640px"
+               ><img src="assets/home.png?v=ddacfae1aa2f0f4d" width="1280" height="800" loading="lazy" decoding="async"
+                alt="Home view with recently played mapsets and controller navigation."
+             ></picture></a></figure>
+            </article>
+            <p class="caption">
+              Current Slint UI rendered off-screen with sample data, shared with the README. Map imagery belongs to
+              its respective creators; <a href="#credits">see credits</a>.
+            </p>
+          </section>
         </div>
-        <p class="caption">
-          Current Slint UI rendered off-screen with sample data, shared with the README. Map imagery belongs to
-          its respective creators; <a href="#credits">see credits</a>.
-        </p>
-      </section>
+      </div>
 
       <section
         id="install"
         class="install-section section"
         aria-labelledby="install-title"
       >
+        <span class="moulding" aria-hidden="true"></span>
         <div class="wrap install-grid">
           <div class="install-intro">
             <p class="eyebrow">Your first launch</p>
@@ -346,7 +306,7 @@
               ><span aria-hidden="true">↓</span> Install on Deck or Linux</a
             >
             <p class="download-note">
-              Signed Flatpak · Experimental channel
+              Signed Flatpak · Experimental channel · Needs Flatpak 1.16 or newer
             </p>
           </div>
           <ol class="steps">
@@ -366,10 +326,10 @@
               <p>
                 In Steam, choose <strong>Games → Add a Non-Steam Game</strong>.
                 Select DoomDeckLauncher if listed. Otherwise browse to
-                <code>/usr/bin/flatpak</code> and set launch options to
-                <code>run com.doomdecklauncher.DoomDeckLauncher</code>. Rename the shortcut to
-                DoomDeckLauncher.
+                <code>/usr/bin/flatpak</code>, rename the shortcut to
+                DoomDeckLauncher and set its launch options to:
               </p>
+              <pre tabindex="0"><code>run com.doomdecklauncher.DoomDeckLauncher</code></pre>
               <p>
                 In Properties → Compatibility, leave
                 <strong>Force a compatibility tool</strong> off (tool: none).
@@ -378,8 +338,9 @@
             <li>
               <h3>Bring your games. Find a map.</h3>
               <p>
-                Launch DDL, install the official DSDA-Doom engine and add a
-                folder containing your own IWADs. Return to Gaming Mode,
+                Launch DDL, install the official DSDA-Doom engine and check that
+                your games were found. If not, add their folder under
+                <strong>Settings → IWAD folders</strong>. Return to Gaming Mode,
                 <a
                   href="https://github.com/vittau/Doom-Deck-Launcher/blob/main/docs/steam-deck-guide.md#recommended-steam-deck-controller-setup"
                   >configure your controller layout</a
@@ -390,6 +351,133 @@
         </div>
       </section>
 
+      <section id="guides" class="wrap section guides" aria-labelledby="guides-title">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Step by step</p>
+            <h2 id="guides-title">Guides.</h2>
+          </div>
+        </div>
+        <div class="features guide-cards">
+          <article>
+            <h3><a href="guides/play-doom-wads-steam-deck/">Play DOOM WADs on Steam Deck</a></h3>
+            <p>From a fresh Deck to a community map in Gaming Mode, including your own WAD files.</p>
+          </article>
+          <article>
+            <h3><a href="guides/doom-wads-steamos-linux/">SteamOS, Bazzite and Linux PCs</a></h3>
+            <p>What DDL needs on other handhelds and desktops, and how to install it there.</p>
+          </article>
+          <article>
+            <h3><a href="guides/find-doom-iwads-linux/">Find your DOOM IWADs</a></h3>
+            <p>Where Steam keeps DOOM.WAD and DOOM2.WAD on Linux, and which copy to use.</p>
+          </article>
+        </div>
+      </section>
+
+      <section
+        id="questions"
+        class="wrap section questions"
+        aria-labelledby="questions-title"
+      >
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Before you install</p>
+            <h2 id="questions-title">Questions, answered.</h2>
+          </div>
+          <p>
+            What DoomDeckLauncher is, what it needs from you, and what it leaves
+            to the games you already own.
+          </p>
+        </div>
+        <div class="qa-list">
+          <details name="qa">
+            <summary><h3>What is DoomDeckLauncher?</h3></summary>
+            <p>
+              DoomDeckLauncher (DDL) is a free, open-source launcher for
+              Steam Deck and other Linux devices that keeps community DOOM mapsets, curated load order, engine
+              settings, profiles and saves in one controller-first library. It
+              starts mapsets with DSDA-Doom. It is an independent project, not a
+              DOOM re-release and not a game download service.
+            </p>
+          </details>
+          <details name="qa">
+            <summary><h3>Is it free, and what is the license?</h3></summary>
+            <p>
+              Yes. DDL is free software under GPL-3.0-or-later, with no account,
+              subscription or paid tier. You still need to own the DOOM games
+              whose IWAD files you add.
+            </p>
+          </details>
+          <details name="qa">
+            <summary><h3>Does it include DOOM or the mapsets?</h3></summary>
+            <p>
+              No commercial base game is bundled or downloaded. You point DDL at
+              a folder holding your own IWADs, and DDL installs community
+              mapsets from their published releases. Mapset imagery and credits
+              stay with their authors.
+            </p>
+          </details>
+          <details name="qa">
+            <summary><h3>Which source port does it use?</h3></summary>
+            <p>
+              DSDA-Doom only. The official engine release is downloaded
+              separately from its upstream project inside DDL. GZDoom and other
+              source ports are not supported.
+            </p>
+          </details>
+          <details name="qa">
+            <summary><h3>How do installation and updates work?</h3></summary>
+            <p>
+              Download the signed <code>.flatpakref</code>, open it in Discover
+              in Desktop Mode and install. Discover then delivers launcher
+              updates from this self-hosted experimental remote — not Flathub.
+              Engine and catalog updates arrive inside DDL, and installed
+              mapsets, profiles and saves survive app updates. A
+              <code>ddl-linux-x86_64.tar.gz</code> archive is available on
+              GitHub Releases instead.
+            </p>
+          </details>
+          <details name="qa">
+            <summary><h3>Is it made for Steam Deck?</h3></summary>
+            <p>
+              Yes. DDL is designed controller-first for the Deck and its
+              1280×800 screen. Installing, updating, finding your games, playing
+              and returning to DDL work on a Steam Deck LCD in Gaming Mode. You
+              install it once in Desktop Mode, add it to Steam and play from
+              Gaming Mode.
+            </p>
+          </details>
+          <details name="qa">
+            <summary><h3>Does it work on other Linux handhelds and PCs?</h3></summary>
+            <p>
+              Yes, on any x86-64 Linux device: SteamOS and Bazzite handhelds
+              such as the Legion Go S or ROG Ally, and desktop PCs. The Steam
+              Deck LCD is the only device we have tested so far. There are no
+              ARM, Windows or macOS builds.
+              <a href="guides/doom-wads-steamos-linux/">See requirements and setup</a>.
+            </p>
+          </details>
+          <details name="qa">
+            <summary><h3>Can I play WADs that are not in the catalog?</h3></summary>
+            <p>
+              Yes. Add your own WAD, ZIP, DEH or BEX files as a local mapset,
+              pick the base game and set the file order. They must work with
+              DSDA-Doom.
+              <a href="guides/play-doom-wads-steam-deck/#your-own-wad">How to add a WAD</a>.
+            </p>
+          </details>
+        </div>
+        <p class="caption">
+          More detail:
+          <a href="https://github.com/vittau/Doom-Deck-Launcher/blob/main/docs/steam-deck-guide.md"
+            >the Steam Deck guide</a
+          >
+          and the
+          <a href="https://github.com/vittau/Doom-Deck-Launcher/blob/main/docs/research/flatpak.md"
+            >Flatpak research notes</a
+          >.
+        </p>
+      </section>
       <section
         class="wrap section essentials"
         aria-labelledby="essentials-title"
@@ -484,132 +572,26 @@
         </details>
       </section>
 
-      <section id="guides" class="wrap section guides" aria-labelledby="guides-title">
-        <div class="section-heading">
-          <div>
-            <p class="eyebrow">Step by step</p>
-            <h2 id="guides-title">Guides.</h2>
+      <section class="closing" aria-labelledby="closing-title">
+        <div class="scene" aria-hidden="true">
+          <div class="depth-far">
+            <picture><source media="(max-width: 600px)" type="image/webp" srcset="assets/apse-phone.webp?v=757b212d5d61058e"><img class="apse" srcset="assets/apse-1280.webp?v=5a64b1e338521247 1280w, assets/apse-2560.webp?v=e8c914067026ad61 2560w" sizes="max(145vw, 318vh)" src="assets/apse-2560.webp?v=e8c914067026ad61" width="3840" height="1240" alt="Ember Cathedral artwork, apse" loading="lazy"></picture>
+            <span class="rose-glow"></span>
+            <img class="rose" src="assets/rose.svg?v=06d3c690b76e8e05" width="283" height="283" alt="Rose window">
+          </div>
+          <div class="depth-near">
+            <picture><source media="(max-width: 600px)" type="image/webp" srcset="assets/nave-phone.webp?v=d9727aa42e0dc4fc"><img class="nave" srcset="assets/nave-1280.webp?v=d6ec4d7900c63359 1280w, assets/nave-2560.webp?v=ae7508c39de7be6c 2560w" sizes="max(145vw, 318vh)" src="assets/nave-2560.webp?v=ae7508c39de7be6c" width="3840" height="1240" alt="Ember Cathedral artwork, nave" loading="lazy"></picture>
+            <span class="fire-glow left"></span><span class="fire-glow right"></span>
+            <span class="flame left"><img src="assets/flame-outer.svg?v=0ffb0a867f5d0cd8" alt="Brazier flame" width="100" height="160"><img src="assets/flame-inner.svg?v=9be78e9cef540855" alt="Brazier flame core" width="100" height="160"></span>
+            <span class="flame right"><img src="assets/flame-outer.svg?v=0ffb0a867f5d0cd8" alt="Brazier flame" width="100" height="160"><img src="assets/flame-inner.svg?v=9be78e9cef540855" alt="Brazier flame core" width="100" height="160"></span>
           </div>
         </div>
-        <div class="features">
-          <article>
-            <h3><a href="guides/play-doom-wads-steam-deck/">Play DOOM WADs on Steam Deck</a></h3>
-            <p>From a fresh Deck to a community map in Gaming Mode, including your own WAD files.</p>
-          </article>
-          <article>
-            <h3><a href="guides/doom-wads-steamos-linux/">SteamOS, Bazzite and Linux PCs</a></h3>
-            <p>What DDL needs on other handhelds and desktops, and how to install it there.</p>
-          </article>
-          <article>
-            <h3><a href="guides/find-doom-iwads-linux/">Find your DOOM IWADs</a></h3>
-            <p>Where Steam keeps DOOM.WAD and DOOM2.WAD on Linux, and which copy to use.</p>
-          </article>
+        <canvas class="embers" aria-hidden="true"></canvas>
+        <div class="wrap">
+          <h2 id="closing-title">The doors are open.</h2>
+          <p>Free, open source and made for the DOOM mapping community.</p>
+          <a class="button primary" href="#install">Start with the setup steps</a>
         </div>
-      </section>
-
-      <section
-        id="questions"
-        class="wrap section questions"
-        aria-labelledby="questions-title"
-      >
-        <div class="section-heading">
-          <div>
-            <p class="eyebrow">Before you install</p>
-            <h2 id="questions-title">Questions, answered.</h2>
-          </div>
-          <p>
-            What DoomDeckLauncher is, what it needs from you, and what it leaves
-            to the games you already own.
-          </p>
-        </div>
-        <div class="qa-grid">
-          <article>
-            <h3>What is DoomDeckLauncher?</h3>
-            <p>
-              DoomDeckLauncher (DDL) is a free, open-source launcher for
-              Steam Deck and other Linux devices that keeps community DOOM mapsets, curated load order, engine
-              settings, profiles and saves in one controller-first library. It
-              starts mapsets with DSDA-Doom. It is an independent project, not a
-              DOOM re-release and not a game download service.
-            </p>
-          </article>
-          <article>
-            <h3>Is it free, and what is the license?</h3>
-            <p>
-              Yes. DDL is free software under GPL-3.0-or-later, with no account,
-              subscription or paid tier. You still need to own the DOOM games
-              whose IWAD files you add.
-            </p>
-          </article>
-          <article>
-            <h3>Does it include DOOM or the mapsets?</h3>
-            <p>
-              No commercial base game is bundled or downloaded. You point DDL at
-              a folder holding your own IWADs, and DDL installs community
-              mapsets from their published releases. Mapset imagery and credits
-              stay with their authors.
-            </p>
-          </article>
-          <article>
-            <h3>Which source port does it use?</h3>
-            <p>
-              DSDA-Doom only. The official engine release is downloaded
-              separately from its upstream project inside DDL. GZDoom and other
-              source ports are not supported.
-            </p>
-          </article>
-          <article>
-            <h3>How do installation and updates work?</h3>
-            <p>
-              Download the signed <code>.flatpakref</code>, open it in Discover
-              in Desktop Mode and install. Discover then delivers launcher
-              updates from this self-hosted experimental remote — not Flathub.
-              Engine and catalog updates arrive inside DDL, and installed
-              mapsets, profiles and saves survive app updates. A
-              <code>ddl-linux-x86_64.tar.gz</code> archive is available on
-              GitHub Releases instead.
-            </p>
-          </article>
-          <article>
-            <h3>Is it made for Steam Deck?</h3>
-            <p>
-              Yes. DDL is designed controller-first for the Deck and its
-              1280×800 screen. Installing, updating, finding your games, playing
-              and returning to DDL work on a Steam Deck LCD in Gaming Mode. You
-              install it once in Desktop Mode, add it to Steam and play from
-              Gaming Mode.
-            </p>
-          </article>
-          <article>
-            <h3>Does it work on other Linux handhelds and PCs?</h3>
-            <p>
-              Yes, on any x86-64 Linux device: SteamOS and Bazzite handhelds
-              such as the Legion Go S or ROG Ally, and desktop PCs. The Steam
-              Deck LCD is the only device we have tested so far. There are no
-              ARM, Windows or macOS builds.
-              <a href="guides/doom-wads-steamos-linux/">See requirements and setup</a>.
-            </p>
-          </article>
-          <article>
-            <h3>Can I play WADs that are not in the catalog?</h3>
-            <p>
-              Yes. Add your own WAD, ZIP, DEH or BEX files as a local mapset,
-              pick the base game and set the file order. They must work with
-              DSDA-Doom.
-              <a href="guides/play-doom-wads-steam-deck/#your-own-wad">How to add a WAD</a>.
-            </p>
-          </article>
-        </div>
-        <p class="caption">
-          More detail:
-          <a href="https://github.com/vittau/Doom-Deck-Launcher/blob/main/docs/steam-deck-guide.md"
-            >the Steam Deck guide</a
-          >
-          and the
-          <a href="https://github.com/vittau/Doom-Deck-Launcher/blob/main/docs/research/flatpak.md"
-            >Flatpak research notes</a
-          >.
-        </p>
       </section>
     </main>
     <footer id="credits" class="wrap">
@@ -648,7 +630,7 @@
         <a href="https://github.com/NightFright2k19/doom_widehud"
           >NightFright and contributors</a
         >
-        (GPL-3.0).
+        (GPL-3.0). Steam Deck image: Valve press kit.
       </p>
       <p class="legal">
         Independent project; not affiliated with or endorsed by id Software,
@@ -673,5 +655,6 @@
         });
       })();
     </script>
+    <script src="assets/site.js?v=300e58f10504c85b" defer></script>
   </body>
 </html>
