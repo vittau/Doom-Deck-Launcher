@@ -1564,5 +1564,8 @@
     devices, and gains three guides (WADs on Steam Deck, other Linux devices, finding IWADs).
     Baseline before the change: Search Console showed four queries in three months, all names
     (doomdecklauncher.com, doomdeck, uzdeck, rusted doom launcher; 37 impressions, 0 clicks); DDL
-    appeared in three of six neutral questions through OpenAI's web search.
+    appeared in three of six neutral questions through OpenAI's web search. Bing (since
+    2026-10-22): 60 impressions, 1 click, 13 Copilot citations, no backlinks; queries include
+    "dsda doom launcher" at position 8. Its missing-title warning is the plain-text
+    Barlow-OFL.txt, so no fix is needed. Page changes now notify IndexNow.
   refs: [docs/specs/126-site-linux-and-guides.md, docs/decisions.md]
