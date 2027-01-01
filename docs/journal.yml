@@ -1562,8 +1562,9 @@
   summary: >-
     Spec 126 — the website states the validated Deck flow and support for other x86-64 Linux
     devices, and gains three guides (WADs on Steam Deck, other Linux devices, finding IWADs).
-    Baseline before the change: Search Console showed four queries in three months, all names
-    (doomdecklauncher.com, doomdeck, uzdeck, rusted doom launcher; 37 impressions, 0 clicks); DDL
+    Baseline before the change: Search Console had 15 clicks, 208 impressions and average position
+    5.1 in three months; the four queries it lists are all names (doomdecklauncher.com, doomdeck,
+    uzdeck, rusted doom launcher). Indexing of the home page and guides was requested that day. DDL
     appeared in three of six neutral questions through OpenAI's web search. Bing (since
     2026-10-22): 60 impressions, 1 click, 13 Copilot citations, no backlinks; queries include
     "dsda doom launcher" at position 8. Its missing-title warning is the plain-text
