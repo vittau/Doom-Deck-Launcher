@@ -1,6 +1,6 @@
 # 127 — Website: the cathedral journey
 
-**Status:** In review (owner approves the preview before publication) · **Depends on:** 083, 126
+**Status:** Implemented, owner-approved 2027-01-01 · **Depends on:** 083, 126
 **Origin:** owner, 2027-01-01: make the site more interesting, beautiful and dynamic (scroll
 animation, moving details), tastefully and without excess; show DDL on a real Steam Deck render;
 have GPT-6.3 Astra (high) judge visual quality, usability, readability, SEO and indexability, and

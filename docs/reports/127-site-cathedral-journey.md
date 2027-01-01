@@ -42,5 +42,5 @@ Not applied: a deployment concern already covered by the publisher's checks, and
 ## Open
 
 - **Needs Deck validation:** smoothness in the Deck's own browser. Only still frames were reviewed.
-- No explicit licence was found for Valve's press render; it is credited to Valve. Owner's decision.
-- Publication waits for the owner's approval.
+- No explicit licence was found for Valve's press render; it is credited to Valve. The owner
+  approved its use (D-049).

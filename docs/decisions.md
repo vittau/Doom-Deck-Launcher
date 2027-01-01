@@ -51,6 +51,12 @@ upstream downloads and unrelated state-schema/release compatibility checks stay 
 before. README recommends the signed Flatpak and points to the website for installation.
 Spec 079.
 
+**D-049 — The website is a walk through the cathedral, on Valve's Deck render (Accepted, owner,
+2027-01-01).** The site opens on the project's cathedral art in layers, with scroll-linked motion
+that is decoration only: content never depends on it. The owner chose Valve's press render of the
+Steam Deck to show the launcher and approved publishing it knowing that no explicit licence was
+found; it is credited to Valve and is replaced if Valve objects. Spec 127.
+
 **D-048 — Other Linux devices are supported; the site never covers mapsets (Accepted, owner,
 2027-01-01).** Public text says DDL also works on x86-64 Linux devices other than the Steam Deck
 ("deixe claro que vai funcionar tb em outros dispositivos que não sejam Steam Deck, desde que sejam
