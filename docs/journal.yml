@@ -1577,3 +1577,10 @@
     the launcher, a five-step tour, and guides in the same style. GPT-6.3 Astra (high) scored it 8.0
     and then 8.6; the second round's findings were fixed afterwards. The owner approved the preview.
   refs: [docs/specs/127-site-cathedral-journey.md, docs/reports/127-site-cathedral-journey.md, docs/decisions.md]
+- date: 2027-01-01
+  type: change
+  summary: >-
+    Shared screenshots refreshed. The published ones dated from 2026-10-21 and showed a skill setting
+    removed by D-044, under a caption that called them current; the redesign had missed it. Home,
+    Discover and detail now come from one curated sample library (spec 127 R9).
+  refs: [docs/specs/127-site-cathedral-journey.md, scripts/readme-screenshots.py]

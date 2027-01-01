@@ -2390,3 +2390,149 @@ fn updated_screenshot_reaches_card_band_and_detail_offline() {
     );
     write_png("124-offline-detail.png", &render(&window));
 }
+
+/// Spec 127 R9: the Home, Discover and Mapset detail images shared by the README,
+/// the website and the blog. Real catalog, real interface, disclosed sample state:
+/// both base games found, one installed mapset with progress, two more favorites.
+#[test]
+fn showcase_screens() {
+    if isolated(module_path!(), "showcase_screens") {
+        return;
+    }
+    use ddl_core::engines::dsda::{Complevel, InstalledEngine, Mode, Origin};
+    // The source date of the embedded catalog when these images were last reviewed.
+    const SHOWCASE_SERIAL: u64 = 1_797_118_571;
+    const INSTALLED_ID: &str = "ancient-aliens";
+    const FAVORITES: [&str; 3] = [INSTALLED_ID, "antaresian-reliquary", "auger-zenith"];
+    let (window, ui) = setup();
+    ui.show().unwrap();
+    let temp = tempfile::tempdir().unwrap();
+    let mut r = owner_runtime(temp.path(), &ui);
+    let index = {
+        let snapshot = r.snapshot.as_mut().unwrap();
+        snapshot.catalog.serial = SHOWCASE_SERIAL;
+        let mut doom2 = snapshot.iwads[0].clone();
+        doom2.game = Some(Game::Doom2);
+        doom2.variant = Some("doom2-1.9".into());
+        snapshot.iwads.push(doom2);
+        snapshot.engine = Some(InstalledEngine {
+            version: "0.30.2".into(),
+            path: "/sample/dsda-doom".into(),
+            mode: Mode::Appimage,
+            sha256: "0".repeat(64),
+            source_url: None,
+            tag: Some("v0.30.2".into()),
+            reviewed: true,
+            origin: Origin::Downloaded,
+            installed_at: 0,
+        });
+        snapshot.config_usable = true;
+        for item in &mut snapshot.items {
+            item.manifest = None;
+            item.favorite = FAVORITES.contains(&item.recipe.id.as_str());
+            assert!(
+                !item.favorite || !item.recipe.screenshots.is_empty(),
+                "{} shows its own art",
+                item.recipe.id
+            );
+        }
+        let index = snapshot
+            .items
+            .iter()
+            .position(|item| item.recipe.id == INSTALLED_ID)
+            .expect("the catalog has the showcased mapset");
+        let item = &mut snapshot.items[index];
+        item.manifest = Some(InstallManifest {
+            schema_version: 1,
+            recipe_id: item.recipe.id.clone(),
+            release: item.recipe.release.clone(),
+            recipe_sha256: "a".repeat(64),
+            installed_at: 0,
+            packages: vec![],
+            members: vec![],
+        });
+        item.last_played = Some(1);
+        item.launch = Ok(ddl_core::resolver::Summary {
+            base_game: item.recipe.base_game.game,
+            iwad_present: true,
+            iwad_variant: Some("doom2-1.9".into()),
+            iwad_path: "/sample/doom2.wad".into(),
+            content: vec![],
+            complevel: Complevel::new(9).expect("Boom"),
+            pistol_start: false,
+            engine_version: "0.30.2".into(),
+        });
+        let maps: Vec<MapProgress> = (1..=32)
+            .map(|map| MapProgress {
+                id: format!("MAP{map:02}"),
+                completed: map <= 12,
+                total_exits: u32::from(map <= 12),
+                best_skill: (map <= 12).then_some(4),
+                uv_max: false,
+                kills_percent: (map <= 12).then_some(100),
+                secrets_percent: (map <= 12).then_some(50),
+            })
+            .collect();
+        item.progress = Progress::Recorded(Recorded {
+            completed: 12,
+            total: maps.len(),
+            maps,
+        });
+        index
+    };
+    let card = 10 + index as i32;
+
+    // Home continues SIGIL, so the images show more than one mapset.
+    let sigil = r
+        .snapshot
+        .as_ref()
+        .unwrap()
+        .items
+        .iter()
+        .position(|item| item.recipe.id == "sigil")
+        .expect("the catalog has SIGIL");
+    r.snapshot.as_mut().unwrap().items[sigil].last_played = Some(2);
+    r.screen = Screen::Home;
+    r.focus = 1;
+    r.sync(&ui);
+    advance_time(160);
+    assert!(
+        ui.get_nodes().iter().any(|n| n.label == "SIGIL"),
+        "Home continues the showcased mapset"
+    );
+    assert!(!ui.get_nodes().iter().any(|n| n.kind == 7 && n.tone == 4));
+    write_png("127-showcase-home.png", &render(&window));
+
+    r.screen = Screen::Discover;
+    r.view_format = crate::services::ViewFormat::Cards;
+    r.choose_category(crate::runtime::Category::Tag("cacowards".into()));
+    r.focus = card;
+    r.sync(&ui);
+    advance_time(160);
+    let cards: Vec<i32> = ui
+        .get_nodes()
+        .iter()
+        .filter(|n| n.kind == 1 && n.actionable)
+        .map(|n| n.id)
+        .take(3)
+        .collect();
+    let items = &r.snapshot.as_ref().unwrap().items;
+    let shown: Vec<&str> = cards
+        .iter()
+        .map(|id| items[(*id - 10) as usize].recipe.id.as_str())
+        .collect();
+    assert_eq!(shown, FAVORITES, "the credited mapsets lead the image");
+    write_png("127-showcase-discover.png", &render(&window));
+
+    r.selected = index;
+    r.screen = Screen::Detail;
+    r.focus = 1;
+    r.sync(&ui);
+    advance_time(160);
+    assert!(
+        progress_labels(&ui)
+            .iter()
+            .any(|label| label == "12/32 maps completed")
+    );
+    write_png("127-showcase-detail.png", &render(&window));
+}

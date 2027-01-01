@@ -10,17 +10,16 @@ import zlib
 
 ROOT = Path(__file__).resolve().parents[1]
 IMAGES = {
-    '010-home-continue.png': 'home.png',
-    # Scroll-top Discover state: category strip and the first card row visible.
-    '015-discover-category.png': 'discover.png',
+    # Home, Discover and detail come from one curated sample library (spec 127 R9).
+    '127-showcase-home.png': 'home.png',
+    '127-showcase-discover.png': 'discover.png',
     '010-play-setup-auger.png': 'play-setup.png',
-    '015-detail-tags.png': 'mapset-detail.png',
+    '127-showcase-detail.png': 'mapset-detail.png',
     '067-audio-settings.png': 'audio-settings.png',
 }
 # Each headless test writes under its own `DDL_HEADLESS_DIR/<case>/` (spec 027).
 PRODUCERS = (
-    'headless::journeys::library_favorite_and_home',
-    'headless::journeys::categories_favorites_and_screenshots',
+    'headless::library::showcase_screens',
     'headless::journeys::auger_options_and_components',
     'headless::audio::audio_section_renders_and_selects_default',
 )

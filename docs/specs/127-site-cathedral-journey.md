@@ -32,6 +32,9 @@ Deck rests in the nave, and it stays at hand while the tour changes what is on i
 - **R7 — Cost.** No library, third-party request or new analytics event (D-040). Images are WebP/SVG
   with fixed dimensions, sized per viewport; layout shift stays near zero.
 - **R8 — Hero order.** Download, its note, the setup steps, the release line, then Donate.
+- **R9 — Current launcher images.** The shared screenshots come from the current interface through
+  `scripts/readme-screenshots.py`, with real catalog entries, mapsets that have their own art and
+  disclosed sample state. Asset credits name every mapset whose card or cover is shown in full.
 
 ## Acceptance
 

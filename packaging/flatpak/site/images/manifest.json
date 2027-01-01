@@ -28,110 +28,110 @@
       "width": 960
     },
     "discover-1280.webp": {
-      "bytes": 143708,
+      "bytes": 132962,
       "height": 800,
       "quality": 88,
       "saver": "WebP (cwebp)",
-      "sha256": "b03418f38de81cee7af215e6038e5013249290bb8ad1aeccd61b98983546eafa",
+      "sha256": "98825ec165c00d304402adbf4b758aed430c92a50c5902ba3b71a8cbc3506f87",
       "source": "discover.png",
       "width": 1280
     },
     "discover-640.webp": {
-      "bytes": 48962,
+      "bytes": 45244,
       "height": 400,
       "quality": 88,
       "saver": "WebP (cwebp)",
-      "sha256": "c777d1f642cd93a24e1ea178c758fd6811f03ceeabf52492396d5056078f6dd6",
+      "sha256": "2333a4575a34604ad027aba8fc478935196dc9b27a3eb1dbb1a06bd516bfaef3",
       "source": "discover.png",
       "width": 640
     },
     "discover-960.webp": {
-      "bytes": 87188,
+      "bytes": 81526,
       "height": 600,
       "quality": 88,
       "saver": "WebP (cwebp)",
-      "sha256": "2566a72eb5e3490a3c5bf27b84c2a1f52efcc580731eb82ce09454773161b3bb",
+      "sha256": "f71c7209df732b5f741c8e3b6d6cf250594c2ff78c121dd8ebf1dfaaa6aea51f",
       "source": "discover.png",
       "width": 960
     },
     "home-1280.webp": {
-      "bytes": 64796,
+      "bytes": 63898,
       "height": 800,
       "quality": 88,
       "saver": "WebP (cwebp)",
-      "sha256": "36e79b94f751eefc295b6e0ffb30e9bdcaaeb8d3ce968cb24cfbd347ef0e0325",
+      "sha256": "d81f7ac3e73ec5ae47161583f8a8cc1535905aee0351e1d7a0b63c199ef46e3d",
       "source": "home.png",
       "width": 1280
     },
     "home-640.webp": {
-      "bytes": 24894,
+      "bytes": 24572,
       "height": 400,
       "quality": 88,
       "saver": "WebP (cwebp)",
-      "sha256": "ddde763b303488b841051a6f7a7f5d95882c0dbd18d654f1433ba8d1821156bf",
+      "sha256": "f282e008a6610cbdf5607e7bae9db3e54b845f8ca95888efd5570506f66281de",
       "source": "home.png",
       "width": 640
     },
     "home-960.webp": {
-      "bytes": 43462,
+      "bytes": 42802,
       "height": 600,
       "quality": 88,
       "saver": "WebP (cwebp)",
-      "sha256": "b29a6eee65fd4ad19d567e3b2a10cd4020e4d9c1641c17a99e86d8a6530f3562",
+      "sha256": "842158ce126ea734b12e8df65f8c4d69be79727f9d1540e66314fd186a6c4b34",
       "source": "home.png",
       "width": 960
     },
     "mapset-detail-1280.webp": {
-      "bytes": 125326,
+      "bytes": 110404,
       "height": 800,
       "quality": 88,
       "saver": "WebP (cwebp)",
-      "sha256": "62c1a677bbd09bb2508b6794fee56af64b0309e822adf27f097f89de1acc4775",
+      "sha256": "13816c433649c85eb3728a8f25433fd4d44553f3f3ee82e73f61952f02e09833",
       "source": "mapset-detail.png",
       "width": 1280
     },
     "mapset-detail-640.webp": {
-      "bytes": 42816,
+      "bytes": 39242,
       "height": 400,
       "quality": 88,
       "saver": "WebP (cwebp)",
-      "sha256": "4bac33e0966bc6ed92aa60a9f34d2326457d3a1451341c8c980512d4c2ce5d6f",
+      "sha256": "f6d2d0bf018ce73ffd5ebcd7a19860efa90767000f36fa1a46bcc3b0a380952e",
       "source": "mapset-detail.png",
       "width": 640
     },
     "mapset-detail-960.webp": {
-      "bytes": 76312,
+      "bytes": 69308,
       "height": 600,
       "quality": 88,
       "saver": "WebP (cwebp)",
-      "sha256": "07a8efd9db3cd0733b95e81949e115e886fa6812db1336f0f15876a931965897",
+      "sha256": "32608da4b0ea8d78ace4cb5fc35fa76fbc0fb461b1e564605c79a3152b45ddcb",
       "source": "mapset-detail.png",
       "width": 960
     },
     "play-setup-1280.webp": {
-      "bytes": 78106,
+      "bytes": 76434,
       "height": 800,
       "quality": 88,
       "saver": "WebP (cwebp)",
-      "sha256": "3b92cce7504cfd322d922b2e9b7799a7a04d2813759db3fbebc9ff8caeb211bb",
+      "sha256": "68d2caed9d63318ba56662a5c4c888fe6b211548122dd3b0c52ddb00069f06b2",
       "source": "play-setup.png",
       "width": 1280
     },
     "play-setup-640.webp": {
-      "bytes": 29094,
+      "bytes": 27982,
       "height": 400,
       "quality": 88,
       "saver": "WebP (cwebp)",
-      "sha256": "a9c1dfdda62b4e899ff1d9526bc7272ae4b35ebb2953f49dd7f4dc890409f735",
+      "sha256": "ea7609b779abaefa3f21fb2aa3c8b4e1a95917c2d281aa346a3c02afbd51ef1e",
       "source": "play-setup.png",
       "width": 640
     },
     "play-setup-960.webp": {
-      "bytes": 51852,
+      "bytes": 50058,
       "height": 600,
       "quality": 88,
       "saver": "WebP (cwebp)",
-      "sha256": "d3bf676ce63ca75ed5ed5d88985fc6c456520b664a9defe66690ab06179dd95a",
+      "sha256": "b8e70b196e410c08685e4e41c6284ed58e4bde3d18596c652733bb97d3965f32",
       "source": "play-setup.png",
       "width": 960
     }
@@ -150,25 +150,25 @@
     "discover.png": {
       "height": 800,
       "path": "docs/screenshots/discover.png",
-      "sha256": "8d9f7cd6d760fedaf2a87cbc5e0a53e73ca35e42d950f22e50792331276c1655",
+      "sha256": "2a5e401c93e02ef42c00a17bc7864069062bd6da02d1becf74303a7a7edd563e",
       "width": 1280
     },
     "home.png": {
       "height": 800,
       "path": "docs/screenshots/home.png",
-      "sha256": "ddacfae1aa2f0f4d94b07aa77b1ac43361de92f014f7aa35f552f4bf7dc885ba",
+      "sha256": "5f9080ac25ba682842e06b98c8305f2ffc75977d5a1c9b7740001ca1cf52a402",
       "width": 1280
     },
     "mapset-detail.png": {
       "height": 800,
       "path": "docs/screenshots/mapset-detail.png",
-      "sha256": "a4498256f2732976a3e9c92dbf90a1e02e4f8a56d1aa2258b6dc363c53974f0c",
+      "sha256": "d2b47ccb3c8b04b3d2b009898a8065329251f45be7520503d77c9daa6e5ee1d8",
       "width": 1280
     },
     "play-setup.png": {
       "height": 800,
       "path": "docs/screenshots/play-setup.png",
-      "sha256": "3afbdc95a346523360b93028687e786baa72678ff747d15cdd095164767f5743",
+      "sha256": "90c87b110c718f34d9b305eb6dea33d825521391848df62c4b0efabe2e16a3d2",
       "width": 1280
     }
   }

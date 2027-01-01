@@ -18,9 +18,9 @@ which we have not tested ourselves yet ([requirements and setup](https://doomdec
 
 | Home | Discover |
 | --- | --- |
-| ![Home with recently played mapsets](docs/screenshots/home.png) | ![Discover with categories, tags and the catalog date](docs/screenshots/discover.png) |
+| ![Home with the last played mapset and readiness checks](docs/screenshots/home.png) | ![Discover with categories, tags and the catalog date](docs/screenshots/discover.png) |
 | Play setup | Mapset detail |
-| ![Play setup with component choices and load order](docs/screenshots/play-setup.png) | ![Mapset detail with tags and favorite](docs/screenshots/mapset-detail.png) |
+| ![Play setup with component choices and load order](docs/screenshots/play-setup.png) | ![Mapset detail with tags, favorite and map progress](docs/screenshots/mapset-detail.png) |
 
 ![Audio settings with the default MIDI soundfont and optional Arachno download](docs/screenshots/audio-settings.png)
 
