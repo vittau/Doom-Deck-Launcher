@@ -352,7 +352,12 @@ pre {
   line-height: 1.6;
   font-size: 15px;
 }
+.install-grid > *,
+.steps li {
+  min-width: 0;
+}
 .steps pre {
+  max-width: 100%;
   margin: 0 0 16px;
   padding: 12px 14px;
 }
@@ -856,6 +861,10 @@ html:not(.live) .halo {
   opacity: 1;
   animation: cue 1.8s ease-in-out infinite;
 }
+.deck-screen a:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: -4px;
+}
 /* --- The tour ------------------------------------------------------------------ */
 .tour-intro {
   padding-top: 12vh;
@@ -886,6 +895,7 @@ html:not(.live) .halo {
 .tour-intro p:last-child {
   max-width: 620px;
 }
+.live .tour-intro p:last-child,
 .live .tour-step p {
   max-width: 450px;
 }
@@ -897,7 +907,7 @@ html:not(.live) .halo {
   opacity: 1;
 }
 .live .tour-step .feature-number {
-  color: #a88a72;
+  color: #dfb987;
   transition: color 0.5s;
 }
 .live .tour-step.on .feature-number {
@@ -1437,7 +1447,7 @@ footer {
   .features,
   .install-grid,
   .details-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: 26px;
   }
   .features {
@@ -1503,6 +1513,9 @@ footer {
   *::before,
   *::after {
     animation: none !important;
+    transition: none !important;
+  }
+  .qa-list details::details-content {
     transition: none !important;
   }
   .halo {
