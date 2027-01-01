@@ -1590,3 +1590,9 @@
     DoomDeckLauncher submitted to AlternativeTo from the owner's account, at the owner's request. It waits in the
     free review queue and is not public yet.
   refs: [docs/outreach.md]
+- date: 2027-01-01
+  type: change
+  summary: >-
+    DoomDeckLauncher announced in the Steam Deck Brasil Telegram group from the owner's account, at the owner's
+    request.
+  refs: [docs/outreach.md]

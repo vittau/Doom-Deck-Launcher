@@ -131,3 +131,4 @@ read Search Console referrals and GitHub traffic; report numbers, not guesses.
 | r/linux_gaming | Re-evaluate from 2026-12-14 | — | — |
 | r/Doom | Only with approval | — | — |
 | AlternativeTo | Submitted 2027-01-01, waiting for review | [listing](https://alternativeto.net/software/doomdecklauncher/) (visible only to the owner until approved) | Free queue: the site says most apps wait very long and approval is not promised. Paid review ($25) declined. Linked to UZDoom; the form does not offer GZDoom, and GZDeck/UZDeck are not listed there. The description discloses AI-assisted development |
+| Telegram: Steam Deck Brasil | Posted 2027-01-01 | [group](https://t.me/SteamDeckBr) | In Portuguese, with the Discover and mapset screenshots; discloses AI assistance. About 750 members. The public rules do not mention self-promotion or AI, and an LLM-assisted Deck tool is pinned there |
