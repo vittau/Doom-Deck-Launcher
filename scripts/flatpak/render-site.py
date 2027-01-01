@@ -26,7 +26,6 @@ ASSETS = {
     "emblem-small.svg": ROOT / "crates/ddl/ui/assets/logo/emblem-small.svg",
     "horizontal.svg": ROOT / "crates/ddl/ui/assets/logo/horizontal.svg",
     "icon.png": ROOT / "crates/ddl/ui/assets/logo/icon.png",
-    "hero.png": ROOT / "docs/design/logo/steam/hero.png",
     "social-preview.png": ROOT / "docs/design/logo/social-preview.png",
     "Barlow-Regular.ttf": ROOT / "crates/ddl/ui/assets/Barlow-Regular.ttf",
     "PirataOne-Regular.ttf": ROOT / "crates/ddl/ui/assets/PirataOne-Regular.ttf",
@@ -37,6 +36,11 @@ ASSETS = {
     "bmc-logo.svg": SITE / "bmc-logo.svg",
     "Cookie-Regular.woff2": SITE / "fonts/Cookie-Regular.woff2",
     "Cookie-OFL.txt": SITE / "fonts/Cookie-OFL.txt",
+    # Moving layers of the home page (spec 127), made by generate-site-scene.py.
+    "site.js": SITE / "site.js",
+    "wall.jpg": ROOT / "crates/ddl/ui/assets/ember/wall.jpg",
+    **{path.name: path for path in sorted((SITE / "scene").iterdir())
+       if path.suffix in (".svg", ".webp")},
     **{f"{name}.png": ROOT / f"docs/screenshots/{name}.png"
        for name in ("home", "discover", "play-setup", "mapset-detail", "audio-settings")},
 }
@@ -283,11 +287,13 @@ def render(output, version, published, app_id, site_base):
     values = dict(VERSION=version, DATE=published, APP_ID=app_id, SITE_BASE=site_base,
                   STYLE_HASH=hashlib.sha256(stylesheet.encode()).hexdigest()[:16],
                   ICON_HASH=hashlib.sha256(ASSETS["icon.png"].read_bytes()).hexdigest()[:16],
-                  HERO_HASH=hashlib.sha256(ASSETS["hero.png"].read_bytes()).hexdigest()[:16],
                   BMC_LOGO_HASH=hashlib.sha256(ASSETS["bmc-logo.svg"].read_bytes()).hexdigest()[:16])
     values.update({name.removesuffix(".png").replace("-", "_").upper() + "_HASH":
                    hashlib.sha256(source.read_bytes()).hexdigest()[:16]
                    for name, source in ASSETS.items() if source.parent == ROOT / "docs/screenshots"})
+    values.update({re.sub(r"[-.]", "_", path.name if path.suffix == ".js" else path.stem).upper() + "_HASH":
+                   hashlib.sha256(path.read_bytes()).hexdigest()[:16]
+                   for path in ASSETS.values() if path.parent == SITE / "scene" or path.suffix == ".js"})
     values.update({name.removesuffix(".webp").replace("-", "_").upper() + "_HASH":
                    hashlib.sha256((IMAGES / name).read_bytes()).hexdigest()[:16]
                    for name in derivatives})

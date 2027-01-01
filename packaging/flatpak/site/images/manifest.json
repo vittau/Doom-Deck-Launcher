@@ -54,33 +54,6 @@
       "source": "discover.png",
       "width": 960
     },
-    "hero-1920.webp": {
-      "bytes": 69366,
-      "height": 620,
-      "quality": 80,
-      "saver": "WebP (cwebp)",
-      "sha256": "ae0c09071b2645d5b2ca758d5d8255ae70bdb53a3f468622d4d9f35c33857850",
-      "source": "hero.png",
-      "width": 1920
-    },
-    "hero-2560.webp": {
-      "bytes": 97746,
-      "height": 827,
-      "quality": 80,
-      "saver": "WebP (cwebp)",
-      "sha256": "b3b39c83ed4d37d25644f0834ade9f45d1e3b06251dbeead96f96b38e52cdd6c",
-      "source": "hero.png",
-      "width": 2560
-    },
-    "hero-960.webp": {
-      "bytes": 23718,
-      "height": 310,
-      "quality": 80,
-      "saver": "WebP (cwebp)",
-      "sha256": "486b881477b192a5f2aec91222885c9672e54e7c80996087f785872cbb4b6c4c",
-      "source": "hero.png",
-      "width": 960
-    },
     "home-1280.webp": {
       "bytes": 64796,
       "height": 800,
@@ -179,12 +152,6 @@
       "path": "docs/screenshots/discover.png",
       "sha256": "8d9f7cd6d760fedaf2a87cbc5e0a53e73ca35e42d950f22e50792331276c1655",
       "width": 1280
-    },
-    "hero.png": {
-      "height": 1240,
-      "path": "docs/design/logo/steam/hero.png",
-      "sha256": "67f3ae56e21c2b78ae8b51265534a7a1d59445c7cdcf1b5163b06bf7b5d770b1",
-      "width": 3840
     },
     "home.png": {
       "height": 800,

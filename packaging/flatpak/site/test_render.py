@@ -60,7 +60,7 @@ class RenderTests(unittest.TestCase):
         accessibility tree instead of being announced twice."""
         text = self.render()
         imgs = re.findall(r"<img\b[^>]*>", text)
-        self.assertEqual(len(imgs), 10)
+        self.assertEqual(len(imgs), 17)
         for img in imgs:
             alt = re.search(r'\balt="([^"]*)"', img)
             self.assertIsNotNone(alt, f"missing alt: {img}")
@@ -70,9 +70,8 @@ class RenderTests(unittest.TestCase):
         wordmark = re.search(r'<span class="brand-wordmark" aria-hidden="true">\s*<img\b[^>]*'
                              r'alt="DoomDeckLauncher wordmark"', header, re.DOTALL)
         self.assertIsNotNone(wordmark, "wordmark alt hidden from assistive technology")
-        hero = re.search(r'<div class="hero-art" aria-hidden="true">.*?'
-                         r'alt="DoomDeckLauncher’s Rose Compass emblem in the window', text, re.DOTALL)
-        self.assertIsNotNone(hero, "hero artwork alt inside the hidden hero-art layer")
+        scenes = re.findall(r'<div class="scene" aria-hidden="true">', text)
+        self.assertEqual(len(scenes), 2, "the cathedral is decorative in the hero and the closing")
         footer = re.search(r"<footer\b.*", text, re.DOTALL).group()
         emblem = re.search(r'<img\b[^>]*emblem-small\.svg[^>]*>', footer).group()
         self.assertIn('alt="DoomDeckLauncher emblem"', emblem)
